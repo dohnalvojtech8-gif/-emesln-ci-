@@ -1,4 +1,4 @@
-# NÁŠ DŮM – KOMPLETNÍ SPECIFIKACE APLIKACE
+# NÁŠ DOMOV – KOMPLETNÍ SPECIFIKACE APLIKACE
 
 - **Verze:** 1.0
 - **Typ:** Soukromý domácí informační a organizační systém
@@ -7,7 +7,7 @@
 
 ## 1. Účel aplikace
 
-NÁŠ DŮM je soukromá aplikace určená pro tři bratry, která slouží ke společné správě domácnosti, osobních financí, společných nákladů, majetku, půjček, úkolů, nákupů, dokumentů a komunikace.
+NÁŠ DOMOV je soukromá aplikace určená pro tři bratry, která slouží ke společné správě domácnosti, osobních financí, společných nákladů, majetku, půjček, úkolů, nákupů, dokumentů a komunikace.
 
 Cílem je mít všechny důležité informace na jednom místě a vždy vědět:
 
@@ -825,7 +825,7 @@ Před dokončením otestovat:
 
 ## 27. Konečný cíl
 
-Vytvořit kompletní soukromý systém NÁŠ DŮM, který budou tři bratři používat jako centrální místo pro řízení domácnosti, financí, majetku, komunikace a společných povinností.
+Vytvořit kompletní soukromý systém NÁŠ DOMOV, který budou tři bratři používat jako centrální místo pro řízení domácnosti, financí, majetku, komunikace a společných povinností.
 
 Každý člen musí mít své soukromí, vlastní evidenci a možnost sdílet pouze to, co sám povolí.
 

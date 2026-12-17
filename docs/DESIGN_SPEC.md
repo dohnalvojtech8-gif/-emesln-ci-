@@ -1,10 +1,10 @@
-# NÁŠ DŮM – DESIGN MASTER SPECIFICATION 1.0
+# NÁŠ DOMOV – DESIGN MASTER SPECIFICATION 1.0
 
-Tento dokument definuje závazný grafický standard celé aplikace NÁŠ DŮM.
+Tento dokument definuje závazný grafický standard celé aplikace NÁŠ DOMOV.
 
 ## Vizuální předloha
 
-Referenčním vzhledem je dodaný screenshot dashboardu NÁŠ DŮM.
+Referenčním vzhledem je dodaný screenshot dashboardu NÁŠ DOMOV.
 
 Nesmíš vytvářet vlastní alternativní design. Musíš zachovat vizuální charakter předlohy.
 

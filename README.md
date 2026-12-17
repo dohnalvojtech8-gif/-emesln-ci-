@@ -7,4 +7,4 @@ Nevim
 
 ## Design
 
-Závazný grafický standard aplikace NÁŠ DŮM: [docs/DESIGN_SPEC.md](docs/DESIGN_SPEC.md)
+Závazný grafický standard aplikace NÁŠ DOMOV: [docs/DESIGN_SPEC.md](docs/DESIGN_SPEC.md)
