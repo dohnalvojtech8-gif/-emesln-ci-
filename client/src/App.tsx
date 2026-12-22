@@ -26,6 +26,12 @@ import { PurchasePage } from './pages/evidence/PurchasePage';
 import { PurchasesPage } from './pages/evidence/PurchasesPage';
 import { RepairPage } from './pages/evidence/RepairPage';
 import { RepairsPage } from './pages/evidence/RepairsPage';
+import { AnalysisPage } from './pages/guru/AnalysisPage';
+import { GuruLayout } from './pages/guru/GuruLayout';
+import { GuruPage } from './pages/guru/GuruPage';
+import { LessonsPage } from './pages/guru/LessonsPage';
+import { MonthPage } from './pages/guru/MonthPage';
+import { PlanPage } from './pages/guru/PlanPage';
 import { RecordsPage } from './pages/reports/RecordsPage';
 import { ReportsPage } from './pages/reports/ReportsPage';
 import { ShoppingPage } from './pages/shopping/ShoppingPage';
@@ -95,6 +101,13 @@ export function App() {
           <Route path="cile/:id" element={<GoalPage />} />
           <Route path="prehledy" element={<ReportsPage />} />
           <Route path="prehledy/zaznamy" element={<RecordsPage />} />
+          <Route path="guru" element={<GuruLayout />}>
+            <Route index element={<GuruPage />} />
+            <Route path="rozbor" element={<AnalysisPage />} />
+            <Route path="plan" element={<PlanPage />} />
+            <Route path="mesic" element={<MonthPage />} />
+            <Route path="lekce" element={<LessonsPage />} />
+          </Route>
           <Route path="nakup" element={<ShoppingPage />} />
           <Route path="evidence" element={<EvidenceLayout />}>
             <Route index element={<PurchasesPage />} />

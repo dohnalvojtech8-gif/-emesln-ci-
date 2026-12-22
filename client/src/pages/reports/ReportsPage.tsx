@@ -8,18 +8,20 @@ import { useMembers } from '../../api/hooks';
 import { useBalanceSeries, useReport, useReportSeries, type RecordFilter, type Report, type Scope, type SeriesPoint } from '../../api/reports';
 import { useCurrentUser } from '../../auth/AuthContext';
 import { Bars, SplitBar, type BarRow } from '../../charts/Bars';
-import { Columns, type ColumnPoint, type ColumnSeries } from '../../charts/Columns';
+import { Columns, type ColumnSeries } from '../../charts/Columns';
 import { LineChart } from '../../charts/Line';
 import { Card, EmptyState, ErrorState, FormField, IconButton, LoadingState, ProfileAvatar, Segmented } from '../../components';
 import { ITEM_ICONS } from '../../evidence/icons';
-import { countLabel, monthStart, shortMonth, todayISO } from '../../lib/dates';
+import { countLabel, monthStart, todayISO } from '../../lib/dates';
 import { displayName } from '../../lib/format';
 import { categoryIcon } from '../../lib/icons';
 import { formatMoney } from '../../lib/money';
-import { beforeOf, PERIODS, rangeLabel, rangeOf, shiftRange, stepLabel, stepOf, stepRange, type PeriodKind, type Range, type Step } from '../../lib/period';
+import { beforeOf, PERIODS, rangeLabel, rangeOf, shiftRange, stepLabel, stepOf, type PeriodKind, type Range, type Step } from '../../lib/period';
 import { recordsLink } from '../../lib/recordsLink';
 import { ExportMenu } from './ExportMenu';
 import { Kpi } from './Kpi';
+import { points, shortLabel } from './points';
+import { SavingBadge } from './SavingBadge';
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -48,18 +50,6 @@ function usePeriod() {
     set({ kind: k, range: k === 'vlastni' ? range : rangeOf(k, anchor) });
   };
   return { kind, scope, range, set, setKind };
-}
-
-const shortLabel = (day: string, step: Step) => (step === 'month' ? shortMonth(day) : `${Number(day.slice(8))}.${step === 'week' ? `${Number(day.slice(5, 7))}.` : ''}`);
-
-function points(series: SeriesPoint[], step: Step, range: Range, filter: Pick<RecordFilter, 'scope' | 'side'>, pick: (p: SeriesPoint) => number[]): ColumnPoint[] {
-  return series.map((p) => ({
-    key: p.day,
-    short: shortLabel(p.day, step),
-    title: stepLabel(p.day, step, range),
-    values: pick(p),
-    to: recordsLink({ ...filter, range: stepRange(p.day, step, range) }),
-  }));
 }
 
 export function ReportsPage() {
@@ -146,6 +136,8 @@ function ReportBody({ report: r, stale, kind, scope, range, step, label, partial
         {t.refunds > 0 && <Kpi label="Vratky" value={t.refunds} note="Už odečtené z výdajů" to={link({ refund: true }, 'Vratky')} />}
         {mine && r.shares_due! > 0 && <Kpi label="Zbývá doplatit podíly" value={r.shares_due!} to="/finance/spolecne" />}
       </div>
+
+      {mine && !nothing && <SavingBadge kind={kind} range={range} />}
 
       {nothing && (
         <Card className="nd-reports__wide">

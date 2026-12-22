@@ -1,4 +1,4 @@
-import { Bell, CalendarDays, CheckCheck, CircleAlert, HandCoins, Pencil, Settings, Target, Users, Vote, Wrench, type LucideIcon } from 'lucide-react';
+import { Bell, CalendarDays, CheckCheck, CircleAlert, HandCoins, Pencil, Settings, Sparkles, Target, Users, Vote, Wrench, type LucideIcon } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { markRead, useNotifications, type Notification } from '../api/notifications';
@@ -16,6 +16,7 @@ const LOOK: Record<string, { icon: LucideIcon; tone: string }> = {
   member: { icon: Users, tone: 'blue' },
   goal: { icon: Target, tone: 'gold' },
   repair: { icon: Wrench, tone: 'blue' },
+  guru: { icon: Sparkles, tone: 'violet' },
 };
 
 function Row({ n }: { n: Notification }) {

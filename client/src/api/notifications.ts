@@ -18,6 +18,7 @@ export const NOTIFICATION_TYPES = [
   { id: 'member', label: 'Členové', text: 'Nový člen domácnosti' },
   { id: 'repair', label: 'Opravy', text: 'Opravy, které máš na starosti, a jejich dokončení' },
   { id: 'goal', label: 'Finanční cíle', text: 'Splněný cíl a blížící se termín' },
+  { id: 'guru', label: 'Finanční guru', text: 'Souhrn, neobvyklý výdaj, hodnocení měsíce' },
 ] as const;
 
 const PAGE = 30;

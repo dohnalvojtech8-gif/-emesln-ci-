@@ -8,6 +8,7 @@
   --nd-chart-planned: #6b7185;
   --nd-chart-main: var(--nd-accent);
   --nd-chart-rest: #6b7185;
+  --nd-chart-extra: #c2660c;
 }
 [data-theme='clean'] {
   --nd-chart-income: #059669;
@@ -20,6 +21,7 @@
 .nd-key--planned { background: var(--nd-chart-planned); }
 .nd-key--main { background: var(--nd-chart-main); }
 .nd-key--rest { background: var(--nd-chart-rest); }
+.nd-key--extra { background: var(--nd-chart-extra); }
 .nd-key {
   display: inline-block;
   flex: none;

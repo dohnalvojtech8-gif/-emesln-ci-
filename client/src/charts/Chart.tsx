@@ -2,7 +2,7 @@ import { ChevronRight } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
-export type ChartColor = 'income' | 'expense' | 'planned' | 'main' | 'rest';
+export type ChartColor = 'income' | 'expense' | 'planned' | 'main' | 'rest' | 'extra';
 
 /** Šířka plochy grafu; popisky a body se počítají v bodech obrazovky, ne zvětšením obrázku. */
 export function useWidth<T extends HTMLElement>() {

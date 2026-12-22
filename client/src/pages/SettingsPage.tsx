@@ -1,7 +1,8 @@
-import { Bell, House, ShoppingCart, KeyRound, Palette, ShieldCheck, UserRound, Wallet } from 'lucide-react';
+import { Bell, House, ShoppingCart, KeyRound, Palette, ShieldCheck, Sparkles, UserRound, Wallet } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { Card, Segmented } from '../components';
 import { FinanceSettings } from './settings/FinanceSettings';
+import { GuruSettingsForm } from './settings/GuruSettingsForm';
 import { HouseholdSettings } from './settings/HouseholdSettings';
 import { NotificationSettings } from './settings/NotificationSettings';
 import { PasswordForm } from './settings/PasswordForm';
@@ -14,6 +15,7 @@ const TABS = [
   { value: 'profil', label: 'Profil' },
   { value: 'domacnost', label: 'Domácnost' },
   { value: 'finance', label: 'Finance' },
+  { value: 'guru', label: 'Guru' },
   { value: 'nakupy', label: 'Nákupy' },
   { value: 'upozorneni', label: 'Upozornění' },
   { value: 'vzhled', label: 'Vzhled' },
@@ -31,6 +33,7 @@ export function SettingsPage() {
     profil: { title: 'Profil', icon: <UserRound size={18} />, body: <ProfileForm /> },
     domacnost: { title: 'Domácnost', icon: <House size={18} />, body: <HouseholdSettings /> },
     finance: { title: 'Kategorie a dlaždice', icon: <Wallet size={18} />, body: <FinanceSettings /> },
+    guru: { title: 'Finanční guru', icon: <Sparkles size={18} />, body: <GuruSettingsForm /> },
     nakupy: { title: 'Přidávání do nákupu', icon: <ShoppingCart size={18} />, body: <ShoppingSettings /> },
     upozorneni: { title: 'Upozornění', icon: <Bell size={18} />, body: <NotificationSettings /> },
     vzhled: { title: 'Vzhled', icon: <Palette size={18} />, body: <ThemePicker /> },

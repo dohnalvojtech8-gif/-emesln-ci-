@@ -8,6 +8,9 @@ const symbol = (currency: string) => (currency === 'CZK' ? 'Kč' : currency);
 export const formatMoney = (amount: number, currency = 'CZK') => `${formatAmount(amount)}\u00a0${symbol(currency)}`;
 export const formatAmount = (amount: number) => (amount % 100 === 0 ? whole : cents).format(amount / 100);
 
+/** Na celé koruny; pro odhady a průměry, kde by haléře předstíraly přesnost. */
+export const roundMoney = (amount: number) => Math.round(amount / 100) * 100;
+
 /** Hodnota do políčka: bez mezer, s čárkou. */
 export const toInput = (amount: number | null | undefined) =>
   amount ? (amount % 100 === 0 ? String(amount / 100) : (amount / 100).toFixed(2).replace('.', ',')) : '';

@@ -402,6 +402,131 @@ export type Database = {
           },
         ];
       };
+      guru_marks: {
+        Row: {
+          exceptional: boolean;
+          transaction_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          exceptional: boolean;
+          transaction_id: string;
+          user_id?: string;
+        };
+        Update: {
+          exceptional?: boolean;
+          transaction_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'guru_marks_transaction_id_fkey';
+            columns: ['transaction_id'];
+            isOneToOne: false;
+            referencedRelation: 'debt_status';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'guru_marks_transaction_id_fkey';
+            columns: ['transaction_id'];
+            isOneToOne: false;
+            referencedRelation: 'transactions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      guru_settings: {
+        Row: {
+          disabled: string[];
+          enabled: boolean;
+          frequency: string;
+          lessons: NonNullable<Json>;
+          reserve: number | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          disabled?: string[];
+          enabled?: boolean;
+          frequency?: string;
+          lessons?: NonNullable<Json>;
+          reserve?: number | null;
+          user_id: string;
+        };
+        Update: {
+          disabled?: string[];
+          enabled?: boolean;
+          frequency?: string;
+          lessons?: NonNullable<Json>;
+          reserve?: number | null;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      guru_tasks: {
+        Row: {
+          baseline: number | null;
+          category_id: string | null;
+          created_at: string;
+          evaluated_at: string | null;
+          from_on: string;
+          id: string;
+          kind: string;
+          result: number | null;
+          status: string;
+          step: string;
+          target: number | null;
+          tip: string;
+          title: string;
+          to_on: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          baseline?: number | null;
+          category_id?: string | null;
+          created_at?: string;
+          evaluated_at?: string | null;
+          from_on?: string;
+          id?: string;
+          kind: string;
+          result?: number | null;
+          status?: string;
+          step?: string;
+          target?: number | null;
+          tip: string;
+          title: string;
+          to_on: string;
+          user_id?: string;
+        };
+        Update: {
+          baseline?: number | null;
+          category_id?: string | null;
+          created_at?: string;
+          evaluated_at?: string | null;
+          from_on?: string;
+          id?: string;
+          kind?: string;
+          result?: number | null;
+          status?: string;
+          step?: string;
+          target?: number | null;
+          tip?: string;
+          title?: string;
+          to_on?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'guru_tasks_category_id_fkey';
+            columns: ['category_id'];
+            isOneToOne: false;
+            referencedRelation: 'categories';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       home_tiles: {
         Row: {
           category_ids: string[];
@@ -1596,6 +1721,9 @@ export type Database = {
         };
         Returns: string;
       };
+      guru: { Args: { p_scope: string }; Returns: Json };
+      guru_compare: { Args: { p_before_from: string; p_before_to: string; p_from: string; p_to: string }; Returns: Json };
+      guru_plan: { Args: Record<PropertyKey, never>; Returns: Json };
       member_report: { Args: { p_from: string; p_member: string; p_step: string; p_to: string }; Returns: Json };
       open_list: { Args: { p_shared: boolean }; Returns: string };
       pay_shared_expense: {

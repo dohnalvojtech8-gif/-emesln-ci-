@@ -76,6 +76,17 @@ Fotky, účtenky a dokumenty popisuje tabulka `files`, samotné soubory jsou v �
 - Grafy jsou vlastní komponenty v `client/src/charts`. Každý sloupec, bod i pruh vede na záznamy (`recordsLink`) a má tabulku.
 - Export vzniká v zařízení (`client/src/export`): CSV, XLSX a PDF z dat, která uživatel smí vidět.
 
+## Finanční guru
+
+- Čísla počítá databáze (`20261222190000_guru.sql`), klient z nich v `client/src/guru` jen skládá skóre, doporučení a vysvětlení. Nic se nevymýšlí a odhad je vždy označený.
+- Každý pohyb má druh (`private.guru_flows`): pravidelný, mimořádný nebo běžný výdaj; pravidelný, opakovaný nebo jednorázový příjem. Zařazení výdaje může uživatel opravit (`guru_marks`).
+- Bezpečně volné peníze (`private.guru_money`) = zůstatek − blížící se platby − běžné výdaje do příštího příjmu − rezerva − peníze na cíle + co kryje spořicí účet. Nepřijaté příjmy se nepočítají.
+- Kolísavý příjem se plánuje podle slabší poloviny měsíců, nikdy podle jednoho dobrého.
+- Skóre bez aspoň dvou celých měsíců záznamů nemá číslo. Doporučení má vždy pět částí (zjištění, důvod, odhad, krok, jistota).
+- Skutečná úspora (`guru_compare`) je jen rozdíl běžných výdajů za stejně dlouhou dobu.
+- Úkoly vyhodnocuje server po skončení (`private.evaluate_tasks`), splnění s částkou si uživatel nemůže zapsat sám.
+- Společný rozbor domácnosti používá jen společné záznamy, osobní rozbor vidí jen jeho vlastník.
+
 ## Přidání nového modulu
 
 1. Migrace: tabulky, omezení, RLS, práva a trigger pro audit.
