@@ -50,7 +50,7 @@ export interface OwnProfile extends Person {
   email: string;
   bio: string;
   avatarPath: string | null;
-  settings: { language: 'cs' | 'en'; timezone: string; theme: Theme };
+  settings: { language: 'cs' | 'en'; timezone: string; theme: Theme; calendarHidden: string[] };
   sharing: Record<ProfileSection, SharingSetting>;
   /** Null, dokud si uživatel domácnost nezaloží nebo nepřijme pozvánku. */
   household: { id: string; name: string; role: MemberRole; joinedAt: string } | null;

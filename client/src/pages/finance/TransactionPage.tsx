@@ -8,6 +8,7 @@ import { ActivityTimeline, Button, Card, ErrorState, IconButton, LoadingState, P
 import { useOpenAction } from '../../finance/actions';
 import { ShareRow } from '../../finance/ShareRows';
 import { MoneyText } from '../../finance/TransactionRow';
+import { Attachments } from '../../files/Attachments';
 import { useAction } from '../../hooks/useAction';
 import { dueLabel, formatDate, todayISO } from '../../lib/dates';
 import { formatMoney } from '../../lib/money';
@@ -200,6 +201,8 @@ export function TransactionPage() {
           )}
         </Card>
       )}
+
+      <Attachments entity="transaction" id={t.id} kind="receipt" title="Účtenky a dokumenty" canAdd={canEdit} />
 
       <Card title="Historie záznamu">
         {audit.data?.items.length ? <ActivityTimeline items={audit.data.items} members={members} details /> : <p className="nd-muted nd-small">Historii tohoto záznamu vidí jeho autor.</p>}

@@ -64,7 +64,8 @@ export const ACCOUNT_LABELS: Record<string, string> = { bank: 'Bankovní účet'
 /** Mění záznam skutečnost peněz? Znaménko podle toho, jestli přibyly, nebo ubyly. */
 export const signed = (t: Pick<Transaction, 'amount' | 'direction'>) => t.amount * t.direction;
 
-const run = async (query: PromiseLike<{ error: { message: string; code?: string } | null; status: number }>) => {
+/** Spustí funkci databáze, která nic nevrací. */
+export const run = async (query: PromiseLike<{ error: { message: string; code?: string } | null; status: number }>) => {
   const { error, status } = await query;
   if (error) throw toApiError(error, status);
 };

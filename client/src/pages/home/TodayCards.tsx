@@ -1,13 +1,16 @@
-import { CalendarDays, CheckCircle2, CircleAlert, HandCoins, Receipt, Vote } from 'lucide-react';
+import { CalendarDays, CalendarPlus, CheckCircle2, CircleAlert, HandCoins, Receipt, Vote } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { awaitsVote, pendingTerms, useCategories, useMyShares, useRecurring, useUpcoming, type Transaction } from '../../api/finance';
+import { useNavigate } from 'react-router-dom';
+import { useCalendar } from '../../api/calendar';
+import { awaitsVote, pendingTerms, useMyShares, useRecurring, useUpcoming } from '../../api/finance';
 import { useMemberName } from '../../api/hooks';
 import { useCurrentUser } from '../../auth/AuthContext';
+import { ItemRow } from '../../calendar/ItemRow';
+import { toneOf } from '../../calendar/kinds';
 import { Button, Card, EmptyState, ErrorState, LoadingState } from '../../components';
 import { useOpenAction } from '../../finance/actions';
-import { repeatLabel } from '../../finance/RecurringForm';
-import { CategoryIcon, MoneyText } from '../../finance/TransactionRow';
+import { repeatLabel } from '../../finance/RepeatField';
+import { byDay } from '../../lib/calendar';
 import { addDays, dueLabel, formatDay, formatWeekday, todayISO, weekDays } from '../../lib/dates';
 import { formatMoney } from '../../lib/money';
 
@@ -118,52 +121,51 @@ export function TodoCard() {
   );
 }
 
-const dot = (t: Transaction) => (t.bucket === 'income' ? 'green' : t.household_id ? 'orange' : 'blue');
-
+/** Tento týden: barevné dny a nejbližší události i platby. Celý kalendář se otevře z hlavičky. */
 export function WeekCard() {
-  const user = useCurrentUser();
   const today = todayISO();
+  const open = useOpenAction();
   const [picked, setPicked] = useState<string | null>(null);
-  const categories = useCategories().data ?? [];
-  const upcoming = useUpcoming();
-  const days = weekDays(today);
-  const items = (upcoming.data ?? []).filter((t) => t.due_on! >= days[0]! && t.due_on! <= days[6]! && (t.household_id !== null || t.owner_id === user.id));
-  const shown = picked ? items.filter((t) => t.due_on === picked) : items;
+  const week = weekDays(today);
+  // Ke konci týdne sahá výhled dál, aby karta ukazovala i nejbližší dny.
+  const to = addDays(today, 14);
+  const calendar = useCalendar(week[0]!, to);
+  const items = calendar.data ?? [];
+  const days = byDay(items, week[0]!, to);
+  const shown = picked ? (days.get(picked) ?? []) : items.filter((i) => i.end_day >= today).sort((a, b) => a.day.localeCompare(b.day) || (a.start_time ?? '').localeCompare(b.start_time ?? ''));
   return (
-    <Card title="Tento týden" icon={<CalendarDays size={18} />}>
+    <Card title="Tento týden" icon={<CalendarDays size={18} />} detailTo="/kalendar" detailLabel="Kalendář">
       <div className="nd-week">
-        {days.map((d) => {
-          const on = items.filter((t) => t.due_on === d);
+        {week.map((d) => {
+          const on = days.get(d) ?? [];
           return (
-            <button key={d} type="button" className={d === today ? 'nd-week__today' : undefined} aria-pressed={picked === d} aria-label={`${formatDay(d)}, plateb: ${on.length}`} onClick={() => setPicked(picked === d ? null : d)}>
+            <button key={d} type="button" className={d === today ? 'nd-week__today' : undefined} aria-pressed={picked === d} aria-label={`${formatDay(d)}, položek: ${on.length}`} onClick={() => setPicked(picked === d ? null : d)}>
               <span>{formatWeekday(d)}</span>
               <strong>{Number(d.slice(8))}</strong>
               <span className="nd-week__dots">
-                {on.slice(0, 3).map((t) => (
-                  <i key={t.id} className={`nd-dot nd-dot--${dot(t)}`} />
+                {on.slice(0, 3).map((i) => (
+                  <i key={`${i.source}${i.id}`} className={`nd-dot nd-dot--${toneOf(i)}`} />
                 ))}
               </span>
             </button>
           );
         })}
       </div>
-      {upcoming.isError && <ErrorState error={upcoming.error} onRetry={() => void upcoming.refetch()} />}
-      {upcoming.isPending && <LoadingState rows={2} />}
-      {upcoming.data && !shown.length && <p className="nd-muted nd-small">{picked ? 'Na tenhle den nic není.' : 'Tento týden nemá nic splatnost.'}</p>}
+      {calendar.isError && <ErrorState error={calendar.error} onRetry={() => void calendar.refetch()} />}
+      {calendar.isPending && <LoadingState rows={2} />}
+      {calendar.data && !shown.length && <p className="nd-muted nd-small">{picked ? 'Na tenhle den nic není.' : 'V nejbližších dnech nic není.'}</p>}
       <ul className="nd-rows">
-        {shown.slice(0, 6).map((t) => (
-          <li key={t.id}>
-            <Link to={`/finance/zaznam/${t.id}`} className="nd-row">
-              <CategoryIcon category={categories.find((c) => c.id === t.category_id)} tone={dot(t)} />
-              <span className="nd-row__text">
-                <strong>{t.title}</strong>
-                <span>{formatDay(t.due_on!)}</span>
-              </span>
-              <MoneyText transaction={t} />
-            </Link>
+        {shown.slice(0, 5).map((i) => (
+          <li key={`${i.source}${i.id}${i.day}`}>
+            <ItemRow item={i} day={picked ?? undefined} showDay={!picked} />
           </li>
         ))}
       </ul>
+      {picked && (
+        <Button icon={<CalendarPlus size={16} />} onClick={() => open({ kind: 'event', day: picked })}>
+          Přidat událost
+        </Button>
+      )}
     </Card>
   );
 }

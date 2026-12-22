@@ -6,6 +6,7 @@ import { todayISO } from '../lib/dates';
 import { SharesCard } from './finance/SharedPage';
 import { HomeCover } from './home/HomeCover';
 import { HomeTiles } from './home/Tiles';
+import { GoalsCard } from './home/GoalsCard';
 import { TodoCard, WeekCard } from './home/TodayCards';
 
 export function DashboardPage() {
@@ -44,6 +45,7 @@ export function DashboardPage() {
         </h2>
         <HomeTiles month={month} />
         <SharesCard month={month} detailTo="/finance/spolecne" />
+        <GoalsCard />
       </section>
 
       <section className="nd-section" aria-labelledby="domacnost">

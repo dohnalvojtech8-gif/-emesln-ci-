@@ -4,7 +4,7 @@ const URL_TTL = 60 * 60;
 const cache = new Map<string, { url: string; expires: number }>();
 
 /** Dočasné adresy soukromých fotek. Drží se v paměti, aby se obrázky zbytečně nenačítaly znovu. */
-export async function signedUrls(bucket: 'avatars' | 'household', paths: (string | null)[]): Promise<Map<string, string>> {
+export async function signedUrls(bucket: 'avatars' | 'household' | 'files', paths: (string | null)[]): Promise<Map<string, string>> {
   const now = Date.now();
   const id = (path: string) => `${bucket}/${path}`;
   const wanted = [...new Set(paths.filter((p): p is string => p !== null))];

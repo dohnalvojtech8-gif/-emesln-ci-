@@ -9,7 +9,7 @@ export async function loadOwnProfile(id: string, email: string): Promise<OwnProf
   const [profile, details, settings, sharing, membership] = await Promise.all([
     unwrap(supabase.from('profiles').select('*').eq('id', id).single()),
     unwrap(supabase.from('profile_details').select('bio').eq('user_id', id).single()),
-    unwrap(supabase.from('user_settings').select('language, timezone, theme').eq('user_id', id).single()),
+    unwrap(supabase.from('user_settings').select('language, timezone, theme, calendar_hidden').eq('user_id', id).single()),
     unwrap(supabase.from('profile_sharing').select('section, visibility, allowed_user_ids').eq('user_id', id)),
     supabase.from('household_members').select('role, joined_at, households(id, name)').eq('user_id', id).maybeSingle(),
   ]);
@@ -31,6 +31,7 @@ export async function loadOwnProfile(id: string, email: string): Promise<OwnProf
       language: settings.language === 'en' ? 'en' : 'cs',
       timezone: settings.timezone,
       theme: isTheme(settings.theme) ? settings.theme : DEFAULT_THEME,
+      calendarHidden: settings.calendar_hidden,
     },
     sharing: Object.fromEntries(
       PROFILE_SECTIONS.map((s) => {
@@ -103,3 +104,6 @@ export async function removeAvatar(id: string, path: string): Promise<void> {
   await mustChange(supabase.from('profiles').update({ avatar_path: null }).eq('id', id).select('id'));
   await supabase.storage.from('avatars').remove([path]);
 }
+
+export const saveCalendarHidden = (id: string, hidden: string[]) =>
+  mustChange(supabase.from('user_settings').update({ calendar_hidden: hidden }).eq('user_id', id).select('user_id'));

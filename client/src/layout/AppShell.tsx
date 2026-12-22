@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { ensurePlanned } from '../api/finance';
 import { Drawer } from '../components';
 import { ActionsProvider } from '../finance/actions';
+import { useNotifier } from '../hooks/useNotifier';
 import { todayISO } from '../lib/dates';
 import { BottomNav } from './BottomNav';
 import { Header } from './Header';
@@ -14,6 +15,9 @@ import { StatusBar } from './StatusBar';
 const TITLES: [RegExp, string][] = [
   [/^\/$/, 'Domů'],
   [/^\/finance/, 'Finance'],
+  [/^\/kalendar/, 'Kalendář'],
+  [/^\/cile/, 'Cíle'],
+  [/^\/upozorneni/, 'Upozornění'],
   [/^\/profil/, 'Můj profil'],
   [/^\/historie/, 'Historie změn'],
   [/^\/nastaveni/, 'Nastavení'],
@@ -27,6 +31,7 @@ export function AppShell() {
   const [panelOpen, setPanelOpen] = useState(false);
   const closePanel = useCallback(() => setPanelOpen(false), []);
   const closeSide = useCallback(() => setSideOpen(false), []);
+  useNotifier();
   const today = todayISO();
   // Jednou denně připraví plánované platby; o nových řádcích dá vědět živé spojení.
   useEffect(() => {

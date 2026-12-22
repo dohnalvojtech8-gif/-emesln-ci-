@@ -10,15 +10,20 @@ import { ForgotPasswordPage, NewPasswordPage } from './pages/auth/PasswordPages'
 import { RegisterPage } from './pages/auth/RegisterPage';
 import { AccountsPage } from './pages/finance/AccountsPage';
 import { FinanceLayout } from './pages/finance/FinanceLayout';
+import { CalendarPage } from './pages/calendar/CalendarPage';
+import { EventPage } from './pages/calendar/EventPage';
 import { MovementsPage } from './pages/finance/MovementsPage';
 import { RecurringDetailPage } from './pages/finance/RecurringDetailPage';
 import { RecurringPage } from './pages/finance/RecurringPage';
 import { SharedPage } from './pages/finance/SharedPage';
 import { TransactionPage } from './pages/finance/TransactionPage';
+import { GoalPage } from './pages/goals/GoalPage';
+import { GoalsPage } from './pages/goals/GoalsPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { HistoryPage } from './pages/HistoryPage';
 import { MemberProfilePage, MyProfilePage } from './pages/MemberProfilePage';
 import { MembersPage } from './pages/MembersPage';
+import { NotificationsPage } from './pages/NotificationsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { SettingsPage } from './pages/SettingsPage';
 
@@ -72,6 +77,11 @@ export function App() {
             <Route path="ucty" element={<AccountsPage />} />
             <Route path="zaznam/:id" element={<TransactionPage />} />
           </Route>
+          <Route path="kalendar" element={<CalendarPage />} />
+          <Route path="kalendar/:id" element={<EventPage />} />
+          <Route path="cile" element={<GoalsPage />} />
+          <Route path="cile/:id" element={<GoalPage />} />
+          <Route path="upozorneni" element={<NotificationsPage />} />
           <Route path="historie" element={<HistoryPage />} />
           <Route path="nastaveni" element={<SettingsPage />} />
           <Route path="clenove" element={<MembersPage />} />

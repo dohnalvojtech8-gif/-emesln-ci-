@@ -7,7 +7,7 @@ import { useCurrentUser } from '../../auth/AuthContext';
 import { Button, Card, EmptyState, ErrorState, FormField, LoadingState, Pill } from '../../components';
 import { useOpenAction } from '../../finance/actions';
 import { FormModal } from '../../finance/FormModal';
-import { repeatLabel } from '../../finance/RecurringForm';
+import { repeatLabel } from '../../finance/RepeatField';
 import { CategoryIcon } from '../../finance/TransactionRow';
 import { useAction } from '../../hooks/useAction';
 import { formatDate, formatDay, todayISO } from '../../lib/dates';

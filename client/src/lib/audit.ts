@@ -6,9 +6,9 @@ import { formatMoney } from './money';
 const FIELDS: Record<string, string> = {
   name: 'Název', title: 'Název', amount: 'Částka', note: 'Poznámka', counterparty: 'Protistrana', status: 'Stav', type: 'Druh', occurred_on: 'Datum', due_on: 'Splatnost',
   visibility: 'Viditelnost', cancel_reason: 'Důvod', start_on: 'Začátek', end_on: 'Konec', opening_balance: 'Počáteční zůstatek', monthly_plan: 'Měsíční plán', role: 'Role',
-  nickname: 'Přezdívka', first_name: 'Jméno', last_name: 'Příjmení', bio: 'O mně', theme: 'Vzhled', archived: 'Skryté',
+  nickname: 'Přezdívka', first_name: 'Jméno', place: 'Místo', starts_on: 'Začátek', ends_on: 'Konec', start_time: 'Čas od', end_time: 'Čas do', until: 'Opakovat do', target: 'Cílová částka', deadline: 'Termín', valid_until: 'Platí do', cancelled: 'Zrušeno', last_name: 'Příjmení', bio: 'O mně', theme: 'Vzhled', archived: 'Skryté',
 };
-const MONEY = new Set(['amount', 'opening_balance', 'monthly_plan']);
+const MONEY = new Set(['amount', 'target', 'opening_balance', 'monthly_plan']);
 const STATUS: Record<string, string> = { planned: 'Plánováno', done: 'Provedeno', cancelled: 'Stornováno', proposed: 'Čeká na schválení', active: 'Platí', paused: 'Pozastaveno', rejected: 'Odmítnuto', ended: 'Ukončeno' };
 
 function valueText(field: string, v: unknown): string {
@@ -21,6 +21,7 @@ function valueText(field: string, v: unknown): string {
   if (field === 'type') return TYPE_LABELS[s as TransactionType] ?? s;
   if (field === 'role') return ROLE_LABELS[s as MemberRole] ?? s;
   if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return formatDate(s);
+  if (/^\d{2}:\d{2}:00$/.test(s)) return s.slice(0, 5);
   return s;
 }
 

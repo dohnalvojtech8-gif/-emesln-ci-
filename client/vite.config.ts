@@ -31,6 +31,7 @@ export default defineConfig({
       workbox: {
         // Data z databáze se nikdy neukládají do mezipaměti, musí být vždy aktuální a soukromá.
         runtimeCaching: [],
+        importScripts: ['push-sw.js'],
       },
     }),
   ],

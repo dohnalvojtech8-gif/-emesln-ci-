@@ -12,6 +12,7 @@ import './styles/components.css';
 import './styles/layout.css';
 import './styles/pages.css';
 import './styles/finance.css';
+import './styles/planning.css';
 
 applyTheme(storedTheme());
 

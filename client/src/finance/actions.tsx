@@ -1,7 +1,11 @@
-import { Banknote, HandCoins, Receipt, Repeat, type LucideIcon } from 'lucide-react';
+import { Banknote, CalendarPlus, HandCoins, Receipt, Repeat, type LucideIcon } from 'lucide-react';
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+import type { CalendarEvent } from '../api/calendar';
 import type { Account, Recurring, ShareStatus, Transaction } from '../api/finance';
+import type { Goal } from '../api/goals';
 import type { Member } from '../api/types';
+import { EventForm } from '../calendar/EventForm';
+import { GoalEntryForm, GoalForm } from '../goals/GoalForms';
 import { AccountForm, DebtForm, TransferForm } from './AccountForms';
 import { MoneyForm, type MoneyFormProps } from './MoneyForm';
 import { CancelForm, ChildForm, ContributeForm, PayBillForm, PayShareForm } from './PayForms';
@@ -17,7 +21,10 @@ export type Action =
   | { kind: 'recurring'; edit?: Recurring }
   | { kind: 'account'; edit?: Account }
   | { kind: 'transfer' }
-  | { kind: 'debt' };
+  | { kind: 'debt' }
+  | { kind: 'event'; edit?: CalendarEvent; day?: string }
+  | { kind: 'goal'; edit?: Goal }
+  | { kind: 'goalEntry'; goal: Goal };
 
 export interface QuickAction {
   label: string;
@@ -32,6 +39,7 @@ export const QUICK_ACTIONS: QuickAction[] = [
   { label: 'Nový příjem', icon: Banknote, group: 'Peníze', action: { kind: 'income' } },
   { label: 'Pravidelná platba', icon: Repeat, group: 'Peníze', action: { kind: 'recurring' } },
   { label: 'Zaplatit podíl', icon: HandCoins, group: 'Peníze', action: { kind: 'share' } },
+  { label: 'Událost', icon: CalendarPlus, group: 'Domácnost', action: { kind: 'event' } },
 ];
 
 const ActionsContext = createContext<(action: Action) => void>(() => {});
@@ -61,6 +69,12 @@ function ActionForm({ action, onClose }: { action: Action; onClose: () => void }
       return <TransferForm onClose={onClose} />;
     case 'debt':
       return <DebtForm onClose={onClose} />;
+    case 'event':
+      return <EventForm edit={action.edit} day={action.day} onClose={onClose} />;
+    case 'goal':
+      return <GoalForm edit={action.edit} onClose={onClose} />;
+    case 'goalEntry':
+      return <GoalEntryForm goal={action.goal} onClose={onClose} />;
   }
 }
 

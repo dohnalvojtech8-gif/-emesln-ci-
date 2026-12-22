@@ -140,6 +140,268 @@ export type Database = {
           },
         ];
       };
+      events: {
+        Row: {
+          allowed_user_ids: string[];
+          amount: number | null;
+          cancelled: boolean;
+          created_at: string;
+          end_time: string | null;
+          ends_on: string;
+          every: number;
+          household_id: string | null;
+          id: string;
+          kind: string;
+          note: string;
+          owner_id: string | null;
+          participant_ids: string[];
+          place: string;
+          remind: number[];
+          responsible_id: string | null;
+          skipped: string[];
+          start_time: string | null;
+          starts_on: string;
+          title: string;
+          unit: string | null;
+          until: string | null;
+          updated_at: string;
+          visibility: Database['public']['Enums']['visibility'];
+        };
+        ComputedFields: never;
+        Insert: {
+          allowed_user_ids?: string[];
+          amount?: number | null;
+          cancelled?: boolean;
+          created_at?: string;
+          end_time?: string | null;
+          ends_on: string;
+          every?: number;
+          household_id?: string | null;
+          id?: string;
+          kind?: string;
+          note?: string;
+          owner_id?: string | null;
+          participant_ids?: string[];
+          place?: string;
+          remind?: number[];
+          responsible_id?: string | null;
+          skipped?: string[];
+          start_time?: string | null;
+          starts_on: string;
+          title: string;
+          unit?: string | null;
+          until?: string | null;
+          updated_at?: string;
+          visibility?: Database['public']['Enums']['visibility'];
+        };
+        Update: {
+          allowed_user_ids?: string[];
+          amount?: number | null;
+          cancelled?: boolean;
+          created_at?: string;
+          end_time?: string | null;
+          ends_on?: string;
+          every?: number;
+          household_id?: string | null;
+          id?: string;
+          kind?: string;
+          note?: string;
+          owner_id?: string | null;
+          participant_ids?: string[];
+          place?: string;
+          remind?: number[];
+          responsible_id?: string | null;
+          skipped?: string[];
+          start_time?: string | null;
+          starts_on?: string;
+          title?: string;
+          unit?: string | null;
+          until?: string | null;
+          updated_at?: string;
+          visibility?: Database['public']['Enums']['visibility'];
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'events_household_id_fkey';
+            columns: ['household_id'];
+            isOneToOne: false;
+            referencedRelation: 'households';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      files: {
+        Row: {
+          allowed_user_ids: string[];
+          created_at: string;
+          deleted_at: string | null;
+          entity_id: string | null;
+          entity_type: string | null;
+          household_id: string | null;
+          id: string;
+          kind: string;
+          mime: string;
+          note: string;
+          owner_id: string;
+          path: string;
+          size: number;
+          title: string;
+          updated_at: string;
+          valid_until: string | null;
+          visibility: Database['public']['Enums']['visibility'];
+        };
+        ComputedFields: never;
+        Insert: {
+          allowed_user_ids?: string[];
+          created_at?: string;
+          deleted_at?: string | null;
+          entity_id?: string | null;
+          entity_type?: string | null;
+          household_id?: string | null;
+          id?: string;
+          kind?: string;
+          mime: string;
+          note?: string;
+          owner_id?: string;
+          path: string;
+          size: number;
+          title: string;
+          updated_at?: string;
+          valid_until?: string | null;
+          visibility?: Database['public']['Enums']['visibility'];
+        };
+        Update: {
+          allowed_user_ids?: string[];
+          created_at?: string;
+          deleted_at?: string | null;
+          entity_id?: string | null;
+          entity_type?: string | null;
+          household_id?: string | null;
+          id?: string;
+          kind?: string;
+          mime?: string;
+          note?: string;
+          owner_id?: string;
+          path?: string;
+          size?: number;
+          title?: string;
+          updated_at?: string;
+          valid_until?: string | null;
+          visibility?: Database['public']['Enums']['visibility'];
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'files_household_id_fkey';
+            columns: ['household_id'];
+            isOneToOne: false;
+            referencedRelation: 'households';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      goal_entries: {
+        Row: {
+          amount: number;
+          cancelled: boolean;
+          created_at: string;
+          day: string;
+          goal_id: string;
+          id: string;
+          note: string;
+          user_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount: number;
+          cancelled?: boolean;
+          created_at?: string;
+          day?: string;
+          goal_id: string;
+          id?: string;
+          note?: string;
+          user_id?: string | null;
+        };
+        Update: {
+          amount?: number;
+          cancelled?: boolean;
+          created_at?: string;
+          day?: string;
+          goal_id?: string;
+          id?: string;
+          note?: string;
+          user_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'goal_entries_goal_id_fkey';
+            columns: ['goal_id'];
+            isOneToOne: false;
+            referencedRelation: 'goal_status';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'goal_entries_goal_id_fkey';
+            columns: ['goal_id'];
+            isOneToOne: false;
+            referencedRelation: 'goals';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      goals: {
+        Row: {
+          allowed_user_ids: string[];
+          created_at: string;
+          deadline: string | null;
+          household_id: string | null;
+          id: string;
+          note: string;
+          owner_id: string | null;
+          status: string;
+          target: number;
+          title: string;
+          updated_at: string;
+          visibility: Database['public']['Enums']['visibility'];
+        };
+        ComputedFields: never;
+        Insert: {
+          allowed_user_ids?: string[];
+          created_at?: string;
+          deadline?: string | null;
+          household_id?: string | null;
+          id?: string;
+          note?: string;
+          owner_id?: string | null;
+          status?: string;
+          target: number;
+          title: string;
+          updated_at?: string;
+          visibility?: Database['public']['Enums']['visibility'];
+        };
+        Update: {
+          allowed_user_ids?: string[];
+          created_at?: string;
+          deadline?: string | null;
+          household_id?: string | null;
+          id?: string;
+          note?: string;
+          owner_id?: string | null;
+          status?: string;
+          target?: number;
+          title?: string;
+          updated_at?: string;
+          visibility?: Database['public']['Enums']['visibility'];
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'goals_household_id_fkey';
+            columns: ['household_id'];
+            isOneToOne: false;
+            referencedRelation: 'households';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       home_tiles: {
         Row: {
           category_ids: string[];
@@ -296,6 +558,77 @@ export type Database = {
             referencedColumns: ['id'];
           },
         ];
+      };
+      notification_settings: {
+        Row: {
+          disabled: string[];
+          lead_days: number;
+          quiet_from: string | null;
+          quiet_to: string | null;
+          repeat_days: number;
+          sound: boolean;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          disabled?: string[];
+          lead_days?: number;
+          quiet_from?: string | null;
+          quiet_to?: string | null;
+          repeat_days?: number;
+          sound?: boolean;
+          user_id: string;
+        };
+        Update: {
+          disabled?: string[];
+          lead_days?: number;
+          quiet_from?: string | null;
+          quiet_to?: string | null;
+          repeat_days?: number;
+          sound?: boolean;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      notifications: {
+        Row: {
+          body: string;
+          created_at: string;
+          id: string;
+          key: string;
+          link: string;
+          pushed_at: string | null;
+          read_at: string | null;
+          title: string;
+          type: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          body?: string;
+          created_at?: string;
+          id?: string;
+          key?: string;
+          link?: string;
+          pushed_at?: string | null;
+          read_at?: string | null;
+          title: string;
+          type: string;
+          user_id: string;
+        };
+        Update: {
+          body?: string;
+          created_at?: string;
+          id?: string;
+          key?: string;
+          link?: string;
+          pushed_at?: string | null;
+          read_at?: string | null;
+          title?: string;
+          type?: string;
+          user_id?: string;
+        };
+        Relationships: [];
       };
       profile_details: {
         Row: {
@@ -695,6 +1028,7 @@ export type Database = {
       };
       user_settings: {
         Row: {
+          calendar_hidden: string[];
           language: string;
           theme: string;
           timezone: string;
@@ -703,6 +1037,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          calendar_hidden?: string[];
           language?: string;
           theme?: string;
           timezone?: string;
@@ -710,6 +1045,7 @@ export type Database = {
           user_id: string;
         };
         Update: {
+          calendar_hidden?: string[];
           language?: string;
           theme?: string;
           timezone?: string;
@@ -765,6 +1101,63 @@ export type Database = {
           visibility?: Database['public']['Enums']['visibility'] | null;
         };
         Relationships: [];
+      };
+      goal_status: {
+        Row: {
+          allowed_user_ids: string[];
+          created_at: string;
+          deadline: string | null;
+          household_id: string | null;
+          id: string;
+          note: string;
+          owner_id: string | null;
+          saved: number;
+          status: string;
+          target: number;
+          title: string;
+          updated_at: string;
+          visibility: Database['public']['Enums']['visibility'];
+        };
+        ComputedFields: never;
+        Insert: {
+          allowed_user_ids?: string[] | null;
+          created_at?: string | null;
+          deadline?: string | null;
+          household_id?: string | null;
+          id?: string | null;
+          note?: string | null;
+          owner_id?: string | null;
+          saved?: never;
+          status?: string | null;
+          target?: number | null;
+          title?: string | null;
+          updated_at?: string | null;
+          visibility?: Database['public']['Enums']['visibility'] | null;
+        };
+        Update: {
+          allowed_user_ids?: string[] | null;
+          created_at?: string | null;
+          deadline?: string | null;
+          household_id?: string | null;
+          id?: string | null;
+          note?: string | null;
+          owner_id?: string | null;
+          saved?: never;
+          status?: string | null;
+          target?: number | null;
+          title?: string | null;
+          updated_at?: string | null;
+          visibility?: Database['public']['Enums']['visibility'] | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'goals_household_id_fkey';
+            columns: ['household_id'];
+            isOneToOne: false;
+            referencedRelation: 'households';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       share_status: {
         Row: {
@@ -825,10 +1218,30 @@ export type Database = {
         }[];
       };
       add_contribution: { Args: { p_account?: string; p_amount: number; p_id: string; p_on: string; p_user?: string }; Returns: string };
+      calendar_items: {
+        Args: { p_from: string; p_to: string };
+        Returns: {
+          amount: number;
+          day: string;
+          done: boolean;
+          end_day: string;
+          end_time: string;
+          id: string;
+          kind: string;
+          owner_id: string;
+          repeats: boolean;
+          source: string;
+          start_time: string;
+          title: string;
+          visibility: Database['public']['Enums']['visibility'];
+        }[];
+      };
       cancel_transaction: { Args: { p_id: string; p_reason?: string }; Returns: undefined };
+      change_event: { Args: { p_day: string; p_event?: Json; p_id: string; p_scope: string }; Returns: string };
       create_household: { Args: { p_name: string }; Returns: string };
       create_invitation: { Args: { p_email: string; p_role?: Database['public']['Enums']['member_role'] }; Returns: string };
       ensure_planned: { Args: Record<PropertyKey, never>; Returns: undefined };
+      ensure_reminders: { Args: Record<PropertyKey, never>; Returns: undefined };
       pay_shared_expense: {
         Args: { p_account?: string; p_cover_own_share?: boolean; p_id: string; p_paid_on: string };
         Returns: undefined;

@@ -1,8 +1,9 @@
-import { House, KeyRound, Palette, ShieldCheck, UserRound, Wallet } from 'lucide-react';
+import { Bell, House, KeyRound, Palette, ShieldCheck, UserRound, Wallet } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { Card, Segmented } from '../components';
 import { FinanceSettings } from './settings/FinanceSettings';
 import { HouseholdSettings } from './settings/HouseholdSettings';
+import { NotificationSettings } from './settings/NotificationSettings';
 import { PasswordForm } from './settings/PasswordForm';
 import { ProfileForm } from './settings/ProfileForm';
 import { SharingForm } from './settings/SharingForm';
@@ -12,6 +13,7 @@ const TABS = [
   { value: 'profil', label: 'Profil' },
   { value: 'domacnost', label: 'Domácnost' },
   { value: 'finance', label: 'Finance' },
+  { value: 'upozorneni', label: 'Upozornění' },
   { value: 'vzhled', label: 'Vzhled' },
   { value: 'sdileni', label: 'Sdílení' },
   { value: 'zabezpeceni', label: 'Heslo' },
@@ -27,6 +29,7 @@ export function SettingsPage() {
     profil: { title: 'Profil', icon: <UserRound size={18} />, body: <ProfileForm /> },
     domacnost: { title: 'Domácnost', icon: <House size={18} />, body: <HouseholdSettings /> },
     finance: { title: 'Kategorie a dlaždice', icon: <Wallet size={18} />, body: <FinanceSettings /> },
+    upozorneni: { title: 'Upozornění', icon: <Bell size={18} />, body: <NotificationSettings /> },
     vzhled: { title: 'Vzhled', icon: <Palette size={18} />, body: <ThemePicker /> },
     sdileni: { title: 'Viditelnost údajů', icon: <ShieldCheck size={18} />, body: <SharingForm /> },
     zabezpeceni: { title: 'Heslo a zabezpečení', icon: <KeyRound size={18} />, body: <PasswordForm /> },

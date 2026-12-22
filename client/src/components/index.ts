@@ -9,3 +9,4 @@ export { NotificationBadge, Pill } from './NotificationBadge';
 export { ProfileAvatar } from './ProfileAvatar';
 export { Segmented } from './Segmented';
 export { EmptyState, ErrorState, LoadingState } from './States';
+export { Switch } from './Switch';

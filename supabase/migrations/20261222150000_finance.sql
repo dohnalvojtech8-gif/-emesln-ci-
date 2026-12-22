@@ -484,7 +484,8 @@ end $$;
 
 -- ───────────────────────── Historie a živé upozornění ─────────────────────────
 
-create function private.audit_money() returns trigger
+-- Společná pro všechny záznamy s vlastníkem, domácností a viditelností, i v dalších modulech.
+create function private.audit_record() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare
   v_old jsonb := case when tg_op <> 'INSERT' then to_jsonb(old) end;
@@ -517,13 +518,14 @@ begin
       when 'income' then 'Příjem' when 'expense' then 'Výdaj' when 'payment' then 'Platba' when 'contribution' then 'Příspěvek'
       when 'refund' then 'Vratka' when 'loan' then 'Půjčka' when 'installment' then 'Splátka' when 'receivable' then 'Pohledávka'
       when 'liability' then 'Závazek' when 'transfer' then 'Převod' when 'purchase' then 'Nákup' when 'sale' then 'Prodej' else 'Jiný pohyb' end
-    when 'recurring_payments' then 'Pravidelná platba' else 'Účet' end;
+    when 'recurring_payments' then 'Pravidelná platba' when 'accounts' then 'Účet' when 'events' then 'Událost' when 'goals' then 'Cíl'
+    when 'files' then 'Dokument' when 'items' then 'Majetek' when 'repairs' then 'Oprava' when 'purchases' then 'Nákup' else tg_table_name end;
   perform private.write_audit(v_household,
     -- Soukromou změnu uvidí jen vlastník záznamu, i kdyby ji vyvolal někdo jiný.
     case when v_op = 'plan' and v_shared then null when v_shared or (to_jsonb(new) ->> 'household_id') is not null then coalesce(v_actor, v_owner) else v_owner end,
     v_op, tg_table_name, new.id::text, case when v_shared then 'shared' else 'private' end,
-    v_what || ': ' || case tg_table_name when 'accounts' then to_jsonb(new) ->> 'name'
-      else (to_jsonb(new) ->> 'title') || ', ' || private.money((to_jsonb(new) ->> 'amount')::bigint, to_jsonb(new) ->> 'currency') end,
+    v_what || ': ' || coalesce(to_jsonb(new) ->> 'title', to_jsonb(new) ->> 'name')
+      || coalesce(', ' || private.money((to_jsonb(new) ->> 'amount')::bigint, coalesce(to_jsonb(new) ->> 'currency', 'CZK')), ''),
     v_old, v_new);
   -- Vybraní členové dostanou jen signál, že si mají data obnovit.
   if new.visibility = 'selected' or (tg_op = 'UPDATE' and old.visibility <> 'private' and not v_shared) then
@@ -538,9 +540,9 @@ begin
   end if;
   return null;
 end $$;
-create trigger audit after insert or update on public.accounts for each row execute function private.audit_money();
-create trigger audit after insert or update on public.recurring_payments for each row execute function private.audit_money();
-create trigger audit after insert or update on public.transactions for each row execute function private.audit_money();
+create trigger audit after insert or update on public.accounts for each row execute function private.audit_record();
+create trigger audit after insert or update on public.recurring_payments for each row execute function private.audit_record();
+create trigger audit after insert or update on public.transactions for each row execute function private.audit_record();
 
 create function private.audit_shares() returns trigger
 language plpgsql security definer set search_path = '' as $$

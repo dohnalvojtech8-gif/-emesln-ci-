@@ -6,7 +6,7 @@ import { useAudit, useMemberName, useMembers } from '../../api/hooks';
 import { useCurrentUser, useHousehold } from '../../auth/AuthContext';
 import { ActivityTimeline, Button, Card, EmptyState, ErrorState, LoadingState, Modal } from '../../components';
 import { useOpenAction } from '../../finance/actions';
-import { repeatLabel } from '../../finance/RecurringForm';
+import { repeatLabel } from '../../finance/RepeatField';
 import { useAction } from '../../hooks/useAction';
 import { formatDate } from '../../lib/dates';
 import { formatDateTime } from '../../lib/format';

@@ -41,6 +41,8 @@ Data si klient načte znovu, a tím projde pravidly přístupu.
 
 Profilové fotky jsou v soukromém úložišti `avatars`, zmenšené na 512 px. Zobrazují se dočasnými odkazy.
 
+Fotky, účtenky a dokumenty popisuje tabulka `files`, samotné soubory jsou v úložišti `files`. Příloha záznamu (`entity_type`, `entity_id`) se řídí viditelností záznamu (`private.can_view_entity`), samostatný dokument má vlastní.
+
 ## Finance
 
 - Částky jsou celá čísla v haléřích (`bigint`), v klientovi je čte a zobrazuje `lib/money.ts`.
@@ -49,6 +51,14 @@ Profilové fotky jsou v soukromém úložišti `avatars`, zmenšené na 512 px. 
 - Měsíc, do kterého výdaj patří, určuje `period` (splatnost, jinak datum pohybu). Skutečná čísla berou jen `status = 'done'`.
 - Nic se nemaže: `cancel_transaction` záznam stornuje a historie ho drží dál.
 - Pravidelné platby připravuje `ensure_planned()` na 45 dní dopředu při otevření aplikace; unikátní dvojice platba a termín brání zdvojení.
+
+## Plánování
+
+- `calendar_items(od, do)` skládá kalendář z událostí, plateb, pravidelných plateb, cílů a dokumentů. Nic se nekopíruje; co si uživatel nechce promítat, skryje klient podle `user_settings.calendar_hidden`.
+- Opakovaná událost je jeden řádek s pravidlem. `change_event` upraví jeden termín, tento a další, nebo budoucí sérii: původní sérii ukončí a založí novou, takže minulé termíny zůstávají, jak byly.
+- Upozornění zapisují jen triggery a `make_reminders` v databázi. Unikátní `key` brání zdvojení. Aplikace volá `ensure_reminders()` při otevření a každých pět minut.
+- Systémové oznámení ukáže aplikace, dokud běží aspoň na pozadí. Oznámení do zavřené aplikace potřebuje odesílač na serveru; service worker (`public/push-sw.js`) je na něj připravený.
+- Vklady na cíl (`goal_entries`) nejsou výdaje a do výdajů se nepočítají.
 
 ## Přidání nového modulu
 
