@@ -28,6 +28,9 @@
 
 ## Render
 
+Web běží na https://nas-domov-49uq.onrender.com (Blueprint `nas-domov`, statický web `nas-domov-49uq`) a po každé změně
+ve větvi se sestaví znovu. Změny v samotném `render.yaml` se musí v Blueprintu potvrdit ručně.
+
 `render.yaml` popisuje statický web. Ručně se zadají dvě hodnoty z nastavení projektu Supabase:
 
 - `VITE_SUPABASE_URL`
