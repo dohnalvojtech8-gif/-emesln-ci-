@@ -63,7 +63,17 @@ create function private.check_purchase_item() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare v public.purchases;
 begin
-  select * into v from public.purchases where id = new.purchase_id;
+  select * into v from public.purchases where id = case when tg_op = 'DELETE' then old.purchase_id else new.purchase_id end;
+  if v.status = 'done' and (select auth.uid()) is not null then
+    -- Někdo nákup mezitím dokončil. Nová položka nesmí zmizet v historii, patří na nový seznam.
+    if tg_op = 'INSERT' then
+      new.purchase_id := public.open_list(v.household_id is not null);
+      select * into v from public.purchases where id = new.purchase_id;
+    else
+      raise exception 'Nákup už je dokončený.' using errcode = 'P0001';
+    end if;
+  end if;
+  if tg_op = 'DELETE' then return old; end if;
   if v.status = 'cancelled' then raise exception 'Nákup je zrušený.' using errcode = 'P0001'; end if;
   if new.for_user_id is not null and (tg_op = 'INSERT' or new.for_user_id is distinct from old.for_user_id)
     and new.for_user_id is distinct from v.owner_id
@@ -72,7 +82,7 @@ begin
   end if;
   return new;
 end $$;
-create trigger check_purchase_item before insert or update on public.purchase_items for each row execute function private.check_purchase_item();
+create trigger check_purchase_item before insert or update or delete on public.purchase_items for each row execute function private.check_purchase_item();
 
 -- Signál k obnovení, ať seznam vidí všichni hned. Do historie změn se jednotlivé položky nepíšou.
 create function private.signal_purchase_item() returns trigger

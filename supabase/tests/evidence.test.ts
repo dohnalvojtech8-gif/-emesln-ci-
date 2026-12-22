@@ -113,6 +113,17 @@ describe('nákupní seznam', () => {
     expect(await one(jan, 'select p.status, t.status::text tx from purchases p join transactions t on t.id = p.transaction_id where p.id = $1', [id])).toEqual({ status: 'cancelled', tx: 'cancelled' });
   });
 
+  it('kdo přidává ve chvíli, kdy druhý nákup dokončí, o položku nepřijde', async () => {
+    const list = (await one(petr, 'select open_list(true) id')).id;
+    const { id: bread } = await one(petr, `insert into purchase_items (purchase_id, name, price, bought) values ($1, 'Chleba', 4000, true) returning id`, [list]);
+    await as(db, petr, 'select finish_purchase($1, 4000, $2, p_shares => $3)', [list, today(), JSON.stringify([{ user_id: petr, amount: 4000 }])]);
+    const { purchase_id } = await one(jan, `insert into purchase_items (purchase_id, name) values ($1, 'Pozdní mléko') returning purchase_id`, [list]);
+    expect(purchase_id).toBe((await one(petr, 'select open_list(true) id')).id);
+    expect(purchase_id).not.toBe(list);
+    await expect(as(db, jan, 'update purchase_items set price = 1 where id = $1', [bread])).rejects.toThrow(/už je dokončený/);
+    await expect(as(db, jan, 'delete from purchase_items where id = $1', [bread])).rejects.toThrow(/už je dokončený/);
+    await as(db, petr, `delete from purchase_items where purchase_id = $1`, [purchase_id]);
+  });
   it('návrhy vycházejí z vlastní historie a nenabízejí, co už na seznamu je', async () => {
     for (const ago of [21, 14, 8]) {
       const id = await list(petr);

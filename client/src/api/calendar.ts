@@ -1,7 +1,7 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { layerOf } from '../lib/calendar';
 import { useCurrentUser } from '../auth/AuthContext';
-import { mustChange, unwrap } from './client';
+import { all, mustChange, unwrap } from './client';
 import type { Json, Tables, TablesInsert } from './database.types';
 import type { Sharing } from './finance';
 import { supabase } from './supabase';
@@ -37,7 +37,7 @@ export function useCalendar(from: string, to: string) {
   return useQuery({
     queryKey: ['calendar', from, to],
     placeholderData: keepPreviousData,
-    queryFn: async () => (await unwrap(supabase.rpc('calendar_items', { p_from: from, p_to: to }))) as unknown as CalendarItem[],
+    queryFn: async () => (await all((a, b) => supabase.rpc('calendar_items', { p_from: from, p_to: to }).order('day').order('source').order('id').range(a, b))) as unknown as CalendarItem[],
     select: (items) => items.filter((i) => !hidden.includes(layerOf(i))),
   });
 }

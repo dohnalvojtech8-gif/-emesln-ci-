@@ -6,6 +6,7 @@ import { Button, Card, EmptyState, ErrorState, LoadingState, Pill, Segmented } f
 import { REPAIR_TONES } from '../../evidence/icons';
 import { PhotoCard } from '../../evidence/PhotoCard';
 import { useOpenAction } from '../../finance/actions';
+import { useMore } from '../../hooks/useMore';
 import { formatDay } from '../../lib/dates';
 import { formatMoney } from '../../lib/money';
 
@@ -19,6 +20,7 @@ export function RepairsPage() {
   const shown = all
     .filter((r) => isOpen(r.status) === (view === 'open'))
     .sort((a, b) => (view === 'open' ? (a.planned_on ?? '9').localeCompare(b.planned_on ?? '9') : (b.done_on ?? '').localeCompare(a.done_on ?? '')));
+  const [visible, more] = useMore(shown);
   const add = (
     <Button variant="primary" icon={<Plus size={16} />} onClick={() => open({ kind: 'repair' })}>
       Nová oprava
@@ -48,7 +50,7 @@ export function RepairsPage() {
       </div>
       {!shown.length && <p className="nd-muted">{view === 'open' ? 'Všechno je opravené.' : 'Zatím nic hotového.'}</p>}
       <div className="nd-goals">
-        {shown.map((r) => (
+        {visible.map((r) => (
           <PhotoCard key={r.id} to={`/evidence/opravy/${r.id}`} url={r.photo?.url} icon={Wrench} title={r.title} badge={<Pill tone={REPAIR_TONES[r.status as RepairState]}>{REPAIR_STATES[r.status as RepairState]}</Pill>}>
             <span className="nd-muted nd-small">
               {[(r.done_on ?? r.planned_on) ? formatDay((r.done_on ?? r.planned_on)!) : 'Bez termínu', r.responsible_id && nameOf(r.responsible_id), r.place].filter(Boolean).join(' · ')}
@@ -57,6 +59,7 @@ export function RepairsPage() {
           </PhotoCard>
         ))}
       </div>
+      {more}
     </>
   );
 }

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { addDays, todayISO } from '../lib/dates';
-import { mustChange, toApiError, unwrap } from './client';
+import { all, inChunks, mustChange, toApiError, unwrap } from './client';
 import type { Database, Enums, Tables } from './database.types';
 import { supabase } from './supabase';
 import type { Visibility } from './types';
@@ -69,16 +69,6 @@ export const run = async (query: PromiseLike<{ error: { message: string; code?: 
   const { error, status } = await query;
   if (error) throw toApiError(error, status);
 };
-const PAGE = 1000;
-/** Načte všechny řádky po stránkách, aby součty nikdy nepočítaly jen část dat. */
-async function all<T>(page: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null; status: number }>): Promise<T[]> {
-  const rows: T[] = [];
-  for (;;) {
-    const part = await unwrap(page(rows.length, rows.length + PAGE - 1));
-    rows.push(...part);
-    if (part.length < PAGE) return rows;
-  }
-}
 
 // ───────────── Čtení ─────────────
 
@@ -141,8 +131,8 @@ export const useMyShares = (userId: string) =>
   useQuery({
     queryKey: key('shares', userId),
     queryFn: async () =>
-      (await unwrap(
-        supabase.from('share_status').select('*').eq('user_id', userId).in('status', ['unpaid', 'partial', 'overdue']).order('due_on', { nullsFirst: true }).order('transaction_id'),
+      (await all((a, b) =>
+        supabase.from('share_status').select('*').eq('user_id', userId).in('status', ['unpaid', 'partial', 'overdue']).order('due_on', { nullsFirst: true }).order('transaction_id').range(a, b),
       )) as unknown as ShareStatus[],
   });
 
@@ -161,10 +151,9 @@ export const useOpenBills = () =>
   useQuery({
     queryKey: key('open-bills'),
     queryFn: async (): Promise<OpenBill[]> => {
-      const open = await unwrap(supabase.from('share_status').select('transaction_id').or('bill_status.eq.planned,status.in.(unpaid,partial,overdue)').neq('status', 'cancelled'));
+      const open = await all((a, b) => supabase.from('share_status').select('transaction_id').or('bill_status.eq.planned,status.in.(unpaid,partial,overdue)').neq('status', 'cancelled').order('transaction_id').order('user_id').range(a, b));
       const ids = [...new Set(open.map((o) => o.transaction_id))];
-      if (!ids.length) return [];
-      const shares = (await unwrap(supabase.from('share_status').select('*').in('transaction_id', ids))) as unknown as ShareStatus[];
+      const shares = (await inChunks(ids, (part) => unwrap(supabase.from('share_status').select('*').in('transaction_id', part)))) as unknown as ShareStatus[];
       const bills = new Map<string, OpenBill>();
       for (const s of shares) {
         const bill = bills.get(s.transaction_id) ?? { id: s.transaction_id, title: s.title, amount: 0, collected: 0, category_id: s.category_id, due_on: s.due_on, paid_by: s.paid_by, planned: s.bill_status === 'planned' };

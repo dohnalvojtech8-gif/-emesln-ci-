@@ -50,7 +50,7 @@ export function RealtimeProvider({ userId, householdId, children }: { userId: st
           setConnected(ok);
           if (!ok) return;
           void household.track({ at: Date.now() });
-          // Po výpadku spojení obnovíme data, aby nic nechybělo.
+          // Obnovíme data, aby nechybělo nic, co se změnilo mezi načtením (nebo výpadkem) a spojením.
           refresh();
         });
       own.on('broadcast', { event: 'changed' }, refresh).subscribe();

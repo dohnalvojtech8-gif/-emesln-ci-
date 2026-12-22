@@ -5,6 +5,7 @@ import { DOCUMENT_KINDS, isImage, useDocuments } from '../../api/files';
 import { useMemberName } from '../../api/hooks';
 import { Button, Card, EmptyState, ErrorState, LoadingState } from '../../components';
 import { useOpenAction } from '../../finance/actions';
+import { useMore } from '../../hooks/useMore';
 import { diffDays, formatDate, todayISO } from '../../lib/dates';
 
 type Kind = keyof typeof DOCUMENT_KINDS;
@@ -20,6 +21,7 @@ export function DocumentsPage() {
   const all = docs.data ?? [];
   const used = (Object.keys(DOCUMENT_KINDS) as Kind[]).filter((k) => all.some((d) => d.kind === k));
   const shown = all.filter((d) => (!kind || d.kind === kind) && plain(`${d.title} ${d.note}`).includes(plain(text.trim())));
+  const [visible, more] = useMore(shown);
   const add = (
     <Button variant="primary" icon={<Plus size={16} />} onClick={() => open({ kind: 'document' })}>
       Přidat dokument
@@ -53,7 +55,7 @@ export function DocumentsPage() {
         {docs.data && !all.length && <EmptyState icon={<FileText size={20} />} title="Zatím žádné dokumenty" text="Smlouvy, záruky, pojištění i účtenky na jednom místě. U každého určíš, kdo ho uvidí." action={add} />}
         {all.length > 0 && !shown.length && <p className="nd-muted nd-small">Nic takového tu není.</p>}
         <ul className="nd-rows">
-          {shown.map((d) => {
+          {visible.map((d) => {
             const left = d.valid_until ? diffDays(today, d.valid_until) : null;
             return (
               <li key={d.id}>
@@ -72,6 +74,7 @@ export function DocumentsPage() {
             );
           })}
         </ul>
+        {more}
       </Card>
     </>
   );

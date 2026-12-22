@@ -185,6 +185,26 @@ describe('kdo co přečte', () => {
   });
 });
 
+describe('rychlá pravidla čtení', () => {
+  it('dávají přesně to samé co společné pravidlo can_view_record', async () => {
+    const own = "(owner_id = (select auth.uid()) and household_id is null) or private.can_view_record(owner_id, household_id, visibility, allowed_user_ids)";
+    const rules: Record<string, string> = { events: own, goals: own, items: own, repairs: own, recurring_payments: own, transactions: `${own} or (owner_id = (select auth.uid()) and type = 'contribution')`, files: `owner_id = (select auth.uid()) or (entity_id is null and (${own})) or (entity_id is not null and private.can_view_entity(entity_type, entity_id))`, messages: 'private.in_conversation(conversation_id)', purchase_items: 'private.can_use_purchase(purchase_id)' };
+    for (const [t, rule] of Object.entries(rules)) {
+      const total = (await sys(`select count(*)::int n from ${t}`))[0].n;
+      expect(total, t).toBeGreaterThan(0);
+      for (const user of [petr, jan, tomas, eva, samotar]) {
+        const seen = (await as(db, user, `select id from ${t} order by id`)).map((r) => r.id);
+        // Totéž počítané bez RLS starým pravidlem, jen s totožností uživatele.
+        await db.query('begin');
+        await db.query(`select set_config('request.jwt.claim.sub', $1, true)`, [user]);
+        const want = (await db.query(`select id from ${t} where ${rule} order by id`)).rows.map((r) => r.id);
+        await db.query('commit');
+        expect(seen, t).toEqual(want);
+      }
+    }
+  });
+});
+
 describe('kdo co změní', () => {
   /** Zkusí přepsat i smazat všechno ve všech tabulkách, sloupec po sloupci. */
   async function attack(user: string, filter: (table: string) => string | null) {

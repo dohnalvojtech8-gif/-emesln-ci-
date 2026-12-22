@@ -271,3 +271,38 @@ revoke all on function public.save_push, public.push_key, public.export_my_data,
 grant execute on function public.save_push, public.push_key, public.export_my_data to authenticated;
 grant execute on function public.set_push_keys, public.claim_push, public.finish_push to service_role;
 revoke all on function private.is_quiet, private.push_wake, private.push_on_notification, private.check_push_secret, private.app_tables, private.make_backup, private.restore_backup, private.tick from public;
+
+-- ── Rychlost ───────────────────────────────────────────────────────────────
+-- Pravidla čtení počítají domácnost a její členy jednou za dotaz, ne pro každý řádek, a databáze v nich může použít indexy.
+-- Význam je stejný jako u private.can_view_record, shodu hlídá supabase/tests/prava.test.ts.
+create function private.my_members() returns uuid[] language sql stable security definer set search_path = '' as $$
+  select array_agg(user_id) from public.household_members where household_id = private.my_household()
+$$;
+revoke all on function private.my_members from public;
+grant execute on function private.my_members to authenticated;
+
+do $$
+declare
+  v_rule constant text := $rule$
+    (household_id is null and owner_id = (select auth.uid()))
+    or (household_id = (select private.my_household()) and (visibility = 'shared' or owner_id = (select auth.uid()) or (select auth.uid()) = any (allowed_user_ids)))
+    or (household_id is null and visibility <> 'private' and owner_id = any ((select private.my_members())::uuid[]) and (visibility = 'shared' or (select auth.uid()) = any (allowed_user_ids)))
+  $rule$;
+begin
+  execute format('alter policy "záznam podle viditelnosti" on public.transactions using (%s or (owner_id = (select auth.uid()) and type = ''contribution''))', v_rule);
+  execute format('alter policy "pravidelná platba podle viditelnosti" on public.recurring_payments using (%s)', v_rule);
+  execute format('alter policy "událost podle viditelnosti" on public.events using (%s)', v_rule);
+  execute format('alter policy "cíl podle viditelnosti" on public.goals using (%s)', v_rule);
+  execute format('alter policy "majetek podle viditelnosti" on public.items using (%s)', v_rule);
+  execute format('alter policy "oprava podle viditelnosti" on public.repairs using (%s)', v_rule);
+  execute format('alter policy "soubor podle záznamu nebo vlastní viditelnosti" on public.files using (owner_id = (select auth.uid())
+    or (entity_id is null and (%s)) or (entity_id is not null and private.can_view_entity(entity_type, entity_id)))', v_rule);
+end $$;
+
+create function private.my_conversations() returns uuid[] language sql stable security definer set search_path = '' as $$
+  select array_agg(conversation_id) from public.conversation_members where user_id = (select auth.uid())
+$$;
+revoke all on function private.my_conversations from public;
+grant execute on function private.my_conversations to authenticated;
+alter policy "zprávy čtou účastníci" on public.messages using (conversation_id = any ((select private.my_conversations())::uuid[]));
+alter policy "položky vidí, kdo vidí nákup" on public.purchase_items using (exists (select 1 from public.purchases p where p.id = purchase_id));

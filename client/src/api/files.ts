@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { toJpeg } from '../lib/image';
-import { ApiError, mustChange, unwrap } from './client';
+import { all, ApiError, inChunks, mustChange, unwrap } from './client';
 import type { Tables, TablesInsert } from './database.types';
 import type { Sharing } from './finance';
 import { signedUrls } from './storage';
@@ -25,8 +25,7 @@ const withUrls = async (rows: FileRow[]): Promise<FileItem[]> => {
 
 /** Přílohy několika záznamů jedním dotazem, od nejstarší. */
 export async function filesOf(entity: FileEntity, ids: string[]): Promise<FileItem[]> {
-  if (!ids.length) return [];
-  return withUrls(await unwrap(supabase.from('files').select('*').eq('entity_type', entity).in('entity_id', ids).is('deleted_at', null).order('created_at')));
+  return withUrls(await inChunks(ids, (part) => unwrap(supabase.from('files').select('*').eq('entity_type', entity).in('entity_id', part).is('deleted_at', null).order('created_at'))));
 }
 export const useFiles = (entity: FileEntity, id: string) => useQuery({ queryKey: ['files', entity, id], queryFn: () => filesOf(entity, [id]) });
 
@@ -85,7 +84,17 @@ export const DOCUMENT_KINDS: Record<Exclude<FileKind, 'photo'>, string> = {
 export const useDocuments = () =>
   useQuery({
     queryKey: ['files', 'documents'],
-    queryFn: async () => withUrls(await unwrap(supabase.from('files').select('*').neq('kind', 'photo').or('entity_type.is.null,entity_type.neq.message').is('deleted_at', null).order('created_at', { ascending: false }).limit(500))),
+    queryFn: (): Promise<FileRow[]> =>
+      all((a, b) =>
+        supabase.from('files').select('*').neq('kind', 'photo').or('entity_type.is.null,entity_type.neq.message').is('deleted_at', null).order('created_at', { ascending: false }).order('id').range(a, b),
+      ),
+  });
+
+/** Jeden dokument i s dočasným odkazem na soubor. */
+export const useDocument = (id: string) =>
+  useQuery({
+    queryKey: ['files', 'document', id],
+    queryFn: async (): Promise<FileItem | null> => (await withUrls(await unwrap(supabase.from('files').select('*').eq('id', id).is('deleted_at', null))))[0] ?? null,
   });
 
 export interface DocumentInput {

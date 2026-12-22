@@ -6,6 +6,7 @@ import { Button, Card, EmptyState, ErrorState, LoadingState, Pill } from '../../
 import { ITEM_ICONS } from '../../evidence/icons';
 import { PhotoCard } from '../../evidence/PhotoCard';
 import { useOpenAction } from '../../finance/actions';
+import { useMore } from '../../hooks/useMore';
 import { countLabel } from '../../lib/dates';
 import { formatMoney } from '../../lib/money';
 
@@ -21,6 +22,7 @@ export function ItemsPage() {
   const all = items.data ?? [];
   const used = (Object.keys(ITEM_CATEGORIES) as ItemCategory[]).filter((c) => all.some((i) => i.category === c));
   const shown = all.filter((i) => (gone ? i.status !== 'owned' : i.status === 'owned') && (!category || i.category === category) && plain(`${i.title} ${i.place}`).includes(plain(text.trim())));
+  const [visible, more] = useMore(shown);
   const value = shown.reduce((a, i) => a + (i.estimated_value ?? i.price ?? 0), 0);
   const add = (
     <Button variant="primary" icon={<Plus size={16} />} onClick={() => open({ kind: 'item' })}>
@@ -62,7 +64,7 @@ export function ItemsPage() {
         {value > 0 && !gone && `, hodnota asi ${formatMoney(value)}`}
       </p>
       <div className="nd-goals">
-        {shown.map((i) => (
+        {visible.map((i) => (
           <PhotoCard
             key={i.id}
             to={`/evidence/majetek/${i.id}`}
@@ -76,6 +78,7 @@ export function ItemsPage() {
           </PhotoCard>
         ))}
       </div>
+      {more}
     </>
   );
 }

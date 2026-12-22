@@ -567,3 +567,9 @@ textarea.nd-field__control {
     pointer-events: none;
   }
 }
+
+.nd-more-rows {
+  display: flex;
+  justify-content: center;
+  padding-top: 12px;
+}

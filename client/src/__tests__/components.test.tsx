@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { AuditItem, Member } from '../api/types';
-import { ActivityTimeline, DataTable, EmptyState, FormField, NotificationBadge, ProfileAvatar, Segmented } from '../components';
+import { ActivityTimeline, DataTable, EmptyState, ErrorBoundary, FormField, NotificationBadge, ProfileAvatar, Segmented } from '../components';
 import { formatDateLong, formatRelative, initials } from '../lib/format';
 
 afterEach(cleanup);
@@ -83,5 +83,20 @@ describe('formátování', () => {
   });
   it('dlouhé datum začíná velkým písmenem, měsíc malým', () => {
     expect(formatDateLong(new Date('2026-12-22T12:00:00Z'))).toMatch(/^Úterý 22\. prosince 2026$/);
+  });
+});
+
+describe('ErrorBoundary', () => {
+  it('chyba na stránce ukáže zprávu a přechodem jinam zmizí', () => {
+    const quiet = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const Broken = () => {
+      throw new Error('technická chyba');
+    };
+    const view = render(<ErrorBoundary resetKey="/a"><Broken /></ErrorBoundary>);
+    expect(screen.getByRole('alert').textContent).toMatch(/nepovedla otevřít/);
+    expect(screen.queryByText(/technická/)).toBeNull();
+    view.rerender(<ErrorBoundary resetKey="/b"><p>Jiná stránka</p></ErrorBoundary>);
+    expect(screen.getByText('Jiná stránka')).toBeTruthy();
+    quiet.mockRestore();
   });
 });

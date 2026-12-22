@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { ApiError } from './api/client';
 import { App } from './App';
+import { ErrorBoundary } from './components';
 import { AuthProvider } from './auth/AuthContext';
 import { ToastProvider } from './hooks/useToast';
 import { applyTheme, storedTheme } from './lib/theme';
@@ -20,6 +21,15 @@ import './styles/chat.css';
 
 applyTheme(storedTheme());
 
+// Po vydání nové verze už staré části stránek na serveru nejsou. Aplikace se jednou načte znovu a pokračuje v nové.
+window.addEventListener('vite:preloadError', (event) => {
+  const last = Number(sessionStorage.getItem('nd-reload') ?? 0);
+  if (!navigator.onLine || Date.now() - last < 60_000) return;
+  event.preventDefault();
+  sessionStorage.setItem('nd-reload', String(Date.now()));
+  window.location.reload();
+});
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -32,14 +42,16 @@ const queryClient = new QueryClient({
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <ToastProvider>
-          <AuthProvider>
-            <App />
-          </AuthProvider>
-        </ToastProvider>
-      </BrowserRouter>
-    </QueryClientProvider>
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        <BrowserRouter>
+          <ToastProvider>
+            <AuthProvider>
+              <App />
+            </AuthProvider>
+          </ToastProvider>
+        </BrowserRouter>
+      </QueryClientProvider>
+    </ErrorBoundary>
   </StrictMode>,
 );

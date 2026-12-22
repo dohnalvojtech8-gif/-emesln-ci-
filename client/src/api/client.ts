@@ -61,6 +61,22 @@ export async function unwrap<T>(query: PromiseLike<{ data: T; error: RawError | 
   return data as NonNullable<T>;
 }
 
+const PAGE = 1000;
+/** Načte všechny řádky po stránkách. Server jich najednou vydá nejvýš tisíc a zbytek by tiše chyběl. */
+export async function all<T>(page: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: RawError | null; status: number }>): Promise<T[]> {
+  const rows: T[] = [];
+  for (;;) {
+    const part = await unwrap(page(rows.length, rows.length + PAGE - 1));
+    rows.push(...part);
+    if (part.length < PAGE) return rows;
+  }
+}
+/** Dotaz podle mnoha čísel záznamů po částech, aby se vešel do adresy. */
+export async function inChunks<T>(ids: string[], query: (part: string[]) => Promise<T[]>, size = 100): Promise<T[]> {
+  const parts = Array.from({ length: Math.ceil(ids.length / size) }, (_, i) => ids.slice(i * size, (i + 1) * size));
+  return (await Promise.all(parts.map(query))).flat();
+}
+
 /** Pro úpravy: pravidla přístupu cizí řádek tiše přeskočí, proto ověříme, že se opravdu něco změnilo. */
 export async function mustChange(query: PromiseLike<{ data: unknown[] | null; error: RawError | null; status?: number }>): Promise<void> {
   const rows = await unwrap(query);

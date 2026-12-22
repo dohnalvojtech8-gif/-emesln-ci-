@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { mustChange, unwrap } from './client';
+import { all, mustChange, unwrap } from './client';
 import type { Tables, TablesUpdate } from './database.types';
 import { filesOf, isImage, type FileItem } from './files';
 import type { Sharing } from './finance';
@@ -22,7 +22,7 @@ export const useItems = () =>
   useQuery({
     queryKey: ['items'],
     queryFn: async (): Promise<WithPhoto<Item>[]> => {
-      const rows = await unwrap(supabase.from('items').select('*').order('title').limit(1000));
+      const rows = await all((a, b) => supabase.from('items').select('*').order('title').order('id').range(a, b));
       const files = await filesOf('item', rows.map((r) => r.id));
       return rows.map((r) => ({ ...r, photo: firstPhoto(files, r.id) }));
     },
@@ -31,7 +31,7 @@ export const useRepairs = () =>
   useQuery({
     queryKey: ['repairs'],
     queryFn: async (): Promise<WithPhoto<Repair>[]> => {
-      const rows = await unwrap(supabase.from('repairs').select('*').order('created_at', { ascending: false }).limit(1000));
+      const rows = await all((a, b) => supabase.from('repairs').select('*').order('created_at', { ascending: false }).order('id').range(a, b));
       const files = await filesOf('repair', rows.map((r) => r.id));
       return rows.map((r) => ({ ...r, photo: firstPhoto(files, r.id) }));
     },

@@ -1,8 +1,8 @@
 import { WifiOff } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { ensurePlanned } from '../api/finance';
-import { Drawer } from '../components';
+import { Drawer, ErrorBoundary, LoadingState } from '../components';
 import { ActionsProvider } from '../finance/actions';
 import { useNotifier } from '../hooks/useNotifier';
 import { useOnline } from '../hooks/useOnline';
@@ -58,7 +58,11 @@ export function AppShell() {
           </p>
         )}
         <main className="nd-shell__content" id="obsah">
-          <Outlet />
+          <ErrorBoundary resetKey={pathname}>
+            <Suspense fallback={<LoadingState rows={6} />}>
+              <Outlet />
+            </Suspense>
+          </ErrorBoundary>
         </main>
       </div>
       <aside className="nd-shell__side" aria-label="Panel domácnosti">
