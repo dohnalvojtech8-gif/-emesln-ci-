@@ -87,6 +87,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       options: { data: { first_name: input.firstName.trim(), last_name: input.lastName.trim() }, emailRedirectTo: returnUrl() },
     });
     if (error) throw toApiError(error);
+    // U už ověřeného účtu server žádný e-mail nepošle a pozná se to jen podle prázdného seznamu identit.
+    if (data.user?.identities?.length === 0) throw toApiError({ message: '', code: 'user_already_exists', status: 400 });
     return !data.session;
   }, []);
 

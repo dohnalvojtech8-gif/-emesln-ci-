@@ -33,7 +33,7 @@ export function LoadingState({ label = 'Načítám…', rows }: { label?: string
 }
 
 export function ErrorState({ error, onRetry, title = 'Data se nepodařilo načíst' }: { error?: unknown; onRetry?: () => void; title?: string }) {
-  const message = error instanceof ApiError ? error.message : 'Zkuste to prosím znovu.';
+  const message = error instanceof ApiError ? error.message : 'Zkus to prosím znovu.';
   return (
     <div className="nd-state nd-state--error" role="alert">
       <span className="nd-state__icon">

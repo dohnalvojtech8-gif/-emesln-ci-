@@ -12,7 +12,7 @@ export function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const { busy, error, submit } = useSubmit(() => login(email, password), 'Přihlášení se nezdařilo.');
-  const expired = linkError ? 'Odkaz z e-mailu už neplatí. Nech si poslat nový.' : null;
+  const expired = linkError ? 'Odkaz z e-mailu už neplatí. Pokud už jednou fungoval, účet je ověřený a stačí se přihlásit.' : null;
 
   return (
     <AuthLayout

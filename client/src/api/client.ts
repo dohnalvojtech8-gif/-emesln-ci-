@@ -18,21 +18,22 @@ interface RawError {
 
 const MESSAGES: Record<string, string> = {
   invalid_credentials: 'Nesprávný e-mail nebo heslo.',
-  email_not_confirmed: 'E-mail ještě není ověřený. Otevřete odkaz, který vám přišel.',
-  user_already_exists: 'Účet s tímto e-mailem už existuje.',
-  email_exists: 'Účet s tímto e-mailem už existuje.',
+  email_not_confirmed: 'E-mail ještě není ověřený. Otevři odkaz, který ti přišel.',
+  user_already_exists: 'Účet s tímto e-mailem už existuje. Vrať se na přihlášení, tam jde heslo i obnovit.',
+  email_exists: 'Účet s tímto e-mailem už existuje. Vrať se na přihlášení, tam jde heslo i obnovit.',
+  email_address_not_authorized: 'Na tuhle adresu teď e-mail odeslat nejde. Dej vědět správci domácnosti.',
   email_address_invalid: 'E-mail nemá platný tvar.',
   validation_failed: 'E-mail nemá platný tvar.',
-  weak_password: 'Heslo je příliš slabé. Zvolte alespoň 10 znaků.',
+  weak_password: 'Heslo je příliš slabé. Zvol alespoň 10 znaků.',
   same_password: 'Nové heslo musí být jiné než to současné.',
   current_password_invalid: 'Současné heslo není správně.',
-  over_email_send_rate_limit: 'E-mailů se odeslalo příliš mnoho. Zkuste to prosím později.',
-  over_request_rate_limit: 'Příliš mnoho pokusů. Zkuste to prosím za chvíli.',
+  over_email_send_rate_limit: 'E-mailů se odeslalo příliš mnoho. Zkus to prosím později.',
+  over_request_rate_limit: 'Příliš mnoho pokusů. Zkus to prosím za chvíli.',
   signup_disabled: 'Registrace je teď vypnutá.',
-  otp_expired: 'Odkaz už neplatí. Nechte si poslat nový.',
-  session_not_found: 'Přihlášení vypršelo. Přihlaste se prosím znovu.',
-  PGRST301: 'Přihlášení vypršelo. Přihlaste se prosím znovu.',
-  PGRST303: 'Přihlášení vypršelo. Přihlaste se prosím znovu.',
+  otp_expired: 'Odkaz už neplatí. Nech si poslat nový.',
+  session_not_found: 'Přihlášení vypršelo. Přihlas se prosím znovu.',
+  PGRST301: 'Přihlášení vypršelo. Přihlas se prosím znovu.',
+  PGRST303: 'Přihlášení vypršelo. Přihlas se prosím znovu.',
   '23514': 'Některý z údajů nemá platnou hodnotu.',
 };
 
@@ -45,12 +46,12 @@ export function toApiError(err: RawError, status = err.status ?? 0): ApiError {
   if (code === 'P0001') return new ApiError(status || 400, code, err.message);
   if (code === '42501') {
     const technical = /permission denied|row-level security/i.test(err.message);
-    return new ApiError(status || 403, code, technical ? 'K této akci nemáte oprávnění.' : err.message);
+    return new ApiError(status || 403, code, technical ? 'K této akci nemáš oprávnění.' : err.message);
   }
   if (err.name === 'AuthRetryableFetchError' || /failed to fetch|network|load failed/i.test(err.message)) {
-    return new ApiError(0, 'NETWORK', 'Nelze se spojit se serverem. Zkontrolujte připojení k internetu.');
+    return new ApiError(0, 'NETWORK', 'Nelze se spojit se serverem. Zkontroluj připojení k internetu.');
   }
-  return new ApiError(status || 500, code || 'UNKNOWN', 'Něco se nepovedlo. Zkuste to prosím znovu.');
+  return new ApiError(status || 500, code || 'UNKNOWN', 'Něco se nepovedlo. Zkus to prosím znovu.');
 }
 
 /** Vrátí data odpovědi, nebo vyhodí srozumitelnou chybu. */
@@ -80,7 +81,7 @@ export async function inChunks<T>(ids: string[], query: (part: string[]) => Prom
 /** Pro úpravy: pravidla přístupu cizí řádek tiše přeskočí, proto ověříme, že se opravdu něco změnilo. */
 export async function mustChange(query: PromiseLike<{ data: unknown[] | null; error: RawError | null; status?: number }>): Promise<void> {
   const rows = await unwrap(query);
-  if (!rows.length) throw new ApiError(403, 'FORBIDDEN', 'K této akci nemáte oprávnění.');
+  if (!rows.length) throw new ApiError(403, 'FORBIDDEN', 'K této akci nemáš oprávnění.');
 }
 
 export const errorMessage = (err: unknown, fallback = 'Uložení se nezdařilo.') => (err instanceof ApiError ? err.message : fallback);
