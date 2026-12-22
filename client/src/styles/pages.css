@@ -16,7 +16,7 @@
 }
 .nd-welcome__eyebrow {
   font-size: var(--nd-fs-sm);
-  color: var(--nd-accent);
+  color: var(--nd-accent-text);
   font-weight: 600;
 }
 .nd-welcome__title {

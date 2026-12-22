@@ -106,7 +106,7 @@
   border-radius: 50%;
   overflow: hidden;
   background: var(--nd-accent-soft);
-  color: var(--nd-accent-light);
+  color: var(--nd-accent-text);
 }
 .nd-chat-icon img {
   width: 100%;
@@ -152,7 +152,7 @@
   color: var(--nd-text-2);
 }
 .nd-room__title .nd-room__typing {
-  color: var(--nd-accent-light);
+  color: var(--nd-accent-text);
 }
 .nd-room__pinned {
   flex: none;
@@ -164,7 +164,7 @@
   border: 0;
   border-bottom: 1px solid var(--nd-border);
   background: var(--nd-surface);
-  color: var(--nd-accent-light);
+  color: var(--nd-accent-text);
   text-align: left;
   cursor: pointer;
 }
@@ -213,7 +213,7 @@
   display: flex;
   align-items: center;
   gap: var(--nd-space-3);
-  color: var(--nd-accent-light);
+  color: var(--nd-accent-text);
 }
 .nd-room__new::before,
 .nd-room__new::after {
@@ -296,7 +296,7 @@
   line-height: 1.45;
 }
 .nd-msg__bubble p a {
-  color: var(--nd-accent-light);
+  color: var(--nd-accent-text);
   text-decoration: underline;
 }
 .nd-msg__bubble--deleted p {
@@ -352,7 +352,7 @@
 }
 .nd-msg__quote strong {
   font-size: var(--nd-fs-xs);
-  color: var(--nd-accent-light);
+  color: var(--nd-accent-text);
 }
 .nd-msg__quote span {
   display: -webkit-box;
@@ -399,7 +399,7 @@
 .nd-msg__file svg,
 .nd-msg__record svg {
   flex: none;
-  color: var(--nd-accent-light);
+  color: var(--nd-accent-text);
 }
 .nd-msg__record > span {
   min-width: 0;
@@ -448,7 +448,7 @@
   height: 40px;
   border: 0;
   border-radius: 50%;
-  background: var(--nd-accent);
+  background: var(--nd-accent-solid);
   color: var(--nd-text-on-accent);
   cursor: pointer;
 }

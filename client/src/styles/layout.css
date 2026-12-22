@@ -59,7 +59,7 @@
   flex: none;
 }
 .nd-brand__name {
-  background: var(--nd-accent-gradient);
+  background: var(--nd-logo-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -67,6 +67,11 @@
   font-size: var(--nd-fs-md);
 }
 .nd-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nd-nav__members {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -96,7 +101,7 @@
   background: var(--nd-surface);
 }
 .nd-nav__link.active {
-  color: var(--nd-accent);
+  color: var(--nd-accent-text);
   background: linear-gradient(90deg, var(--nd-accent-soft), transparent);
 }
 .nd-nav__link.active::before {
@@ -210,6 +215,13 @@
   display: none;
 }
 
+/* Na širokém monitoru jsou členové v pravém panelu, v menu by byli podruhé. */
+@media (min-width: 1280px) {
+  .nd-nav__members {
+    display: none;
+  }
+}
+
 /* ===== Tablet ===== */
 @media (max-width: 1279px) {
   .nd-shell {
@@ -292,7 +304,7 @@
     min-height: 48px;
   }
   .nd-bottomnav__link.active {
-    color: var(--nd-accent);
+    color: var(--nd-accent-text);
   }
   .nd-bottomnav__link .nd-badge {
     position: absolute;
@@ -395,7 +407,7 @@
   background: var(--nd-accent-soft);
 }
 .nd-panel__link.active svg {
-  color: var(--nd-accent-light);
+  color: var(--nd-accent-text);
 }
 .nd-panel__members {
   display: flex;
@@ -482,7 +494,7 @@
   background: none;
   padding: 0;
   font: inherit;
-  color: var(--nd-accent-light);
+  color: var(--nd-accent-text);
   cursor: pointer;
 }
 .nd-auth__footer a:hover,

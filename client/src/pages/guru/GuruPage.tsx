@@ -97,7 +97,11 @@ function SafeMoney({ facts: f }: { facts: MyGuruFacts }) {
             <span className="nd-muted">{until}</span>
           </p>
           <p>
-            {formatMoney(m.balance)} na účtu neznamená {formatMoney(m.balance)} volných peněz.{' '}
+            {m.balance > 0
+              ? `${formatMoney(m.balance)} na účtu neznamená ${formatMoney(m.balance)} volných peněz. `
+              : m.balance < 0
+                ? 'Účty jsou dohromady v minusu. '
+                : 'Na účtech teď nic není. '}
             {m.ready < 0
               ? `Na platby a běžné výdaje odhadem chybí ${formatMoney(-m.ready)}.`
               : m.safe < 0

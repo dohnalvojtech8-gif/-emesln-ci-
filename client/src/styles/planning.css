@@ -266,7 +266,7 @@
   font-weight: 700;
 }
 .nd-year__today {
-  background: var(--nd-accent);
+  background: var(--nd-accent-solid);
   color: var(--nd-text-on-accent);
 }
 .nd-year__grid > .nd-year__out {
@@ -299,7 +299,7 @@
   flex: none;
   font-size: var(--nd-fs-xs);
   font-weight: 650;
-  color: var(--nd-accent-light);
+  color: var(--nd-accent-text);
 }
 .nd-device {
   display: flex;
@@ -312,7 +312,7 @@
 }
 .nd-device > svg {
   flex: none;
-  color: var(--nd-accent-light);
+  color: var(--nd-accent-text);
 }
 .nd-device > span {
   flex: 1;
@@ -362,7 +362,7 @@
   height: 120px;
   overflow: hidden;
   background: radial-gradient(260px 120px at 80% 0%, var(--nd-accent-glow), transparent 70%), var(--nd-surface-hover);
-  color: var(--nd-accent-light);
+  color: var(--nd-accent-text);
 }
 .nd-goal__photo img,
 .nd-goal-detail__photo img {

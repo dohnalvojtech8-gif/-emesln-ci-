@@ -16,6 +16,8 @@ export type Condition = keyof typeof CONDITIONS;
 export const REPAIR_STATES = { planned: 'Naplánováno', working: 'Opravuje se', done: 'Hotovo', cancelled: 'Zrušeno' } as const;
 export type RepairState = keyof typeof REPAIR_STATES;
 
+/** Česká abeceda a čísla podle hodnoty, tedy Židle 2 před Židlí 10. */
+const byTitle = new Intl.Collator('cs', { numeric: true });
 const firstPhoto = (files: FileItem[], id: string) => files.find((f) => f.entity_id === id && isImage(f)) ?? null;
 
 export const useItems = () =>
@@ -24,7 +26,7 @@ export const useItems = () =>
     queryFn: async (): Promise<WithPhoto<Item>[]> => {
       const rows = await all((a, b) => supabase.from('items').select('*').order('title').order('id').range(a, b));
       const files = await filesOf('item', rows.map((r) => r.id));
-      return rows.map((r) => ({ ...r, photo: firstPhoto(files, r.id) }));
+      return rows.map((r) => ({ ...r, photo: firstPhoto(files, r.id) })).sort((a, b) => byTitle.compare(a.title, b.title));
     },
   });
 export const useRepairs = () =>

@@ -26,7 +26,7 @@
   color: var(--nd-text-2);
 }
 .nd-suggest__title svg {
-  color: var(--nd-accent-light);
+  color: var(--nd-accent-text);
 }
 .nd-suggest__list {
   display: flex;
@@ -56,7 +56,7 @@
 }
 .nd-suggest__list button > svg {
   flex: none;
-  color: var(--nd-accent-light);
+  color: var(--nd-accent-text);
 }
 .nd-suggest__list button > span {
   display: flex;
@@ -168,6 +168,15 @@
   min-width: 0;
   font-size: var(--nd-fs-sm);
   color: var(--nd-text-2);
+}
+@media (max-width: 359px) {
+  .nd-checkout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .nd-checkout__total {
+    justify-content: space-between;
+  }
 }
 .nd-checkout__total > span:first-child {
   display: flex;

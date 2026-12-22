@@ -141,7 +141,7 @@ function CompareCard({ data: { now, before }, partial }: { data: Comparison; par
   ];
   return (
     <Card className="nd-reports__wide" title="Srovnání">
-      <div className="nd-table-wrap">
+      <div className="nd-table-wrap" tabIndex={0} role="group" aria-label="Tabulka">
         <table className="nd-charttable">
           <thead>
             <tr>

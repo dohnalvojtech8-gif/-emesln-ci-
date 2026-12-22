@@ -77,7 +77,7 @@
   color: var(--nd-text);
 }
 .nd-chip[aria-pressed='true'] svg {
-  color: var(--nd-accent-light);
+  color: var(--nd-accent-text);
 }
 .nd-chip--quiet {
   background: none;
@@ -166,7 +166,7 @@
 }
 .nd-more summary {
   cursor: pointer;
-  color: var(--nd-accent-light);
+  color: var(--nd-accent-text);
   font-size: var(--nd-fs-sm);
   font-weight: 600;
   min-height: 40px;
@@ -241,7 +241,7 @@
   display: grid;
   place-items: center;
   background: var(--nd-accent-soft);
-  color: var(--nd-accent-light);
+  color: var(--nd-accent-text);
 }
 .nd-row__icon--violet { background: var(--nd-violet-soft); color: var(--nd-violet); }
 .nd-row__icon--blue { background: var(--nd-blue-soft); color: var(--nd-blue); }
@@ -377,7 +377,7 @@
 }
 .nd-tabs a.active {
   background: var(--nd-surface-2);
-  color: var(--nd-accent-light);
+  color: var(--nd-accent-text);
   box-shadow: 0 0 0 1px var(--nd-accent-border);
 }
 .nd-toolbar {
@@ -581,7 +581,7 @@
   height: 42px;
   border-radius: var(--nd-radius);
   background: var(--nd-accent-soft);
-  color: var(--nd-accent-light);
+  color: var(--nd-accent-text);
 }
 .nd-quick button:first-child {
   background: var(--nd-accent-gradient);
@@ -877,7 +877,7 @@
     height: 36px;
     border-radius: 11px;
     background: var(--nd-accent-soft);
-    color: var(--nd-accent-light);
+    color: var(--nd-accent-text);
   }
 }
 @keyframes nd-sheet {

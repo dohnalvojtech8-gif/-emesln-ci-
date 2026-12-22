@@ -60,7 +60,7 @@ export function ChartTable({ head, rows }: { head: string[]; rows: { key: string
   return (
     <details className="nd-more">
       <summary>Jako tabulka</summary>
-      <div className="nd-table-wrap">
+      <div className="nd-table-wrap" tabIndex={0} role="group" aria-label="Tabulka">
         <table className="nd-charttable">
           <thead>
             <tr>

@@ -1,7 +1,7 @@
 {
   "name": "nas-domov",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Náš domov – soukromý domácí informační a organizační systém",
   "workspaces": [
     "client",

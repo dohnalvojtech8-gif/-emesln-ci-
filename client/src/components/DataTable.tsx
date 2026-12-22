@@ -25,7 +25,7 @@ export function DataTable<T>({ columns, rows, rowKey, caption, empty, pagination
   const pages = pagination ? Math.max(1, Math.ceil(pagination.total / pagination.limit)) : 1;
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-      <div className="nd-table-wrap">
+      <div className="nd-table-wrap" tabIndex={0} role="group" aria-label="Tabulka">
         <table className="nd-table">
           {caption && <caption className="nd-visually-hidden">{caption}</caption>}
           <thead>

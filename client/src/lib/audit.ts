@@ -1,3 +1,4 @@
+import { THEMES } from './theme';
 import { TYPE_LABELS, type TransactionType } from '../api/finance';
 import { ROLE_LABELS, VISIBILITY_LABELS, type MemberRole, type Visibility } from '../api/types';
 import { formatDate } from './dates';
@@ -19,6 +20,7 @@ function valueText(field: string, v: unknown): string {
   if (field === 'status') return STATUS[s] ?? s;
   if (field === 'visibility') return VISIBILITY_LABELS[s as Visibility] ?? s;
   if (field === 'type') return TYPE_LABELS[s as TransactionType] ?? s;
+  if (field === 'theme') return THEMES.find((t) => t.value === s)?.label ?? s;
   if (field === 'role') return ROLE_LABELS[s as MemberRole] ?? s;
   if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return formatDate(s);
   if (/^\d{2}:\d{2}:00$/.test(s)) return s.slice(0, 5);

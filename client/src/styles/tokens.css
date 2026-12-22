@@ -28,7 +28,11 @@
   --nd-accent-soft: rgba(139, 92, 246, 0.14);
   --nd-accent-border: rgba(139, 92, 246, 0.45);
   --nd-accent-glow: rgba(139, 92, 246, 0.28);
-  --nd-accent-gradient: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 45%, #3b82f6 100%);
+  --nd-accent-gradient: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 45%, #2563eb 100%);
+  --nd-logo-gradient: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 45%, #3b82f6 100%);
+  /* Plocha pod bílým textem a text v barvě akcentu mají kontrast aspoň 4,5 : 1. */
+  --nd-accent-solid: #7c3aed;
+  --nd-accent-text: var(--nd-accent-light);
   --nd-text-on-accent: #ffffff;
   --nd-banner-from: #17122a;
   --nd-ambient: radial-gradient(900px 420px at 12% -10%, rgba(139, 92, 246, 0.12), transparent 60%),
@@ -37,7 +41,7 @@
   /* Texty */
   --nd-text: #f4f5f8;
   --nd-text-2: #a3a8b8;
-  --nd-text-3: #6b7185;
+  --nd-text-3: #8a91a6;
   --nd-on-strong: #ffffff;
 
   /* Stavové barvy: zelená = příjmy/pozitivní, červená = výdaje/negativní, oranžová = upozornění */
@@ -46,6 +50,7 @@
   --nd-danger: #f87171;
   --nd-danger-soft: rgba(248, 113, 113, 0.13);
   --nd-danger-border: rgba(248, 113, 113, 0.35);
+  --nd-danger-solid: #dc2626;
   --nd-warning: #fb923c;
   --nd-warning-soft: rgba(251, 146, 60, 0.14);
   --nd-blue: #60a5fa;
@@ -109,7 +114,9 @@
   --nd-accent-soft: rgba(16, 185, 129, 0.14);
   --nd-accent-border: rgba(16, 185, 129, 0.42);
   --nd-accent-glow: rgba(16, 185, 129, 0.25);
-  --nd-accent-gradient: linear-gradient(135deg, #6ee7b7 0%, #10b981 45%, #047857 100%);
+  --nd-accent-gradient: linear-gradient(135deg, #6ee7b7 0%, #10b981 45%, #059669 100%);
+  --nd-logo-gradient: var(--nd-accent-gradient);
+  --nd-accent-solid: var(--nd-accent);
   --nd-text-on-accent: #04140e;
   --nd-banner-from: #0c1f18;
   --nd-ambient: radial-gradient(900px 420px at 12% -10%, rgba(16, 185, 129, 0.1), transparent 60%),
@@ -131,13 +138,15 @@
   --nd-accent-border: rgba(232, 184, 74, 0.35);
   --nd-accent-glow: rgba(232, 184, 74, 0.2);
   --nd-accent-gradient: linear-gradient(135deg, #f6d27a 0%, #e8b84a 45%, #b8860b 100%);
+  --nd-logo-gradient: var(--nd-accent-gradient);
+  --nd-accent-solid: var(--nd-accent);
   --nd-text-on-accent: #1a1406;
   --nd-banner-from: #17140c;
   --nd-ambient: radial-gradient(900px 420px at 12% -10%, rgba(232, 184, 74, 0.09), transparent 60%),
     radial-gradient(700px 380px at 100% 0%, rgba(167, 139, 250, 0.05), transparent 60%);
   --nd-text: #f5f5f6;
   --nd-text-2: #a3a3ad;
-  --nd-text-3: #6e6e78;
+  --nd-text-3: #8e8e99;
   --nd-panel-bg: rgba(15, 15, 18, 0.7);
   --nd-header-bg: rgba(10, 10, 12, 0.75);
 }
@@ -157,23 +166,26 @@
   --nd-accent-soft: rgba(79, 70, 229, 0.09);
   --nd-accent-border: rgba(79, 70, 229, 0.35);
   --nd-accent-glow: rgba(79, 70, 229, 0.14);
-  --nd-accent-gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 60%, #3730a3 100%);
+  --nd-accent-gradient: linear-gradient(135deg, #5b5ef0 0%, #4f46e5 60%, #3730a3 100%);
+  --nd-logo-gradient: var(--nd-accent-gradient);
+  --nd-accent-solid: var(--nd-accent);
+  --nd-accent-text: var(--nd-accent);
   --nd-text-on-accent: #ffffff;
   --nd-banner-from: #eef0ff;
   --nd-ambient: none;
   --nd-text: #111827;
   --nd-text-2: #4b5563;
-  --nd-text-3: #6b7280;
-  --nd-success: #059669;
+  --nd-text-3: #5f6675;
+  --nd-success: #046c4e;
   --nd-success-soft: rgba(5, 150, 105, 0.1);
   --nd-danger: #dc2626;
   --nd-danger-soft: rgba(220, 38, 38, 0.08);
   --nd-danger-border: rgba(220, 38, 38, 0.3);
-  --nd-warning: #ea580c;
+  --nd-warning: #b93a0a;
   --nd-warning-soft: rgba(234, 88, 12, 0.1);
   --nd-blue: #2563eb;
   --nd-blue-soft: rgba(37, 99, 235, 0.1);
-  --nd-violet: #7c3aed;
+  --nd-violet: #6d28d9;
   --nd-violet-soft: rgba(124, 58, 237, 0.1);
   --nd-member-gold: #b7791f;
   --nd-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06), 0 6px 20px rgba(15, 23, 42, 0.05);

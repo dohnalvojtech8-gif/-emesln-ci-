@@ -12,9 +12,9 @@
 }
 [data-theme='clean'] {
   --nd-chart-income: #059669;
-  --nd-chart-expense: #ef4444;
-  --nd-chart-planned: #8b90a0;
-  --nd-chart-rest: #8b90a0;
+  --nd-chart-expense: #dc2626;
+  --nd-chart-planned: #6b7280;
+  --nd-chart-rest: #6b7280;
 }
 .nd-key--income { background: var(--nd-chart-income); }
 .nd-key--expense { background: var(--nd-chart-expense); }
@@ -266,6 +266,9 @@
   font-size: var(--nd-fs-xs);
   font-weight: 600;
   color: var(--nd-text-on-accent);
+}
+.nd-parts__bar > .nd-key--main {
+  background: var(--nd-accent-solid);
 }
 .nd-parts__bar > span:not(.nd-key--main) {
   color: #fff;

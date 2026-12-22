@@ -32,18 +32,22 @@
   gap: var(--nd-space-2);
 }
 .nd-card__title svg {
-  color: var(--nd-accent);
+  color: var(--nd-accent-text);
 }
 .nd-card__action {
   white-space: nowrap;
   font-size: var(--nd-fs-sm);
-  color: var(--nd-accent);
+  color: var(--nd-accent-text);
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  /* Klepnout jde i kousek vedle textu, hlavička karty se tím nezvětší. */
+  min-height: 40px;
+  margin: -10px -8px -10px 0;
+  padding: 0 8px 0 0;
 }
 .nd-card__action:hover {
-  color: var(--nd-accent-light);
+  text-decoration: underline;
 }
 
 /* ===== Button ===== */
@@ -151,14 +155,14 @@
   height: 18px;
   padding: 0 5px;
   border-radius: var(--nd-radius-pill);
-  background: var(--nd-accent);
+  background: var(--nd-accent-solid);
   color: var(--nd-text-on-accent);
   font-size: 11px;
   font-weight: 700;
   line-height: 1;
 }
 .nd-badge--danger {
-  background: var(--nd-danger);
+  background: var(--nd-danger-solid);
   color: var(--nd-on-strong);
 }
 .nd-pill {
@@ -173,7 +177,7 @@
   color: var(--nd-text-2);
   border: 1px solid var(--nd-border);
 }
-.nd-pill--gold { background: var(--nd-accent-soft); color: var(--nd-accent); border-color: var(--nd-accent-border); }
+.nd-pill--gold { background: var(--nd-accent-soft); color: var(--nd-accent-text); border-color: var(--nd-accent-border); }
 .nd-pill--success { background: var(--nd-success-soft); color: var(--nd-success); border-color: transparent; }
 .nd-pill--danger { background: var(--nd-danger-soft); color: var(--nd-danger); border-color: transparent; }
 .nd-pill--blue { background: var(--nd-blue-soft); color: var(--nd-blue); border-color: transparent; }
@@ -274,7 +278,7 @@ textarea.nd-field__control {
 }
 .nd-segmented button[aria-pressed='true'] {
   background: var(--nd-surface-2);
-  color: var(--nd-accent);
+  color: var(--nd-accent-text);
   box-shadow: 0 0 0 1px var(--nd-accent-border);
 }
 
@@ -296,7 +300,7 @@ textarea.nd-field__control {
   height: 44px;
   border-radius: 50%;
   background: var(--nd-accent-soft);
-  color: var(--nd-accent);
+  color: var(--nd-accent-text);
   margin-bottom: var(--nd-space-1);
 }
 .nd-state--error .nd-state__icon {
@@ -514,7 +518,7 @@ textarea.nd-field__control {
   display: grid;
   place-items: center;
   background: var(--nd-accent-soft);
-  color: var(--nd-accent);
+  color: var(--nd-accent-text);
 }
 .nd-timeline__icon--blue { background: var(--nd-blue-soft); color: var(--nd-blue); }
 .nd-timeline__icon--violet { background: var(--nd-violet-soft); color: var(--nd-violet); }

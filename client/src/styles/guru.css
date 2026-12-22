@@ -105,6 +105,7 @@
 .nd-tip .nd-link {
   display: inline;
   min-height: 0;
+  padding-block: 8px;
 }
 .nd-tip .nd-link svg {
   vertical-align: -2px;
@@ -206,7 +207,7 @@
 .nd-btn--on {
   border-color: var(--nd-accent-border);
   background: var(--nd-accent-soft);
-  color: var(--nd-accent);
+  color: var(--nd-accent-text);
 }
 .nd-tasks {
   display: flex;
@@ -305,7 +306,7 @@
 }
 .nd-lessonlink > svg {
   flex: none;
-  color: var(--nd-accent);
+  color: var(--nd-accent-text);
 }
 .nd-lessonmeta {
   display: flex;
