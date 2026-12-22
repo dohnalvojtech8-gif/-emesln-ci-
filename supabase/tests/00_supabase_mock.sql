@@ -1,8 +1,11 @@
 -- Minimální napodobenina prostředí Supabase pro testy na čistém PostgreSQL 17.
 -- V Supabase tyto objekty existují; tento soubor se tam NIKDY nespouští.
-create role anon nologin;
-create role authenticated nologin;
-create role service_role nologin bypassrls;
+-- Role jsou společné pro celý server, proto se zakládají jen jednou.
+do $$ begin
+  if not exists (select from pg_roles where rolname = 'anon') then create role anon nologin; end if;
+  if not exists (select from pg_roles where rolname = 'authenticated') then create role authenticated nologin; end if;
+  if not exists (select from pg_roles where rolname = 'service_role') then create role service_role nologin bypassrls; end if;
+end $$;
 
 create schema auth;
 create table auth.users (
