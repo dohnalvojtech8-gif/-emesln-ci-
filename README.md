@@ -9,7 +9,7 @@ opravy, dokumenty a Finanční guru. Osobní data každého člena jsou oddělen
 
 Co je hotové a co zbývá: [docs/ROADMAP.md](docs/ROADMAP.md).
 Architektura a bezpečnost: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-Nasazení: [docs/NASAZENI.md](docs/NASAZENI.md).
+Nasazení: [docs/NASAZENI.md](docs/NASAZENI.md). Zálohy a obnova: [docs/ZALOHY.md](docs/ZALOHY.md).
 
 ## Lokální vývoj
 

@@ -1232,6 +1232,37 @@ export type Database = {
           },
         ];
       };
+      push_subscriptions: {
+        Row: {
+          auth: string;
+          created_at: string;
+          device: string;
+          endpoint: string;
+          id: string;
+          p256dh: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          auth: string;
+          created_at?: string;
+          device?: string;
+          endpoint: string;
+          id?: string;
+          p256dh: string;
+          user_id?: string;
+        };
+        Update: {
+          auth?: string;
+          created_at?: string;
+          device?: string;
+          endpoint?: string;
+          id?: string;
+          p256dh?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       recurring_payments: {
         Row: {
           account_id: string | null;
@@ -1870,11 +1901,13 @@ export type Database = {
       cancel_transaction: { Args: { p_id: string; p_reason?: string }; Returns: undefined };
       change_event: { Args: { p_day: string; p_event?: Json; p_id: string; p_scope: string }; Returns: string };
       chat_overview: { Args: Record<PropertyKey, never>; Returns: Json };
+      claim_push: { Args: { p_secret: string }; Returns: Json };
       create_group: { Args: { p_members: string[]; p_title: string }; Returns: string };
       create_household: { Args: { p_name: string }; Returns: string };
       create_invitation: { Args: { p_email: string; p_role?: Database['public']['Enums']['member_role'] }; Returns: string };
       ensure_planned: { Args: Record<PropertyKey, never>; Returns: undefined };
       ensure_reminders: { Args: Record<PropertyKey, never>; Returns: undefined };
+      export_my_data: { Args: Record<PropertyKey, never>; Returns: Json };
       find_records: {
         Args: { p_query?: string };
         Returns: {
@@ -1900,6 +1933,7 @@ export type Database = {
         };
         Returns: string;
       };
+      finish_push: { Args: { p_gone: string[]; p_retry: string[]; p_secret: string }; Returns: undefined };
       guru: { Args: { p_scope: string }; Returns: Json };
       guru_compare: { Args: { p_before_from: string; p_before_to: string; p_from: string; p_to: string }; Returns: Json };
       guru_plan: { Args: Record<PropertyKey, never>; Returns: Json };
@@ -1928,6 +1962,7 @@ export type Database = {
         };
         Returns: string;
       };
+      push_key: { Args: Record<PropertyKey, never>; Returns: string };
       read_conversation: { Args: { p_id: string }; Returns: undefined };
       refund_shared_expense: {
         Args: { p_account?: string; p_amount: number; p_id: string; p_note?: string; p_on: string };
@@ -1956,6 +1991,7 @@ export type Database = {
       };
       report_series: { Args: { p_from: string; p_scope: string; p_step: string; p_to: string }; Returns: Json };
       revoke_invitation: { Args: { p_id: string }; Returns: undefined };
+      save_push: { Args: { p_auth: string; p_device?: string; p_endpoint: string; p_p256dh: string }; Returns: undefined };
       save_shared_expense: {
         Args: {
           p_account?: string;
@@ -1978,6 +2014,7 @@ export type Database = {
         Args: { p_body?: string; p_conversation: string; p_files?: Json; p_link?: string; p_link_title?: string; p_reply?: string };
         Returns: string;
       };
+      set_push_keys: { Args: { p_private: string; p_public: string; p_secret: string }; Returns: undefined };
       set_recurring_status: { Args: { p_id: string; p_status: string }; Returns: undefined };
       settlement: {
         Args: Record<PropertyKey, never>;

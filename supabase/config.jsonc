@@ -11,5 +11,7 @@
     "minimum_password_length": 10,
     "email": { "enable_confirmations": true, "max_frequency": "1s" },
     "rate_limit": { "email_sent": 1000, "sign_in_sign_ups": 1000 }
-  }
+  },
+  // Tajemství v hlavičce ověřuje databáze, přihlášení uživatele tu není.
+  "functions": { "push": { "verify_jwt": false } }
 }

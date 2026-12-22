@@ -8,6 +8,20 @@
 3. **Authentication → Emails:** nastavit vlastní SMTP. Vestavěné odesílání je jen na zkoušku a cizím
    adresám e-maily nedoručí, takže by si ostatní členové nemohli ověřit účet.
 4. **Authentication → Providers → Email:** nejkratší heslo 10 znaků, ověření e-mailu zapnuté.
+5. **Oznámení do telefonu:** nasadit funkci a říct databázi její adresu. Klíče si funkce vytvoří sama při prvním
+   spuštění a uloží je do databáze, nikam se neopisují.
+
+   ```bash
+   supabase functions deploy push --no-verify-jwt --project-ref <ref projektu>
+   ```
+
+   ```sql
+   update private.push_setup set url = 'https://<ref projektu>.supabase.co/functions/v1/push';
+   ```
+
+6. **Database → Extensions:** zkontrolovat, že jsou zapnuté `pg_cron` a `pg_net`. Migrace je zapíná sama.
+   `pg_cron` spouští připomínky, opakované platby a noční zálohu, `pg_net` volá funkci s oznámeními.
+   Naplánované úlohy vypíše `select jobname, schedule from cron.job;`
 
 ## Render
 
@@ -15,3 +29,12 @@
 
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_PUBLISHABLE_KEY` (veřejný klíč; tajný klíč `secret` do aplikace nikdy nepatří)
+
+## Kontrola po nasazení
+
+1. Zaregistrovat se, otevřít odkaz z e-mailu a založit domácnost.
+2. Pozvat druhého člena a na jeho telefonu ověřit, že soukromý výdaj prvního nevidí.
+3. V telefonu přidat aplikaci na plochu a v **Nastavení → Oznámení** zapnout oznámení. Na iPhonu fungují jen z plochy, ne z okna Safari.
+4. Zavřít aplikaci a nechat si druhým členem poslat zprávu. Oznámení má přijít do několika sekund.
+5. Vyfotit produkt v nákupu a nahrát účtenku.
+6. Druhý den ověřit první zálohu, viz [ZALOHY.md](ZALOHY.md).

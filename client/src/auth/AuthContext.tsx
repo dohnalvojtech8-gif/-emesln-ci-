@@ -2,6 +2,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type { Session } from '@supabase/supabase-js';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ApiError, toApiError } from '../api/client';
+import { disconnectDevice } from '../api/push';
 import { qk } from '../api/hooks';
 import { pendingInvite } from '../api/household';
 import { loadOwnProfile } from '../api/profile';
@@ -114,6 +115,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const logout = useCallback(async () => {
+    // Bez spojení se zařízení odhlásit nepodaří, odhlášení účtu to ale nesmí zastavit.
+    await disconnectDevice().catch(() => {});
     const { error } = await supabase.auth.signOut({ scope: 'local' });
     if (error) throw toApiError(error);
   }, []);

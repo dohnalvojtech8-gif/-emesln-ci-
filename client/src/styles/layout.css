@@ -157,6 +157,18 @@
   font-size: var(--nd-fs-sm);
 }
 
+.nd-offline {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nd-space-2);
+  padding: 6px var(--nd-space-4);
+  font-size: var(--nd-fs-xs);
+  color: var(--nd-warning);
+  background: var(--nd-warning-soft);
+}
+
 /* ===== Status bar ===== */
 .nd-statusbar {
   grid-area: status;

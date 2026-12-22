@@ -1,9 +1,11 @@
+import { WifiOff } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { ensurePlanned } from '../api/finance';
 import { Drawer } from '../components';
 import { ActionsProvider } from '../finance/actions';
 import { useNotifier } from '../hooks/useNotifier';
+import { useOnline } from '../hooks/useOnline';
 import { todayISO } from '../lib/dates';
 import { BottomNav } from './BottomNav';
 import { Header } from './Header';
@@ -37,6 +39,7 @@ export function AppShell() {
   const closePanel = useCallback(() => setPanelOpen(false), []);
   const closeSide = useCallback(() => setSideOpen(false), []);
   useNotifier();
+  const online = useOnline();
   const today = todayISO();
   // Jednou denně připraví plánované platby; o nových řádcích dá vědět živé spojení.
   useEffect(() => {
@@ -49,6 +52,11 @@ export function AppShell() {
       <Sidebar />
       <div className="nd-shell__main">
         <Header title={title} onToggleSide={() => setSideOpen(true)} />
+        {!online && (
+          <p className="nd-offline" role="status">
+            <WifiOff size={15} aria-hidden /> Bez připojení, vidíš naposledy načtená data
+          </p>
+        )}
         <main className="nd-shell__content" id="obsah">
           <Outlet />
         </main>

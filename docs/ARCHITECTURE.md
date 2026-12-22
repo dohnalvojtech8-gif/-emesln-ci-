@@ -97,6 +97,14 @@ Fotky, účtenky a dokumenty popisuje tabulka `files`, samotné soubory jsou v �
 - „Píše…“ jde soukromým kanálem `chat:<id>` přímo mezi zařízeními a neukládá se.
 - Ztlumení je osobní. Smazání zprávy odstraní její text i přílohy všem.
 
+## Oznámení, zálohy a vlastní data
+
+- Řádek v `notifications` probudí přes `pg_net` funkci `supabase/functions/push` (`20261222210000_dokonceni.sql`). Ta chvíli počká, vyzvedne si oznámení přes `claim_push` a pošle je zašifrovaná na zařízení. Co člen mezitím přečetl, ztlumil nebo má v tichých hodinách, neodejde.
+- Funkci smí spustit jen databáze: v hlavičce posílá tajemství z `private.push_setup`. Tamtéž jsou i klíče VAPID, k tabulce se přes API nikdo nedostane.
+- Zařízení patří přihlášenému účtu. Odhlášením se odpojí a zařízení, které služba hlásí jako zrušené, se smaže.
+- `private.tick()` běží každých 5 minut a zakládá připomínky i pravidelné platby. `private.make_backup()` běží v noci. Postup obnovy je v [ZALOHY.md](ZALOHY.md).
+- „Moje data“ sestavuje `export_my_data()`: osobní záznamy člena, společné záznamy domácnosti a jeho zprávy. Sdílené osobní záznamy ostatních nevrací.
+
 ## Přidání nového modulu
 
 1. Migrace: tabulky, omezení, RLS, práva a trigger pro audit.

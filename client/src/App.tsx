@@ -1,6 +1,8 @@
+import { WifiOff } from 'lucide-react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from './auth/AuthContext';
-import { ErrorState, LoadingState } from './components';
+import { EmptyState, ErrorState, LoadingState } from './components';
+import { useOnline } from './hooks/useOnline';
 import { RealtimeProvider } from './hooks/useRealtime';
 import { AppShell } from './layout/AppShell';
 import { InvitePage } from './pages/auth/InvitePage';
@@ -48,10 +50,15 @@ import { SettingsPage } from './pages/SettingsPage';
 
 export function App() {
   const { user, loading, error, recovering, refresh } = useAuth();
+  const online = useOnline();
   if (loading) {
     return (
       <div className="nd-auth">
-        <LoadingState label="Načítám Náš domov…" />
+        {online ? (
+          <LoadingState label="Načítám Náš domov…" />
+        ) : (
+          <EmptyState icon={<WifiOff size={20} />} title="Jsi bez připojení k internetu" text="Data domácnosti se do telefonu neukládají. Jakmile se připojíš, aplikace se sama načte." />
+        )}
       </div>
     );
   }

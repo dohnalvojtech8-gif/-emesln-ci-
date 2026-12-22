@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ensureReminders, isQuiet, useNotifications, useNotificationSettings } from '../api/notifications';
+import { connectDevice, pushTurnedOff } from '../api/push';
 import { useToast } from './useToast';
 
 const CHECK_EVERY = 5 * 60_000;
@@ -28,6 +29,11 @@ export function useNotifier() {
     };
   }, []);
 
+  // Adresa zařízení se časem mění, při startu se proto obnoví.
+  useEffect(() => {
+    connectDevice().catch(() => {});
+  }, []);
+
   // Klepnutí na systémové oznámení otevře konkrétní záznam v už běžící aplikaci.
   useEffect(() => {
     if (!('serviceWorker' in navigator)) return;
@@ -48,9 +54,9 @@ export function useNotifier() {
     if (!fresh.length || isQuiet(settings)) return;
     if (document.visibilityState === 'visible') {
       toast(fresh.length === 1 ? fresh[0]!.title : `Nová upozornění: ${fresh.length}`);
-    } else if (canNotify() && Notification.permission === 'granted') {
+    } else if (canNotify() && Notification.permission === 'granted' && !pushTurnedOff()) {
       void navigator.serviceWorker.ready.then((reg) => {
-        for (const n of fresh.slice(0, 3)) void reg.showNotification(n.title, { body: n.body, tag: n.id, icon: '/icon-192.png', silent: !settings.sound, data: { link: n.link } });
+        for (const n of fresh.slice(0, 3)) void reg.showNotification(n.title, { body: n.body, tag: n.key, icon: '/icon-192.png', silent: !settings.sound, data: { link: n.link } });
       });
     }
   }, [data, settings, toast]);

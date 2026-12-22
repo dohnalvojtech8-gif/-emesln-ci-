@@ -1,6 +1,7 @@
 import { Camera, File as FileIcon, Image, Link2, Mic, Plus, Send, Trash2, X } from 'lucide-react';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import type { Draft, Message, RecordLink } from '../api/chat';
+import { useCurrentUser } from '../auth/AuthContext';
 import { IconButton, Modal } from '../components';
 import { useToast } from '../hooks/useToast';
 import { clock, messageText, recordKind } from './messages';
@@ -43,7 +44,9 @@ export interface ComposerProps {
 /** Psaní zprávy: text, fotky, video, dokumenty, hlas a odkaz na záznam. */
 export function Composer({ conversation, reply, editing, nameOf, onSend, onEdit, onCancel, onTyping }: ComposerProps) {
   const toast = useToast();
-  const [text, setText] = useState(drafts.get(conversation) ?? '');
+  // Na společném zařízení nesmí rozepsaný text uvidět jiný přihlášený člen.
+  const draftKey = `${useCurrentUser().id}:${conversation}`;
+  const [text, setText] = useState(drafts.get(draftKey) ?? '');
   const [files, setFiles] = useState<File[]>([]);
   const [record, setRecord] = useState<RecordLink | null>(null);
   const [adding, setAdding] = useState<'menu' | 'record' | null>(null);
@@ -55,12 +58,12 @@ export function Composer({ conversation, reply, editing, nameOf, onSend, onEdit,
 
   const change = (value: string) => {
     setText(value);
-    if (!editing) drafts.set(conversation, value);
+    if (!editing) drafts.set(draftKey, value);
   };
   useEffect(() => {
-    setText(editing ? editing.body : (drafts.get(conversation) ?? ''));
+    setText(editing ? editing.body : (drafts.get(draftKey) ?? ''));
     if (editing || reply) field.current?.focus();
-  }, [editing, reply, conversation]);
+  }, [editing, reply, draftKey]);
   // Pole roste s textem, nejvýš na šest řádků.
   useEffect(() => {
     const el = field.current;
@@ -87,7 +90,7 @@ export function Composer({ conversation, reply, editing, nameOf, onSend, onEdit,
     onTyping(false);
     if (await onSend(draft)) return;
     setText((now) => now || text);
-    drafts.set(conversation, text);
+    drafts.set(draftKey, text);
     setFiles(files);
     setRecord(record);
   };
