@@ -1,17 +1,14 @@
 import { Activity, ShieldCheck } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { useAudit, useMembers } from '../api/hooks';
 import { PROFILE_SECTIONS, SECTION_LABELS, VISIBILITY_LABELS } from '../api/types';
 import { useCurrentUser } from '../auth/AuthContext';
-import { ActivityTimeline, Card, EmptyState, ErrorState, LoadingState, Pill, ProfileAvatar } from '../components';
-import { useRealtime } from '../hooks/useRealtime';
+import { ActivityTimeline, Card, EmptyState, ErrorState, LoadingState, Pill } from '../components';
 import { displayName, formatDateLong, formatMonth, greeting } from '../lib/format';
 
 export function DashboardPage() {
   const user = useCurrentUser();
   const members = useMembers();
   const activity = useAudit({ scope: 'shared', limit: 8, page: 1 });
-  const { online } = useRealtime();
 
   const sharedCount = PROFILE_SECTIONS.filter((s) => user.sharing[s].visibility !== 'private').length;
 
@@ -26,15 +23,6 @@ export function DashboardPage() {
             {greeting()}, {displayName(user)}
           </h2>
           <p className="nd-welcome__text">Tady máš přehled celé domácnosti.</p>
-        </div>
-        <div className="nd-members" aria-label="Členové domácnosti">
-          {members.data?.map((m) => (
-            <Link key={m.id} to={`/clenove/${m.id}`} className="nd-member">
-              <ProfileAvatar firstName={m.firstName} lastName={m.lastName} accent={m.accent} size={52} showStatus online={online.has(m.id)} />
-              <span className="nd-member__name">{displayName(m)}</span>
-              <span>{online.has(m.id) ? 'Online' : 'Offline'}</span>
-            </Link>
-          ))}
         </div>
       </section>
 

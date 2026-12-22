@@ -30,30 +30,6 @@
   font-size: var(--nd-fs-sm);
   margin-top: 4px;
 }
-.nd-members {
-  display: flex;
-  gap: var(--nd-space-5);
-  flex-wrap: wrap;
-}
-.nd-member {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  min-width: 64px;
-  font-size: var(--nd-fs-xs);
-  color: var(--nd-text-2);
-  border-radius: var(--nd-radius);
-  padding: 4px;
-}
-.nd-member:hover {
-  color: var(--nd-text);
-}
-.nd-member__name {
-  font-weight: 600;
-  color: var(--nd-text);
-  font-size: var(--nd-fs-sm);
-}
 .nd-dashboard {
   display: grid;
   gap: var(--nd-space-4);
