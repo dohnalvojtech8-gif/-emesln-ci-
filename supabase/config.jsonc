@@ -1,0 +1,17 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  // Lokální Supabase pro vývoj a testy v prohlížeči: `npx supabase start`.
+  // Produkční projekt se nastavuje v administraci Supabase, viz docs/NASAZENI.md.
+  "project_id": "nas-domov",
+  "api": { "port": 54321, "schemas": ["public"], "max_rows": 1000 },
+  "db": { "port": 54322, "major_version": 17 },
+  "auth": {
+    "site_url": "http://localhost:5173",
+    "additional_redirect_urls": ["http://localhost:5173/**"],
+    "minimum_password_length": 10,
+    "email": { "enable_confirmations": true, "max_frequency": "1s" },
+    "rate_limit": { "email_sent": 1000, "sign_in_sign_ups": 1000 }
+  },
+  // Tajemství v hlavičce ověřuje databáze, přihlášení uživatele tu není.
+  "functions": { "push": { "verify_jwt": false } }
+}

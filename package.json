@@ -1,0 +1,19 @@
+{
+  "name": "nas-domov",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Náš domov – soukromý domácí informační a organizační systém",
+  "workspaces": [
+    "client",
+    "supabase"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace client",
+    "build": "npm run build --workspace client",
+    "test": "npm test --workspace client && npm test --workspace supabase",
+    "typecheck": "npm run typecheck --workspace client && npm run typecheck --workspace supabase"
+  }
+}

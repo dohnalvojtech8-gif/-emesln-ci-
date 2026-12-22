@@ -1,0 +1,251 @@
+/* ===== Uvítací banner ===== */
+.nd-welcome {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--nd-radius-lg);
+  border: 1px solid var(--nd-accent-border);
+  padding: var(--nd-space-6);
+  background: radial-gradient(600px 220px at 85% 0%, var(--nd-accent-glow), transparent 70%),
+    linear-gradient(135deg, var(--nd-banner-from) 0%, var(--nd-surface) 55%, var(--nd-bg-elevated) 100%);
+  box-shadow: 0 0 40px var(--nd-accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nd-space-5);
+  flex-wrap: wrap;
+}
+.nd-welcome__eyebrow {
+  font-size: var(--nd-fs-sm);
+  color: var(--nd-accent-text);
+  font-weight: 600;
+}
+.nd-welcome__title {
+  font-size: var(--nd-fs-2xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.nd-welcome__text {
+  color: var(--nd-text-2);
+  font-size: var(--nd-fs-sm);
+  margin-top: 4px;
+}
+.nd-dashboard {
+  display: grid;
+  gap: var(--nd-space-4);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+@media (max-width: 1023px) {
+  .nd-dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ===== Profil ===== */
+.nd-profile-head {
+  display: flex;
+  align-items: center;
+  gap: var(--nd-space-5);
+  flex-wrap: wrap;
+}
+.nd-profile-head__text {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.nd-profile-head__name {
+  font-size: var(--nd-fs-xl);
+  font-weight: 650;
+}
+.nd-section-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nd-space-2);
+}
+
+/* ===== Nastavení ===== */
+.nd-sharing-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) auto;
+  align-items: center;
+  gap: var(--nd-space-3);
+  padding: var(--nd-space-3) 0;
+  border-bottom: 1px solid var(--nd-border);
+}
+.nd-sharing-row:last-child {
+  border-bottom: 0;
+}
+.nd-sharing-row__members {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: var(--nd-space-4);
+  flex-wrap: wrap;
+  padding-left: var(--nd-space-1);
+}
+@media (max-width: 640px) {
+  .nd-sharing-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Panel domácnosti (pravý sloupec) ===== */
+.nd-side {
+  padding: var(--nd-space-5) var(--nd-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--nd-space-4);
+}
+.nd-side__title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nd-text-3);
+}
+.nd-side__member {
+  display: flex;
+  align-items: center;
+  gap: var(--nd-space-3);
+  padding: var(--nd-space-2);
+  border-radius: var(--nd-radius);
+}
+.nd-side__member:hover {
+  background: var(--nd-surface);
+}
+.nd-side__member-name {
+  font-size: var(--nd-fs-sm);
+  font-weight: 600;
+}
+.nd-side__member-status {
+  font-size: var(--nd-fs-xs);
+  color: var(--nd-text-3);
+}
+.nd-side__member-status--online {
+  color: var(--nd-success);
+}
+
+/* ===== Výběr motivu ===== */
+.nd-theme-grid {
+  display: grid;
+  gap: var(--nd-space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+}
+.nd-theme-option {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nd-space-2);
+  text-align: left;
+  padding: var(--nd-space-3);
+  border-radius: var(--nd-radius);
+  border: 1px solid var(--nd-border-strong);
+  background: var(--nd-surface-2);
+  cursor: pointer;
+  transition: border-color var(--nd-dur) var(--nd-ease), box-shadow var(--nd-dur) var(--nd-ease);
+}
+.nd-theme-option:hover:not(:disabled) {
+  border-color: var(--nd-accent-border);
+}
+.nd-theme-option[aria-checked='true'] {
+  border-color: var(--nd-accent);
+  box-shadow: var(--nd-glow-accent);
+}
+.nd-theme-option:disabled {
+  cursor: progress;
+}
+.nd-theme-option__preview {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 56px;
+  padding: 10px;
+  border-radius: var(--nd-radius-sm);
+  border: 1px solid var(--nd-border);
+}
+.nd-theme-option__preview span {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+.nd-theme-option__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nd-space-2);
+  font-weight: 600;
+}
+.nd-theme-option__desc {
+  font-size: var(--nd-fs-xs);
+  color: var(--nd-text-2);
+}
+
+/* ===== Domácnost a profil v nastavení ===== */
+.nd-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nd-space-6);
+}
+.nd-small {
+  font-size: var(--nd-fs-sm);
+}
+.nd-subtitle {
+  font-size: var(--nd-fs-md);
+  font-weight: 600;
+  margin-bottom: var(--nd-space-2);
+}
+.nd-inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--nd-space-3);
+}
+.nd-inline-form .nd-field:first-child {
+  flex: 1 1 220px;
+}
+.nd-person-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nd-person-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nd-space-2) var(--nd-space-3);
+  padding: var(--nd-space-3) 0;
+  border-bottom: 1px solid var(--nd-border);
+}
+.nd-person-row:last-child {
+  border-bottom: 0;
+}
+.nd-person-row__text {
+  flex: 1 1 130px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: var(--nd-fs-sm);
+  overflow-wrap: anywhere;
+}
+.nd-person-row__role {
+  width: auto;
+}
+.nd-invite {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nd-space-3);
+  margin-top: var(--nd-space-4);
+  padding: var(--nd-space-4);
+  border-radius: var(--nd-radius);
+  border: 1px solid var(--nd-accent-border);
+  background: var(--nd-accent-soft);
+  font-size: var(--nd-fs-sm);
+}
+.nd-avatar-picker {
+  display: flex;
+  align-items: center;
+  gap: var(--nd-space-5);
+  padding: 4px;
+}
+.nd-avatar-picker__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nd-space-2);
+}
