@@ -1,4 +1,4 @@
-import { KeyRound, ShieldCheck, UserRound } from 'lucide-react';
+import { Check, KeyRound, Palette, ShieldCheck, UserRound } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { api, ApiError, fieldErrors } from '../api/client';
@@ -8,8 +8,9 @@ import { useAuth, useCurrentUser } from '../auth/AuthContext';
 import { Button, Card, FormField, Segmented } from '../components';
 import { useToast } from '../hooks/useToast';
 import { displayName } from '../lib/format';
+import { applyTheme, THEMES, type Theme } from '../lib/theme';
 
-type Tab = 'profil' | 'sdileni' | 'zabezpeceni';
+type Tab = 'profil' | 'vzhled' | 'sdileni' | 'zabezpeceni';
 
 const ACCENTS: { value: Accent; label: string }[] = [
   { value: 'gold', label: 'Zlatá' },
@@ -178,6 +179,68 @@ function SharingForm() {
   );
 }
 
+function ThemePicker() {
+  const user = useCurrentUser();
+  const { setUser } = useAuth();
+  const toast = useToast();
+  const [saving, setSaving] = useState<Theme | null>(null);
+
+  const choose = async (theme: Theme) => {
+    if (theme === user.settings.theme) return;
+    const previous = user.settings.theme;
+    applyTheme(theme); // okamžitý náhled
+    setSaving(theme);
+    try {
+      const { profile } = await api.patch<{ profile: OwnProfile }>('/profile', { settings: { theme } });
+      setUser(profile);
+      toast('Vzhled byl uložen.', 'success');
+    } catch (err) {
+      applyTheme(previous);
+      toast(err instanceof ApiError ? err.message : 'Uložení se nezdařilo.', 'error');
+    } finally {
+      setSaving(null);
+    }
+  };
+
+  return (
+    <div className="nd-form">
+      <p className="nd-muted" style={{ fontSize: 'var(--nd-fs-sm)' }}>
+        Vzhled si nastavuje každý člen sám. Ostatním se tvoje volba nezmění.
+      </p>
+      <div className="nd-theme-grid" role="radiogroup" aria-label="Motiv aplikace">
+        {THEMES.map((t) => {
+          const active = user.settings.theme === t.value;
+          return (
+            <button
+              key={t.value}
+              type="button"
+              role="radio"
+              aria-checked={active}
+              className="nd-theme-option"
+              disabled={saving !== null}
+              onClick={() => void choose(t.value)}
+            >
+              <span className="nd-theme-option__preview" style={{ background: t.swatch[0] }} aria-hidden>
+                <span style={{ background: t.swatch[1] }} />
+                <span style={{ background: t.swatch[2] }} />
+              </span>
+              <span className="nd-theme-option__label">
+                {t.label}
+                {active && (
+                  <span className="nd-pill nd-pill--success">
+                    <Check size={12} /> Aktivní
+                  </span>
+                )}
+              </span>
+              <span className="nd-theme-option__desc">{t.description}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 function PasswordForm() {
   const toast = useToast();
   const [form, setForm] = useState({ currentPassword: '', newPassword: '', confirm: '' });
@@ -248,11 +311,12 @@ function PasswordForm() {
 
 export function SettingsPage() {
   const [params, setParams] = useSearchParams();
-  const tab = (['profil', 'sdileni', 'zabezpeceni'] as const).find((t) => t === params.get('tab')) ?? 'profil';
+  const tab = (['profil', 'vzhled', 'sdileni', 'zabezpeceni'] as const).find((t) => t === params.get('tab')) ?? 'profil';
   const setTab = (t: Tab) => setParams(t === 'profil' ? {} : { tab: t }, { replace: true });
 
   const meta = {
     profil: { title: 'Profil', icon: <UserRound size={18} />, body: <ProfileForm /> },
+    vzhled: { title: 'Vzhled', icon: <Palette size={18} />, body: <ThemePicker /> },
     sdileni: { title: 'Viditelnost údajů', icon: <ShieldCheck size={18} />, body: <SharingForm /> },
     zabezpeceni: { title: 'Heslo a zabezpečení', icon: <KeyRound size={18} />, body: <PasswordForm /> },
   }[tab];
@@ -265,6 +329,7 @@ export function SettingsPage() {
         onChange={setTab}
         options={[
           { value: 'profil', label: 'Profil' },
+          { value: 'vzhled', label: 'Vzhled' },
           { value: 'sdileni', label: 'Sdílení' },
           { value: 'zabezpeceni', label: 'Zabezpečení' },
         ]}

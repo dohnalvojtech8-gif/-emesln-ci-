@@ -29,7 +29,7 @@
   grid-area: side;
   min-height: 0;
   border-left: 1px solid var(--nd-border);
-  background: rgba(15, 15, 18, 0.7);
+  background: var(--nd-panel-bg);
   overflow-y: auto;
 }
 
@@ -41,7 +41,7 @@
   gap: var(--nd-space-5);
   padding: var(--nd-space-5) var(--nd-space-3);
   border-right: 1px solid var(--nd-border);
-  background: rgba(15, 15, 18, 0.7);
+  background: var(--nd-panel-bg);
   min-height: 0;
   overflow-y: auto;
 }
@@ -59,7 +59,7 @@
   flex: none;
 }
 .nd-brand__name {
-  background: var(--nd-gold-gradient);
+  background: var(--nd-accent-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -96,8 +96,8 @@
   background: var(--nd-surface);
 }
 .nd-nav__link.active {
-  color: var(--nd-gold);
-  background: linear-gradient(90deg, var(--nd-gold-soft), transparent);
+  color: var(--nd-accent);
+  background: linear-gradient(90deg, var(--nd-accent-soft), transparent);
 }
 .nd-nav__link.active::before {
   content: '';
@@ -107,8 +107,8 @@
   bottom: 8px;
   width: 3px;
   border-radius: 0 3px 3px 0;
-  background: var(--nd-gold);
-  box-shadow: 0 0 10px var(--nd-gold);
+  background: var(--nd-accent);
+  box-shadow: 0 0 10px var(--nd-accent);
 }
 .nd-nav__link .nd-badge {
   margin-left: auto;
@@ -126,7 +126,7 @@
   gap: var(--nd-space-3);
   padding: 0 var(--nd-space-6);
   border-bottom: 1px solid var(--nd-border);
-  background: rgba(10, 10, 12, 0.75);
+  background: var(--nd-header-bg);
   backdrop-filter: blur(10px);
 }
 .nd-header__title {
@@ -254,7 +254,7 @@
     grid-auto-columns: 1fr;
     padding-bottom: env(safe-area-inset-bottom);
     border-top: 1px solid var(--nd-border);
-    background: rgba(15, 15, 18, 0.95);
+    background: var(--nd-panel-bg);
     backdrop-filter: blur(10px);
   }
   .nd-bottomnav__link {
@@ -269,7 +269,7 @@
     min-height: 48px;
   }
   .nd-bottomnav__link.active {
-    color: var(--nd-gold);
+    color: var(--nd-accent);
   }
   .nd-bottomnav__link .nd-badge {
     position: absolute;
@@ -298,7 +298,7 @@
 .nd-auth__brand .nd-brand__mark {
   width: 56px;
   height: 56px;
-  filter: drop-shadow(0 0 18px rgba(232, 184, 74, 0.35));
+  filter: drop-shadow(0 0 18px var(--nd-accent-glow));
 }
 .nd-auth__brand .nd-brand__name {
   font-size: var(--nd-fs-xl);
@@ -309,5 +309,5 @@
   font-size: var(--nd-fs-sm);
   background: var(--nd-danger-soft);
   color: var(--nd-danger);
-  border: 1px solid rgba(255, 107, 107, 0.3);
+  border: 1px solid var(--nd-danger-border);
 }

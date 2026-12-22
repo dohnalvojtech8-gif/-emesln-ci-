@@ -47,12 +47,12 @@ p {
 }
 
 :focus-visible {
-  outline: 2px solid var(--nd-gold);
+  outline: 2px solid var(--nd-accent);
   outline-offset: 2px;
 }
 
 ::selection {
-  background: var(--nd-gold-soft);
+  background: var(--nd-accent-soft);
 }
 
 ::-webkit-scrollbar {

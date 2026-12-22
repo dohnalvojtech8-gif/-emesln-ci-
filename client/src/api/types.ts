@@ -1,3 +1,5 @@
+import type { Theme } from '../lib/theme';
+
 export type Visibility = 'shared' | 'private' | 'selected';
 export type Accent = 'gold' | 'blue' | 'violet' | 'green';
 
@@ -38,7 +40,7 @@ export interface Member {
 export interface OwnProfile extends Member {
   email: string;
   bio: string;
-  settings: { language: 'cs' | 'en'; timezone: string };
+  settings: { language: 'cs' | 'en'; timezone: string; theme: Theme };
   sharing: Record<ProfileSection, SharingSetting>;
   memberSince: string;
 }

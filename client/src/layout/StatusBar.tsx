@@ -16,7 +16,7 @@ export function StatusBar() {
       <span className="nd-statusbar__item">
         Online: {online.size}/{members.data?.length ?? '–'}
       </span>
-      <span className="nd-statusbar__item nd-statusbar__right">Náš domov v{__APP_VERSION__}</span>
+      <span className="nd-statusbar__item nd-statusbar__right">Můj domov v{__APP_VERSION__}</span>
     </footer>
   );
 }

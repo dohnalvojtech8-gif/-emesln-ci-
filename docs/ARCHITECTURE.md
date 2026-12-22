@@ -17,7 +17,7 @@ V produkci běží jedna služba: server servíruje `/api`, `/socket.io` i sesta
 - **Hesla:** bcrypt (12 kol), min. 10 znaků. Stejná chyba a podobná doba odezvy pro neexistující účet.
 - **Relace:** náhodný 256bit token v `httpOnly`, `SameSite=Lax`, v produkci `Secure` cookie.
   V DB je jen SHA-256 otisk; relace mají TTL a po změně hesla se ostatní relace zruší.
-- **CSRF:** požadavky měnící data musí nést hlavičku `X-Requested-With: nas-domov`.
+- **CSRF:** požadavky měnící data musí nést hlavičku `X-Requested-With: muj-domov`.
 - **Rate limit** přihlášení (10 pokusů / 15 min / IP), `helmet` s CSP, vynucené HTTPS za proxy.
 - **Validace vstupů:** zod u každého endpointu, neznámá pole se odmítají.
 - **Viditelnost:** každý záznam s osobním obsahem má `ownerId`, `visibility` a `allowedUserIds`.

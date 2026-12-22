@@ -6,7 +6,7 @@ import { AppShell } from './layout/AppShell';
 import { DashboardPage } from './pages/DashboardPage';
 import { HistoryPage } from './pages/HistoryPage';
 import { LoginPage } from './pages/LoginPage';
-import { MemberProfilePage } from './pages/MemberProfilePage';
+import { MemberProfilePage, MyProfilePage } from './pages/MemberProfilePage';
 import { MembersPage } from './pages/MembersPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { SettingsPage } from './pages/SettingsPage';
@@ -16,7 +16,7 @@ export function App() {
   if (loading) {
     return (
       <div className="nd-auth">
-        <LoadingState label="Načítám Náš domov…" />
+        <LoadingState label="Načítám Můj domov…" />
       </div>
     );
   }
@@ -37,6 +37,7 @@ export function App() {
           <Route path="nastaveni" element={<SettingsPage />} />
           <Route path="clenove" element={<MembersPage />} />
           <Route path="clenove/:id" element={<MemberProfilePage />} />
+          <Route path="profil" element={<MyProfilePage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

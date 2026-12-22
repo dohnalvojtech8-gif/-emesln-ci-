@@ -3,11 +3,11 @@
   position: relative;
   overflow: hidden;
   border-radius: var(--nd-radius-lg);
-  border: 1px solid var(--nd-gold-border);
+  border: 1px solid var(--nd-accent-border);
   padding: var(--nd-space-6);
-  background: radial-gradient(600px 220px at 85% 0%, rgba(232, 184, 74, 0.2), transparent 70%),
-    linear-gradient(135deg, #17140c 0%, var(--nd-surface) 55%, var(--nd-bg-elevated) 100%);
-  box-shadow: 0 0 40px rgba(232, 184, 74, 0.07);
+  background: radial-gradient(600px 220px at 85% 0%, var(--nd-accent-glow), transparent 70%),
+    linear-gradient(135deg, var(--nd-banner-from) 0%, var(--nd-surface) 55%, var(--nd-bg-elevated) 100%);
+  box-shadow: 0 0 40px var(--nd-accent-soft);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -16,7 +16,7 @@
 }
 .nd-welcome__eyebrow {
   font-size: var(--nd-fs-sm);
-  color: var(--nd-gold);
+  color: var(--nd-accent);
   font-weight: 600;
 }
 .nd-welcome__title {
@@ -141,4 +141,58 @@
 }
 .nd-side__member-status--online {
   color: var(--nd-success);
+}
+
+/* ===== Výběr motivu ===== */
+.nd-theme-grid {
+  display: grid;
+  gap: var(--nd-space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+}
+.nd-theme-option {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nd-space-2);
+  text-align: left;
+  padding: var(--nd-space-3);
+  border-radius: var(--nd-radius);
+  border: 1px solid var(--nd-border-strong);
+  background: var(--nd-surface-2);
+  cursor: pointer;
+  transition: border-color var(--nd-dur) var(--nd-ease), box-shadow var(--nd-dur) var(--nd-ease);
+}
+.nd-theme-option:hover:not(:disabled) {
+  border-color: var(--nd-accent-border);
+}
+.nd-theme-option[aria-checked='true'] {
+  border-color: var(--nd-accent);
+  box-shadow: var(--nd-glow-accent);
+}
+.nd-theme-option:disabled {
+  cursor: progress;
+}
+.nd-theme-option__preview {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 56px;
+  padding: 10px;
+  border-radius: var(--nd-radius-sm);
+  border: 1px solid var(--nd-border);
+}
+.nd-theme-option__preview span {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+.nd-theme-option__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nd-space-2);
+  font-weight: 600;
+}
+.nd-theme-option__desc {
+  font-size: var(--nd-fs-xs);
+  color: var(--nd-text-2);
 }

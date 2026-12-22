@@ -8,7 +8,8 @@ import { Sidebar } from './Sidebar';
 import { StatusBar } from './StatusBar';
 
 const TITLES: [RegExp, string][] = [
-  [/^\/$/, 'Přehled'],
+  [/^\/$/, 'Domů'],
+  [/^\/profil/, 'Můj profil'],
   [/^\/historie/, 'Historie změn'],
   [/^\/nastaveni/, 'Nastavení'],
   [/^\/clenove\/.+/, 'Profil člena'],
@@ -18,7 +19,7 @@ const TITLES: [RegExp, string][] = [
 export function AppShell() {
   const { pathname } = useLocation();
   const [sideOpen, setSideOpen] = useState(false);
-  const title = TITLES.find(([re]) => re.test(pathname))?.[1] ?? 'Náš domov';
+  const title = TITLES.find(([re]) => re.test(pathname))?.[1] ?? 'Můj domov';
   return (
     <div className="nd-shell">
       <Sidebar />

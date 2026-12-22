@@ -17,8 +17,10 @@ const profileUpdateSchema = z
     nickname: z.string().trim().max(40),
     bio: z.string().trim().max(500),
     accent: z.enum(['gold', 'blue', 'violet', 'green']),
-    settings: z.object({
+    settings: z
+      .object({
       language: z.enum(['cs', 'en']),
+      theme: z.enum(['midnight', 'emerald', 'luxury', 'clean']),
       timezone: z.string().refine((tz) => {
         try {
           new Intl.DateTimeFormat('cs', { timeZone: tz });
@@ -27,7 +29,9 @@ const profileUpdateSchema = z
           return false;
         }
       }, 'Neznámé časové pásmo.'),
-    }),
+      })
+      .partial()
+      .strict(),
   })
   .partial()
   .strict();
@@ -68,9 +72,12 @@ export function userRoutes() {
       nickname: profile.nickname,
       bio: profile.bio,
       accent: profile.accent,
-      settings: { language: profile.settings?.language, timezone: profile.settings?.timezone },
+      settings: { language: profile.settings?.language, timezone: profile.settings?.timezone, theme: profile.settings?.theme },
     };
-    profile.set(update);
+    const { settings, ...rest } = update;
+    profile.set(rest);
+    // Nastavení ukládáme po jednotlivých klíčích, aby změna jednoho nepřepsala ostatní.
+    for (const [key, value] of Object.entries(settings ?? {})) profile.set(`settings.${key}`, value);
     await profile.save();
     const after = {
       firstName: profile.firstName,
@@ -78,7 +85,7 @@ export function userRoutes() {
       nickname: profile.nickname,
       bio: profile.bio,
       accent: profile.accent,
-      settings: { language: profile.settings?.language, timezone: profile.settings?.timezone },
+      settings: { language: profile.settings?.language, timezone: profile.settings?.timezone, theme: profile.settings?.theme },
     };
 
     const changes = diff(before, after);

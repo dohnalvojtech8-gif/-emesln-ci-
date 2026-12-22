@@ -32,3 +32,10 @@ export function greeting(d = new Date()): string {
   if (h < 18) return 'Dobrý den';
   return 'Dobrý večer';
 }
+
+const monthYear = new Intl.DateTimeFormat('cs-CZ', { month: 'long', year: 'numeric' });
+/** Aktuální měsíc pro hlavičku domovské stránky, např. „Prosinec 2026“. */
+export function formatMonth(d: Date): string {
+  const s = monthYear.format(d);
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}

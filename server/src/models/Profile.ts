@@ -39,6 +39,8 @@ const profileSchema = new Schema(
     settings: {
       language: { type: String, enum: ['cs', 'en'], default: 'cs' },
       timezone: { type: String, default: 'Europe/Prague' },
+      /** Vzhled aplikace (specifikace kap. 16) – každý uživatel si volí vlastní. */
+      theme: { type: String, enum: ['midnight', 'emerald', 'luxury', 'clean'], default: 'midnight' },
     },
     sharing: sharingDefinition,
   },

@@ -1,8 +1,9 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { createContext, useCallback, useContext, useMemo, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, type ReactNode } from 'react';
 import { api, ApiError } from '../api/client';
 import { qk } from '../api/hooks';
 import type { OwnProfile } from '../api/types';
+import { applyTheme, isTheme } from '../lib/theme';
 
 interface AuthValue {
   user: OwnProfile | null;
@@ -30,6 +31,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     staleTime: 5 * 60_000,
     retry: (count, err) => !(err instanceof ApiError && err.status < 500) && count < 2,
   });
+
+  // Každý uživatel má vlastní vzhled; po přihlášení se použije jeho motiv.
+  const theme = me.data?.settings.theme;
+  useEffect(() => {
+    if (isTheme(theme)) applyTheme(theme);
+  }, [theme]);
 
   const login = useCallback(
     async (email: string, password: string) => {

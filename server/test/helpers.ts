@@ -10,7 +10,7 @@ export const config = loadConfig({
   ...process.env,
   NODE_ENV: 'test',
   MONGODB_URI:
-    (process.env.TEST_MONGODB_URI ?? 'mongodb://localhost:27017') .replace(/\/$/, '') + `/nas-domov-test-${randomUUID().slice(0, 8)}`,
+    (process.env.TEST_MONGODB_URI ?? 'mongodb://localhost:27017') .replace(/\/$/, '') + `/muj-domov-test-${randomUUID().slice(0, 8)}`,
 });
 
 export async function setupDb() {
@@ -47,10 +47,10 @@ export async function createBrothers() {
 /** Přihlásí uživatele a vrátí agenta se session cookie a CSRF hlavičkou. */
 export async function login(email: string, password = PASSWORD) {
   const agent = request.agent(app());
-  const res = await agent.post('/api/auth/login').set('X-Requested-With', 'nas-domov').send({ email, password });
+  const res = await agent.post('/api/auth/login').set('X-Requested-With', 'muj-domov').send({ email, password });
   if (res.status !== 200) throw new Error(`Login failed ${res.status} ${JSON.stringify(res.body)}`);
   const cookie = (res.headers['set-cookie'] as unknown as string[])[0]!.split(';')[0]!;
   return { agent, cookie, user: res.body.user as { id: string } };
 }
 
-export const H = { 'X-Requested-With': 'nas-domov' };
+export const H = { 'X-Requested-With': 'muj-domov' };

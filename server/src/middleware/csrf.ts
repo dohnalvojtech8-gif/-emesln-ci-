@@ -2,7 +2,7 @@ import type { NextFunction, Request, Response } from 'express';
 import { forbidden } from '../lib/errors.js';
 
 export const CSRF_HEADER = 'x-requested-with';
-export const CSRF_VALUE = 'nas-domov';
+export const CSRF_VALUE = 'muj-domov';
 
 /**
  * Ochrana proti CSRF: požadavky měnící data musí nést vlastní hlavičku.

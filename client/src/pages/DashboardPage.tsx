@@ -5,7 +5,7 @@ import { PROFILE_SECTIONS, SECTION_LABELS, VISIBILITY_LABELS } from '../api/type
 import { useCurrentUser } from '../auth/AuthContext';
 import { ActivityTimeline, Card, EmptyState, ErrorState, LoadingState, Pill, ProfileAvatar } from '../components';
 import { useRealtime } from '../hooks/useRealtime';
-import { displayName, formatDateLong, greeting } from '../lib/format';
+import { displayName, formatDateLong, formatMonth, greeting } from '../lib/format';
 
 export function DashboardPage() {
   const user = useCurrentUser();
@@ -19,11 +19,13 @@ export function DashboardPage() {
     <div className="nd-page">
       <section className="nd-welcome" aria-label="Uvítání">
         <div>
-          <p className="nd-welcome__eyebrow">{formatDateLong(new Date())}</p>
+          <p className="nd-welcome__eyebrow">
+            {formatMonth(new Date())} · {formatDateLong(new Date())}
+          </p>
           <h2 className="nd-welcome__title">
             {greeting()}, {displayName(user)}
           </h2>
-          <p className="nd-welcome__text">Vítej v Našem domově. Tady máš přehled celé domácnosti.</p>
+          <p className="nd-welcome__text">Tady máš přehled celé domácnosti.</p>
         </div>
         <div className="nd-members" aria-label="Členové domácnosti">
           {members.data?.map((m) => (

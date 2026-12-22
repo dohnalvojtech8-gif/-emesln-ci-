@@ -1,13 +1,22 @@
-import { Lock, UserRound } from 'lucide-react';
+import { History, Lock, UserRound } from 'lucide-react';
 import { useParams } from 'react-router-dom';
 import { useMemberProfile } from '../api/hooks';
 import { PROFILE_SECTIONS, SECTION_LABELS } from '../api/types';
 import { Card, EmptyState, ErrorState, LinkButton, LoadingState, Pill, ProfileAvatar } from '../components';
+import { useCurrentUser } from '../auth/AuthContext';
 import { useRealtime } from '../hooks/useRealtime';
 import { displayName, formatDateTime, fullName } from '../lib/format';
 
+export function MyProfilePage() {
+  return <ProfileView id={useCurrentUser().id} />;
+}
+
 export function MemberProfilePage() {
   const { id = '' } = useParams();
+  return <ProfileView id={id} />;
+}
+
+function ProfileView({ id }: { id: string }) {
   const profile = useMemberProfile(id);
   const { online } = useRealtime();
 
@@ -55,6 +64,13 @@ export function MemberProfilePage() {
             })}
           </div>
         </Card>
+        {p.isSelf && (
+          <Card title="Historie" icon={<History size={18} />} detailTo="/historie" detailLabel="Otevřít">
+            <p className="nd-muted" style={{ fontSize: 'var(--nd-fs-sm)' }}>
+              Tvoje soukromé změny a společné události domácnosti. Záznamy nelze upravit ani smazat.
+            </p>
+          </Card>
+        )}
       </div>
     </div>
   );

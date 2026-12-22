@@ -1,49 +1,67 @@
 /*
- * Náš domov – design tokeny (docs/DESIGN_SPEC.md).
+ * Můj domov – design tokeny.
  * Jediný zdroj barev, rozměrů a efektů. Komponenty používají výhradně tyto proměnné.
+ *
+ * Motivy (specifikace kap. 16) se přepínají atributem data-theme na <html>:
+ *   midnight (výchozí) – antracit + elektrická fialová a modrá
+ *   emerald            – antracit + smaragdová
+ *   luxury             – černá + zlatá (původní vzhled dashboardu)
+ *   clean              – světlý motiv
  */
-:root {
+:root,
+[data-theme='midnight'] {
   color-scheme: dark;
 
-  /* Pozadí – černá a antracit */
-  --nd-bg: #0a0a0c;
-  --nd-bg-elevated: #0f0f12;
-  --nd-surface: #141418;
-  --nd-surface-2: #1a1a1f;
-  --nd-surface-hover: #202027;
+  /* Pozadí – antracit a grafit */
+  --nd-bg: #0b0c10;
+  --nd-bg-elevated: #101218;
+  --nd-surface: #151821;
+  --nd-surface-2: #1b1f2a;
+  --nd-surface-hover: #232838;
   --nd-border: rgba(255, 255, 255, 0.06);
   --nd-border-strong: rgba(255, 255, 255, 0.11);
 
-  /* Zlaté a žluté zvýraznění */
-  --nd-gold: #e8b84a;
-  --nd-gold-light: #f6d27a;
-  --nd-gold-deep: #b8860b;
-  --nd-gold-soft: rgba(232, 184, 74, 0.12);
-  --nd-gold-border: rgba(232, 184, 74, 0.35);
-  --nd-gold-gradient: linear-gradient(135deg, #f6d27a 0%, #e8b84a 45%, #b8860b 100%);
+  /* Hlavní akcent – elektrická fialová → modrá */
+  --nd-accent: #8b5cf6;
+  --nd-accent-light: #a78bfa;
+  --nd-accent-deep: #3b82f6;
+  --nd-accent-soft: rgba(139, 92, 246, 0.14);
+  --nd-accent-border: rgba(139, 92, 246, 0.45);
+  --nd-accent-glow: rgba(139, 92, 246, 0.28);
+  --nd-accent-gradient: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 45%, #3b82f6 100%);
+  --nd-text-on-accent: #ffffff;
+  --nd-banner-from: #17122a;
+  --nd-ambient: radial-gradient(900px 420px at 12% -10%, rgba(139, 92, 246, 0.12), transparent 60%),
+    radial-gradient(700px 380px at 100% 0%, rgba(59, 130, 246, 0.08), transparent 60%);
 
   /* Texty */
-  --nd-text: #f5f5f6;
-  --nd-text-2: #a3a3ad;
-  --nd-text-3: #6e6e78;
-  --nd-text-on-gold: #1a1406;
+  --nd-text: #f4f5f8;
+  --nd-text-2: #a3a8b8;
+  --nd-text-3: #6b7185;
+  --nd-on-strong: #ffffff;
 
-  /* Stavové a doplňkové barvy */
-  --nd-success: #3ddc97;
-  --nd-success-soft: rgba(61, 220, 151, 0.12);
-  --nd-danger: #ff6b6b;
-  --nd-danger-soft: rgba(255, 107, 107, 0.12);
-  --nd-blue: #5b9dff;
-  --nd-blue-soft: rgba(91, 157, 255, 0.14);
+  /* Stavové barvy: zelená = příjmy/pozitivní, červená = výdaje/negativní, oranžová = upozornění */
+  --nd-success: #34d399;
+  --nd-success-soft: rgba(52, 211, 153, 0.13);
+  --nd-danger: #f87171;
+  --nd-danger-soft: rgba(248, 113, 113, 0.13);
+  --nd-danger-border: rgba(248, 113, 113, 0.35);
+  --nd-warning: #fb923c;
+  --nd-warning-soft: rgba(251, 146, 60, 0.14);
+  --nd-blue: #60a5fa;
+  --nd-blue-soft: rgba(96, 165, 250, 0.14);
   --nd-violet: #a78bfa;
   --nd-violet-soft: rgba(167, 139, 250, 0.14);
+  /* Barva člena „zlatá“ (barva profilu, nezávislá na motivu) */
+  --nd-member-gold: #e8b84a;
 
-  /* Světelné efekty */
-  --nd-glow-gold: 0 0 0 1px var(--nd-gold-border), 0 0 24px rgba(232, 184, 74, 0.18);
+  /* Efekty */
+  --nd-glow-accent: 0 0 0 1px var(--nd-accent-border), 0 0 24px var(--nd-accent-glow);
   --nd-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 30px rgba(0, 0, 0, 0.35);
   --nd-shadow-pop: 0 20px 60px rgba(0, 0, 0, 0.6);
-  --nd-ambient: radial-gradient(900px 420px at 12% -10%, rgba(232, 184, 74, 0.09), transparent 60%),
-    radial-gradient(700px 380px at 100% 0%, rgba(167, 139, 250, 0.05), transparent 60%);
+  --nd-panel-bg: rgba(16, 18, 24, 0.7);
+  --nd-header-bg: rgba(11, 12, 16, 0.75);
+  --nd-overlay: rgba(0, 0, 0, 0.6);
 
   /* Typografie */
   --nd-font: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
@@ -68,8 +86,8 @@
   --nd-radius-pill: 999px;
   --nd-control-h: 40px;
 
-  /* Rozložení (DESIGN_SPEC: sidebar ~195 px, chat ~300 px) */
-  --nd-sidebar-w: 195px;
+  /* Rozložení */
+  --nd-sidebar-w: 200px;
   --nd-chat-w: 300px;
   --nd-header-h: 64px;
   --nd-statusbar-h: 32px;
@@ -77,4 +95,90 @@
 
   --nd-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --nd-dur: 160ms;
+}
+
+[data-theme='emerald'] {
+  --nd-bg: #0a0d0c;
+  --nd-bg-elevated: #0e1312;
+  --nd-surface: #131a18;
+  --nd-surface-2: #19221f;
+  --nd-surface-hover: #212d29;
+  --nd-accent: #10b981;
+  --nd-accent-light: #6ee7b7;
+  --nd-accent-deep: #047857;
+  --nd-accent-soft: rgba(16, 185, 129, 0.14);
+  --nd-accent-border: rgba(16, 185, 129, 0.42);
+  --nd-accent-glow: rgba(16, 185, 129, 0.25);
+  --nd-accent-gradient: linear-gradient(135deg, #6ee7b7 0%, #10b981 45%, #047857 100%);
+  --nd-text-on-accent: #04140e;
+  --nd-banner-from: #0c1f18;
+  --nd-ambient: radial-gradient(900px 420px at 12% -10%, rgba(16, 185, 129, 0.1), transparent 60%),
+    radial-gradient(700px 380px at 100% 0%, rgba(20, 184, 166, 0.06), transparent 60%);
+  --nd-panel-bg: rgba(14, 19, 18, 0.7);
+  --nd-header-bg: rgba(10, 13, 12, 0.75);
+}
+
+[data-theme='luxury'] {
+  --nd-bg: #0a0a0c;
+  --nd-bg-elevated: #0f0f12;
+  --nd-surface: #141418;
+  --nd-surface-2: #1a1a1f;
+  --nd-surface-hover: #202027;
+  --nd-accent: #e8b84a;
+  --nd-accent-light: #f6d27a;
+  --nd-accent-deep: #b8860b;
+  --nd-accent-soft: rgba(232, 184, 74, 0.12);
+  --nd-accent-border: rgba(232, 184, 74, 0.35);
+  --nd-accent-glow: rgba(232, 184, 74, 0.2);
+  --nd-accent-gradient: linear-gradient(135deg, #f6d27a 0%, #e8b84a 45%, #b8860b 100%);
+  --nd-text-on-accent: #1a1406;
+  --nd-banner-from: #17140c;
+  --nd-ambient: radial-gradient(900px 420px at 12% -10%, rgba(232, 184, 74, 0.09), transparent 60%),
+    radial-gradient(700px 380px at 100% 0%, rgba(167, 139, 250, 0.05), transparent 60%);
+  --nd-text: #f5f5f6;
+  --nd-text-2: #a3a3ad;
+  --nd-text-3: #6e6e78;
+  --nd-panel-bg: rgba(15, 15, 18, 0.7);
+  --nd-header-bg: rgba(10, 10, 12, 0.75);
+}
+
+[data-theme='clean'] {
+  color-scheme: light;
+  --nd-bg: #f4f5f8;
+  --nd-bg-elevated: #ffffff;
+  --nd-surface: #ffffff;
+  --nd-surface-2: #f1f3f7;
+  --nd-surface-hover: #e7eaf1;
+  --nd-border: rgba(15, 23, 42, 0.08);
+  --nd-border-strong: rgba(15, 23, 42, 0.14);
+  --nd-accent: #4f46e5;
+  --nd-accent-light: #6366f1;
+  --nd-accent-deep: #3730a3;
+  --nd-accent-soft: rgba(79, 70, 229, 0.09);
+  --nd-accent-border: rgba(79, 70, 229, 0.35);
+  --nd-accent-glow: rgba(79, 70, 229, 0.14);
+  --nd-accent-gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 60%, #3730a3 100%);
+  --nd-text-on-accent: #ffffff;
+  --nd-banner-from: #eef0ff;
+  --nd-ambient: none;
+  --nd-text: #111827;
+  --nd-text-2: #4b5563;
+  --nd-text-3: #6b7280;
+  --nd-success: #059669;
+  --nd-success-soft: rgba(5, 150, 105, 0.1);
+  --nd-danger: #dc2626;
+  --nd-danger-soft: rgba(220, 38, 38, 0.08);
+  --nd-danger-border: rgba(220, 38, 38, 0.3);
+  --nd-warning: #ea580c;
+  --nd-warning-soft: rgba(234, 88, 12, 0.1);
+  --nd-blue: #2563eb;
+  --nd-blue-soft: rgba(37, 99, 235, 0.1);
+  --nd-violet: #7c3aed;
+  --nd-violet-soft: rgba(124, 58, 237, 0.1);
+  --nd-member-gold: #b7791f;
+  --nd-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06), 0 6px 20px rgba(15, 23, 42, 0.05);
+  --nd-shadow-pop: 0 20px 50px rgba(15, 23, 42, 0.18);
+  --nd-panel-bg: rgba(255, 255, 255, 0.85);
+  --nd-header-bg: rgba(244, 245, 248, 0.85);
+  --nd-overlay: rgba(15, 23, 42, 0.35);
 }

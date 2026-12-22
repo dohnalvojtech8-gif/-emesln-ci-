@@ -1,26 +1,23 @@
-import { History, LayoutDashboard, Settings, UserRound, type LucideIcon } from 'lucide-react';
+import { House, Settings, UserRound, Users, type LucideIcon } from 'lucide-react';
 
 export interface NavItem {
   to: string;
   label: string;
   icon: LucideIcon;
-  badge?: 'activity';
   end?: boolean;
 }
 
 /**
- * Navigace obsahuje pouze hotové moduly (žádné nefunkční odkazy).
- * Další moduly se sem přidávají s každou etapou.
+ * Hlavní navigace (specifikace kap. 3): Domů, Kalendář, Přehledy, Evidence, Členové,
+ * Můj profil, Finanční guru, Nastavení.
+ * Zobrazují se jen hotové moduly – Kalendář, Přehledy, Evidence a Finanční guru
+ * přibudou se svými fázemi, aby v aplikaci nebyly nefunkční odkazy.
  */
 export const NAV_ITEMS: NavItem[] = [
-  { to: '/', label: 'Přehled', icon: LayoutDashboard, end: true },
-  { to: '/historie', label: 'Historie', icon: History, badge: 'activity' },
+  { to: '/', label: 'Domů', icon: House, end: true },
+  { to: '/clenove', label: 'Členové', icon: Users },
+  { to: '/profil', label: 'Můj profil', icon: UserRound },
   { to: '/nastaveni', label: 'Nastavení', icon: Settings },
 ];
 
-export const MOBILE_NAV_ITEMS: NavItem[] = [
-  NAV_ITEMS[0]!,
-  NAV_ITEMS[1]!,
-  { to: '/clenove', label: 'Členové', icon: UserRound },
-  NAV_ITEMS[2]!,
-];
+export const MOBILE_NAV_ITEMS: NavItem[] = NAV_ITEMS;

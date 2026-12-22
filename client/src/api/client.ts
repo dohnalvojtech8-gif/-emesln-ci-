@@ -19,7 +19,7 @@ async function request<T>(method: Method, url: string, body?: unknown): Promise<
       method,
       credentials: 'same-origin',
       headers: {
-        'X-Requested-With': 'nas-domov',
+        'X-Requested-With': 'muj-domov',
         ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
       },
       body: body !== undefined ? JSON.stringify(body) : undefined,

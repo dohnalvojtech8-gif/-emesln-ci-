@@ -10,7 +10,7 @@ async function main() {
   const server = createServer(app);
   const realtime = attachRealtime(server, config);
   server.listen(config.PORT, () => {
-    console.log(`Náš domov API běží na portu ${config.PORT} (${config.NODE_ENV}).`);
+    console.log(`Můj domov API běží na portu ${config.PORT} (${config.NODE_ENV}).`);
   });
 
   const shutdown = async (signal: string) => {

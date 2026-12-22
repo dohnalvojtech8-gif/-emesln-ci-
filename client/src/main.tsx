@@ -6,10 +6,13 @@ import { ApiError } from './api/client';
 import { App } from './App';
 import { AuthProvider } from './auth/AuthContext';
 import { ToastProvider } from './hooks/useToast';
+import { applyTheme, storedTheme } from './lib/theme';
 import './styles/global.css';
 import './styles/components.css';
 import './styles/layout.css';
 import './styles/pages.css';
+
+applyTheme(storedTheme());
 
 const queryClient = new QueryClient({
   defaultOptions: {

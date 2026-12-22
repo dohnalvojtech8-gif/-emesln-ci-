@@ -1,8 +1,8 @@
 {
-  "name": "nas-domov",
+  "name": "muj-domov",
   "private": true,
   "version": "0.1.0",
-  "description": "Náš domov – soukromý domácí informační a organizační systém",
+  "description": "Můj domov – soukromý domácí informační a organizační systém",
   "workspaces": ["server", "client"],
   "engines": { "node": ">=22" },
   "scripts": {

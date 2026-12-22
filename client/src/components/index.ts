@@ -1,4 +1,4 @@
-/** Sdílený design systém Náš domov – každá obrazovka se skládá z těchto komponent. */
+/** Sdílený design systém Můj domov – každá obrazovka se skládá z těchto komponent. */
 export { ActivityTimeline, operationLabel } from './ActivityTimeline';
 export { Button, IconButton, LinkButton } from './Button';
 export { Card } from './Card';

@@ -7,11 +7,11 @@ export function BrandMark({ className = 'nd-brand__mark' }: { className?: string
     <svg className={className} viewBox="0 0 64 64" aria-hidden>
       <defs>
         <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f6d27a" />
-          <stop offset="1" stopColor="#b8860b" />
+          <stop offset="0" style={{ stopColor: 'var(--nd-accent-light)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--nd-accent-deep)' }} />
         </linearGradient>
       </defs>
-      <rect width="64" height="64" rx="14" fill="#141418" />
+      <rect width="64" height="64" rx="14" style={{ fill: 'var(--nd-surface)' }} />
       <path d="M32 13 12 30h6v20h10V38h8v12h10V30h6L32 13Z" fill="none" stroke={`url(#${gid})`} strokeWidth="3.5" strokeLinejoin="round" />
     </svg>
   );
@@ -21,7 +21,7 @@ export function Brand() {
   return (
     <div className="nd-brand">
       <BrandMark />
-      <span className="nd-brand__name">Náš domov</span>
+      <span className="nd-brand__name">Můj domov</span>
     </div>
   );
 }
