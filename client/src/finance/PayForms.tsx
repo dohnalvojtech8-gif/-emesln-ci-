@@ -167,7 +167,7 @@ export function ChildForm({ parent, left, onClose }: { parent: Transaction; left
         <span>{refund ? `Výdaj ${formatMoney(parent.amount)}` : `Zbývá ${formatMoney(left)}`}</span>
       </p>
       <MoneyField label={refund ? 'Kolik se vrátilo' : 'Kolik'} value={amount} onChange={setAmount} />
-      {refund && parent.household_id && <p className="nd-muted nd-small">Podíly členů se vratkou nemění. Když je chceš snížit, uprav částku výdaje.</p>}
+      {refund && parent.household_id && <p className="nd-muted nd-small">Podíly členů se vratkou nemění. Když mají zaplatit méně, místo vratky sniž částku výdaje.</p>}
       <FormField label="Datum" type="date" value={day} max={todayISO()} onChange={(e) => setDay(e.target.value)} />
       <AccountField value={account} onChange={setAccount} />
       <FormField label="Poznámka" value={note} maxLength={1000} onChange={(e) => setNote(e.target.value)} />

@@ -81,7 +81,8 @@ language sql stable set search_path = '' as $$
     select x.id, x.day, x.side, x.refund, x.amount, x.category_id, x.recurring_id, t.title, k.key as category_key, k.key is null as custom_category,
       case when x.refund then x.bill_id else x.id end as base_id, case when x.refund then p.amount else x.amount end as base_amount,
       private.name_key(coalesce(nullif(btrim(t.counterparty), ''), t.title)) as source, coalesce(x.category_id::text, '') as category
-    from private.flows(p_scope, p_user, least(p_from, private.today() - 200), private.today()) x
+    -- Do konce měsíce: výdaj zaplacený před splatností patří do stejného měsíce jako v přehledech.
+    from private.flows(p_scope, p_user, least(p_from, private.today() - 200), (date_trunc('month', private.today()) + interval '1 month')::date - 1) x
     join public.transactions t on t.id = x.id left join public.transactions p on x.refund and p.id = x.bill_id
     left join public.categories k on k.id = x.category_id
     where x.status = 'done'
