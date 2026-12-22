@@ -1,23 +1,26 @@
 import { House, Settings, UserRound, Users, type LucideIcon } from 'lucide-react';
 
+export type NavGroup = 'overview' | 'household' | 'account';
+export const NAV_GROUPS: { id: NavGroup; label: string }[] = [
+  { id: 'overview', label: 'Přehled' },
+  { id: 'household', label: 'Domácnost' },
+  { id: 'account', label: 'Můj účet' },
+];
+
 export interface NavItem {
   to: string;
   label: string;
   icon: LucideIcon;
+  group: NavGroup;
   end?: boolean;
+  /** Patří do spodní lišty na mobilu; ostatní stránky jsou v bočním panelu. */
+  bottom?: boolean;
 }
 
-/**
- * Hlavní navigace (specifikace kap. 3): Domů, Kalendář, Přehledy, Evidence, Členové,
- * Můj profil, Finanční guru, Nastavení.
- * Zobrazují se jen hotové moduly – Kalendář, Přehledy, Evidence a Finanční guru
- * přibudou se svými fázemi, aby v aplikaci nebyly nefunkční odkazy.
- */
+/** Hlavní navigace (specifikace kap. 3). Zobrazují se jen hotové moduly, aby v aplikaci nebyly nefunkční odkazy. */
 export const NAV_ITEMS: NavItem[] = [
-  { to: '/', label: 'Domů', icon: House, end: true },
-  { to: '/clenove', label: 'Členové', icon: Users },
-  { to: '/profil', label: 'Můj profil', icon: UserRound },
-  { to: '/nastaveni', label: 'Nastavení', icon: Settings },
+  { to: '/', label: 'Domů', icon: House, group: 'overview', end: true, bottom: true },
+  { to: '/clenove', label: 'Členové', icon: Users, group: 'household', bottom: true },
+  { to: '/profil', label: 'Můj profil', icon: UserRound, group: 'account', bottom: true },
+  { to: '/nastaveni', label: 'Nastavení', icon: Settings, group: 'account' },
 ];
-
-export const MOBILE_NAV_ITEMS: NavItem[] = NAV_ITEMS;

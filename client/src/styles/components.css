@@ -119,6 +119,13 @@
 .nd-avatar--blue { --nd-avatar-color: var(--nd-blue); }
 .nd-avatar--violet { --nd-avatar-color: var(--nd-violet); }
 .nd-avatar--green { --nd-avatar-color: var(--nd-success); }
+.nd-avatar__photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
 .nd-avatar__status {
   position: absolute;
   right: -1px;

@@ -1,9 +1,8 @@
 import { History } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useAudit, useMembers } from '../api/hooks';
 import { Card, DataTable, EmptyState, ErrorState, LoadingState, operationLabel, Pill, Segmented, type Column } from '../components';
 import type { AuditItem } from '../api/types';
-import { useRealtime } from '../hooks/useRealtime';
 import { displayName, formatDateTime } from '../lib/format';
 
 type Scope = 'all' | 'shared' | 'private';
@@ -31,16 +30,11 @@ export function HistoryPage() {
   const [page, setPage] = useState(1);
   const audit = useAudit({ scope, page, limit: 25 });
   const members = useMembers();
-  const { markActivitySeen } = useRealtime();
   const byId = new Map((members.data ?? []).map((m) => [m.id, m]));
-
-  useEffect(() => {
-    markActivitySeen();
-  }, [markActivitySeen, audit.data]);
 
   const columns: Column<AuditItem>[] = [
     { key: 'at', header: 'Datum a čas', render: (r) => formatDateTime(r.at), width: '170px' },
-    { key: 'user', header: 'Uživatel', render: (r) => (byId.get(r.userId) ? displayName(byId.get(r.userId)!) : '–') },
+    { key: 'user', header: 'Uživatel', render: (r) => { const who = r.userId ? byId.get(r.userId) : undefined; return who ? displayName(who) : '–'; } },
     { key: 'op', header: 'Operace', render: (r) => operationLabel(r.operation) },
     { key: 'summary', header: 'Popis', render: (r) => r.summary || '–' },
     { key: 'change', header: 'Původní → nová hodnota', render: (r) => <ValueChange item={r} /> },

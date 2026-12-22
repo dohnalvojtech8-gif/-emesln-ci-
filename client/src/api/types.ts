@@ -28,32 +28,51 @@ export interface SharingSetting {
   allowedUserIds: string[];
 }
 
-export interface Member {
+export type MemberRole = 'admin' | 'member';
+
+export const ROLE_LABELS: Record<MemberRole, string> = { admin: 'Správce', member: 'Člen' };
+
+export interface Person {
   id: string;
   firstName: string;
   lastName: string;
   nickname: string;
   accent: Accent;
-  hasAvatar: boolean;
+  avatarUrl: string | null;
 }
 
-export interface OwnProfile extends Member {
+export interface Member extends Person {
+  role: MemberRole;
+  joinedAt: string;
+}
+
+export interface OwnProfile extends Person {
   email: string;
   bio: string;
+  avatarPath: string | null;
   settings: { language: 'cs' | 'en'; timezone: string; theme: Theme };
   sharing: Record<ProfileSection, SharingSetting>;
-  memberSince: string;
+  /** Null, dokud si uživatel domácnost nezaloží nebo nepřijme pozvánku. */
+  household: { id: string; name: string; role: MemberRole; joinedAt: string } | null;
 }
 
 export interface MemberProfile extends Member {
   isSelf: boolean;
   visibleSections: ProfileSection[];
-  overview: { bio: string; memberSince: string } | null;
+  overview: { bio: string } | null;
+}
+
+export interface Invitation {
+  id: string;
+  email: string;
+  role: MemberRole;
+  createdAt: string;
+  expiresAt: string;
 }
 
 export interface AuditItem {
   eventId: string;
-  userId: string;
+  userId: string | null;
   at: string;
   operation: string;
   entityType: string;

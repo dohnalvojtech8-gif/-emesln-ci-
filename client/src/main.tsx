@@ -24,14 +24,6 @@ const queryClient = new QueryClient({
   },
 });
 
-// Při vypršení relace (401) se vrátíme na přihlášení.
-queryClient.getQueryCache().subscribe((event) => {
-  const err = event.query.state.error;
-  if (err instanceof ApiError && err.status === 401 && event.query.queryKey[0] !== 'me') {
-    queryClient.setQueryData(['me'], null);
-  }
-});
-
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>

@@ -20,7 +20,7 @@ export function HouseholdPanel({ onNavigate }: { onNavigate?: () => void }) {
         const isOnline = online.has(m.id);
         return (
           <Link key={m.id} to={`/clenove/${m.id}`} className="nd-side__member" onClick={onNavigate}>
-            <ProfileAvatar firstName={m.firstName} lastName={m.lastName} accent={m.accent} size={38} showStatus online={isOnline} />
+            <ProfileAvatar person={m} size={38} showStatus online={isOnline} />
             <span>
               <div className="nd-side__member-name">{displayName(m)}</div>
               <div className={`nd-side__member-status${isOnline ? ' nd-side__member-status--online' : ''}`}>

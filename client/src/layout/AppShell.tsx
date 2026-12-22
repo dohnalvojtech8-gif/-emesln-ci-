@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Drawer } from '../components';
 import { BottomNav } from './BottomNav';
 import { Header } from './Header';
 import { HouseholdPanel } from './HouseholdPanel';
 import { Sidebar } from './Sidebar';
+import { SidePanel } from './SidePanel';
 import { StatusBar } from './StatusBar';
 
 const TITLES: [RegExp, string][] = [
@@ -19,6 +20,9 @@ const TITLES: [RegExp, string][] = [
 export function AppShell() {
   const { pathname } = useLocation();
   const [sideOpen, setSideOpen] = useState(false);
+  const [panelOpen, setPanelOpen] = useState(false);
+  const closePanel = useCallback(() => setPanelOpen(false), []);
+  const closeSide = useCallback(() => setSideOpen(false), []);
   const title = TITLES.find(([re]) => re.test(pathname))?.[1] ?? 'Náš domov';
   return (
     <div className="nd-shell">
@@ -33,9 +37,10 @@ export function AppShell() {
         <HouseholdPanel />
       </aside>
       <StatusBar />
-      <BottomNav />
-      <Drawer open={sideOpen} title="Domácnost" onClose={() => setSideOpen(false)}>
-        <HouseholdPanel onNavigate={() => setSideOpen(false)} />
+      <BottomNav panelOpen={panelOpen} onOpenPanel={() => setPanelOpen(true)} />
+      <SidePanel open={panelOpen} onClose={closePanel} />
+      <Drawer open={sideOpen} title="Domácnost" onClose={closeSide}>
+        <HouseholdPanel onNavigate={closeSide} />
       </Drawer>
     </div>
   );

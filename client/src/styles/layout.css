@@ -234,10 +234,11 @@
   .nd-header__brand {
     display: inline-flex;
   }
-  /* Na mobilu jsou členové ve spodní navigaci. */
+  /* Na mobilu je domácnost ve vysouvacím bočním panelu. */
   .nd-header__side-toggle {
     display: none;
   }
+  .nd-header__logout,
   .nd-header__user-name {
     display: none;
   }
@@ -258,6 +259,9 @@
     backdrop-filter: blur(10px);
   }
   .nd-bottomnav__link {
+    border: 0;
+    background: none;
+    cursor: pointer;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -275,6 +279,126 @@
     position: absolute;
     top: 6px;
     left: calc(50% + 6px);
+  }
+}
+
+/* ===== Boční panel (mobil) ===== */
+.nd-panel,
+.nd-panel__scrim {
+  display: none;
+}
+@media (max-width: 767px) {
+  .nd-panel__scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: var(--nd-overlay);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .nd-panel__scrim--open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .nd-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    position: fixed;
+    z-index: 41;
+    inset: 0 0 0 auto;
+    width: min(300px, 82vw);
+    padding: calc(var(--nd-space-4) + env(safe-area-inset-top)) var(--nd-space-3) calc(var(--nd-space-4) + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--nd-bg-elevated);
+    border-left: 1px solid var(--nd-border-strong);
+    border-radius: 22px 0 0 22px;
+    box-shadow: var(--nd-shadow-pop);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.32s var(--nd-ease), visibility 0s 0.32s;
+  }
+  .nd-panel--open {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.32s var(--nd-ease);
+  }
+  .nd-panel--drag {
+    transition: none;
+  }
+}
+.nd-panel__head {
+  display: flex;
+  align-items: center;
+  gap: var(--nd-space-3);
+  padding: 0 var(--nd-space-1) var(--nd-space-2) var(--nd-space-2);
+}
+.nd-panel__who {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: var(--nd-fs-xs);
+  color: var(--nd-text-2);
+}
+.nd-panel__who strong {
+  font-size: var(--nd-fs-md);
+  color: var(--nd-text);
+}
+.nd-panel__group {
+  margin: var(--nd-space-3) var(--nd-space-3) var(--nd-space-1);
+  font-size: var(--nd-fs-xs);
+  font-weight: 600;
+  color: var(--nd-text-2);
+}
+.nd-panel__link {
+  display: flex;
+  align-items: center;
+  gap: var(--nd-space-3);
+  flex: none;
+  min-height: 44px;
+  padding: 0 var(--nd-space-3);
+  border: 0;
+  border-radius: var(--nd-radius);
+  background: none;
+  color: var(--nd-text);
+  font-size: var(--nd-fs-md);
+  text-align: left;
+  cursor: pointer;
+}
+.nd-panel__link svg {
+  color: var(--nd-text-2);
+}
+.nd-panel__link.active {
+  background: var(--nd-accent-soft);
+}
+.nd-panel__link.active svg {
+  color: var(--nd-accent-light);
+}
+.nd-panel__members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nd-space-4);
+  margin: var(--nd-space-3) 0 0;
+  padding: var(--nd-space-3);
+  border-block: 1px solid var(--nd-border);
+}
+.nd-panel__member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--nd-fs-xs);
+  color: var(--nd-text-2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nd-panel,
+  .nd-panel--open,
+  .nd-panel__scrim {
+    transition: none;
   }
 }
 
@@ -310,4 +434,38 @@
   background: var(--nd-danger-soft);
   color: var(--nd-danger);
   border: 1px solid var(--nd-danger-border);
+}
+.nd-auth__intro {
+  text-align: center;
+  font-size: var(--nd-fs-sm);
+  color: var(--nd-text-2);
+}
+.nd-auth__intro h1 {
+  font-size: var(--nd-fs-xl);
+  color: var(--nd-text);
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+.nd-auth__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--nd-space-2) var(--nd-space-5);
+  font-size: var(--nd-fs-sm);
+}
+.nd-auth__footer a,
+.nd-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--nd-accent-light);
+  cursor: pointer;
+}
+.nd-auth__footer a:hover,
+.nd-link:hover {
+  text-decoration: underline;
 }

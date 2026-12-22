@@ -19,10 +19,11 @@ export function Header({ title, onToggleSide }: { title: string; onToggleSide: (
       <span className="nd-header__spacer" />
       <IconButton className="nd-header__side-toggle" variant="ghost" label="Panel domácnosti" icon={<PanelRight size={18} />} onClick={onToggleSide} />
       <Link to="/profil" className="nd-header__user" aria-label="Můj profil">
-        <ProfileAvatar firstName={user.firstName} lastName={user.lastName} accent={user.accent} size={30} />
+        <ProfileAvatar person={user} size={30} />
         <span className="nd-header__user-name">{displayName(user)}</span>
       </Link>
       <IconButton
+        className="nd-header__logout"
         variant="ghost"
         label="Odhlásit se"
         icon={<LogOut size={18} />}

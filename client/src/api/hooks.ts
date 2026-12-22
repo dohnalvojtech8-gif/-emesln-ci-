@@ -1,34 +1,117 @@
 import { useQuery } from '@tanstack/react-query';
-import { api } from './client';
-import type { AuditItem, Member, MemberProfile, Paged } from './types';
+import { ApiError, unwrap } from './client';
+import { avatarUrls } from './profile';
+import { supabase } from './supabase';
+import type { Accent, AuditItem, Invitation, Member, MemberProfile, Paged, ProfileSection } from './types';
 
 export const qk = {
   me: ['me'] as const,
   members: ['members'] as const,
   member: (id: string) => ['members', id] as const,
+  invitations: ['invitations'] as const,
   audit: (params: Record<string, unknown>) => ['audit', params] as const,
 };
 
-export function useMembers() {
-  return useQuery({
-    queryKey: qk.members,
-    queryFn: () => api.get<{ members: Member[] }>('/members').then((r) => r.members),
-    staleTime: 60_000,
+async function loadMembers(): Promise<Member[]> {
+  const rows = await unwrap(supabase.from('household_members').select('user_id, role, joined_at').order('joined_at').order('user_id'));
+  const profiles = await unwrap(
+    supabase.from('profiles').select('id, first_name, last_name, nickname, accent, avatar_path').in(
+      'id',
+      rows.map((r) => r.user_id),
+    ),
+  );
+  const urls = await avatarUrls(profiles.map((p) => p.avatar_path));
+  const byId = new Map(profiles.map((p) => [p.id, p]));
+  return rows.flatMap((r) => {
+    const p = byId.get(r.user_id);
+    if (!p) return [];
+    return {
+      id: p.id,
+      firstName: p.first_name,
+      lastName: p.last_name,
+      nickname: p.nickname,
+      accent: p.accent as Accent,
+      avatarUrl: (p.avatar_path && urls.get(p.avatar_path)) || null,
+      role: r.role,
+      joinedAt: r.joined_at,
+    };
   });
 }
 
-export function useMemberProfile(id: string) {
+export function useMembers() {
+  return useQuery({ queryKey: qk.members, queryFn: loadMembers, staleTime: 60_000 });
+}
+
+export function useMemberProfile(id: string, ownId: string) {
   return useQuery({
     queryKey: qk.member(id),
-    queryFn: () => api.get<{ profile: MemberProfile }>(`/members/${id}`).then((r) => r.profile),
+    queryFn: async (): Promise<MemberProfile> => {
+      const member = (await loadMembers()).find((m) => m.id === id);
+      if (!member) throw new ApiError(404, 'NOT_FOUND', 'Tento člen v domácnosti není.');
+      const [sections, details] = await Promise.all([
+        unwrap(supabase.rpc('visible_sections', { p_member: id })),
+        unwrap(supabase.from('profile_details').select('bio').eq('user_id', id)),
+      ]);
+      return {
+        ...member,
+        isSelf: id === ownId,
+        visibleSections: sections as ProfileSection[],
+        overview: details[0] ? { bio: details[0].bio } : null,
+      };
+    },
   });
 }
 
-export function useAudit(params: { page?: number; limit?: number; scope?: 'all' | 'shared' | 'private' }) {
-  const search = new URLSearchParams(Object.entries(params).map(([k, v]) => [k, String(v)]));
+/** Otevřené pozvánky; databáze je vydá jen správci. */
+export function useInvitations(enabled: boolean) {
   return useQuery({
-    queryKey: qk.audit(params),
-    queryFn: () => api.get<Paged<AuditItem>>(`/audit?${search.toString()}`),
-    placeholderData: (prev) => prev,
+    queryKey: qk.invitations,
+    enabled,
+    queryFn: async (): Promise<Invitation[]> => {
+      const rows = await unwrap(
+        supabase
+          .from('invitations')
+          .select('id, email, role, created_at, expires_at')
+          .is('accepted_at', null)
+          .is('revoked_at', null)
+          .gt('expires_at', new Date().toISOString())
+          .order('created_at', { ascending: false }),
+      );
+      return rows.map((r) => ({ id: r.id, email: r.email, role: r.role, createdAt: r.created_at, expiresAt: r.expires_at }));
+    },
+  });
+}
+
+export function useAudit({ page = 1, limit = 25, scope = 'all' }: { page?: number; limit?: number; scope?: 'all' | 'shared' | 'private' }) {
+  return useQuery({
+    queryKey: qk.audit({ page, limit, scope }),
+    placeholderData: (prev: Paged<AuditItem> | undefined) => prev,
+    queryFn: async (): Promise<Paged<AuditItem>> => {
+      let query = supabase
+        .from('audit_log')
+        .select('event_id, user_id, at, operation, entity_type, entity_id, scope, summary, before, after', { count: 'exact' })
+        .order('id', { ascending: false })
+        .range((page - 1) * limit, page * limit - 1);
+      if (scope !== 'all') query = query.eq('scope', scope);
+      const res = await query;
+      const rows = await unwrap(Promise.resolve(res));
+      return {
+        page,
+        limit,
+        total: res.count ?? 0,
+        items: rows.map((r) => ({
+          eventId: r.event_id,
+          userId: r.user_id,
+          at: r.at,
+          operation: r.operation,
+          entityType: r.entity_type,
+          entityId: r.entity_id,
+          scope: r.scope as AuditItem['scope'],
+          summary: r.summary,
+          before: r.before,
+          after: r.after,
+        })),
+      };
+    },
   });
 }

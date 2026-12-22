@@ -24,7 +24,7 @@ describe('design systém', () => {
   });
 
   it('ProfileAvatar zobrazí iniciály a stav', () => {
-    render(<ProfileAvatar firstName="Petr" lastName="Novák" showStatus online />);
+    render(<ProfileAvatar person={{ firstName: 'Petr', lastName: 'Novák' }} showStatus online />);
     expect(screen.getByRole('img', { name: 'Petr Novák, online' }).textContent).toBe('PN');
   });
 
@@ -59,7 +59,7 @@ describe('design systém', () => {
   });
 
   it('ActivityTimeline zobrazí autora podle přezdívky', () => {
-    const members: Member[] = [{ id: 'u1', firstName: 'Jan', lastName: 'Novák', nickname: 'Honza', accent: 'blue', hasAvatar: false }];
+    const members: Member[] = [{ id: 'u1', firstName: 'Jan', lastName: 'Novák', nickname: 'Honza', accent: 'blue', avatarUrl: null, role: 'member', joinedAt: '2026-12-22T12:00:00Z' }];
     const items: AuditItem[] = [
       { eventId: 'e1', userId: 'u1', at: new Date().toISOString(), operation: 'update', entityType: 'profile', entityId: 'p', scope: 'shared', summary: 'Úprava profilu', before: null, after: null },
     ];

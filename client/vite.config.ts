@@ -29,19 +29,12 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // API a Socket.IO nikdy necachovat – data musí být vždy aktuální a soukromá.
-        navigateFallbackDenylist: [/^\/api\//, /^\/socket\.io\//],
+        // Data z databáze se nikdy neukládají do mezipaměti, musí být vždy aktuální a soukromá.
         runtimeCaching: [],
       },
     }),
   ],
-  server: {
-    port: 5173,
-    proxy: {
-      '/api': 'http://localhost:4000',
-      '/socket.io': { target: 'http://localhost:4000', ws: true },
-    },
-  },
+  server: { port: 5173 },
   test: {
     environment: 'jsdom',
     css: false,

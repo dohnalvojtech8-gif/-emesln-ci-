@@ -15,7 +15,7 @@ export function MembersPage() {
         {members.isError && <ErrorState error={members.error} onRetry={() => void members.refetch()} />}
         {members.data?.map((m) => (
           <Link key={m.id} to={`/clenove/${m.id}`} className="nd-side__member">
-            <ProfileAvatar firstName={m.firstName} lastName={m.lastName} accent={m.accent} size={44} showStatus online={online.has(m.id)} />
+            <ProfileAvatar person={m} size={44} showStatus online={online.has(m.id)} />
             <span>
               <div className="nd-side__member-name">{displayName(m)}</div>
               <div className="nd-side__member-status">{fullName(m)}</div>

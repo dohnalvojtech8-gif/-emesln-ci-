@@ -172,3 +172,76 @@
   font-size: var(--nd-fs-xs);
   color: var(--nd-text-2);
 }
+
+/* ===== Domácnost a profil v nastavení ===== */
+.nd-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nd-space-6);
+}
+.nd-small {
+  font-size: var(--nd-fs-sm);
+}
+.nd-subtitle {
+  font-size: var(--nd-fs-md);
+  font-weight: 600;
+  margin-bottom: var(--nd-space-2);
+}
+.nd-inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--nd-space-3);
+}
+.nd-inline-form .nd-field:first-child {
+  flex: 1 1 220px;
+}
+.nd-person-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nd-person-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nd-space-2) var(--nd-space-3);
+  padding: var(--nd-space-3) 0;
+  border-bottom: 1px solid var(--nd-border);
+}
+.nd-person-row:last-child {
+  border-bottom: 0;
+}
+.nd-person-row__text {
+  flex: 1 1 130px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: var(--nd-fs-sm);
+  overflow-wrap: anywhere;
+}
+.nd-person-row__role {
+  width: auto;
+}
+.nd-invite {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nd-space-3);
+  margin-top: var(--nd-space-4);
+  padding: var(--nd-space-4);
+  border-radius: var(--nd-radius);
+  border: 1px solid var(--nd-accent-border);
+  background: var(--nd-accent-soft);
+  font-size: var(--nd-fs-sm);
+}
+.nd-avatar-picker {
+  display: flex;
+  align-items: center;
+  gap: var(--nd-space-5);
+  padding: 4px;
+}
+.nd-avatar-picker__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nd-space-2);
+}

@@ -22,7 +22,7 @@ export function Sidebar() {
         <div className="nd-nav__section">Členové</div>
         {members.data?.map((m) => (
           <NavLink key={m.id} to={`/clenove/${m.id}`} className="nd-nav__link">
-            <ProfileAvatar firstName={m.firstName} lastName={m.lastName} accent={m.accent} size={22} showStatus online={online.has(m.id)} />
+            <ProfileAvatar person={m} size={22} showStatus online={online.has(m.id)} />
             {displayName(m)}
           </NavLink>
         ))}

@@ -1,37 +1,49 @@
 # Architektura
 
 ```
-client/   React + TS PWA (Vite). Design systém v src/components, rozložení v src/layout.
-server/   Express 5 REST API + Socket.IO, mongoose.
-  src/modules/<modul>/   routy a obchodní logika jednotlivých modulů
-  src/services/          sdílené služby (viditelnost, audit, relace, uživatelé)
-  src/models/            mongoose modely (kolekce dle specifikace 20.1)
-  src/realtime/          sběrnice událostí a Socket.IO
+client/                React + TS PWA (Vite)
+  src/api/             dotazy do databáze, převod na typy aplikace, české chybové zprávy
+  src/auth/            přihlášení a aktuální uživatel
+  src/components/      design systém
+  src/layout/          rozložení a navigace
+  src/pages/           obrazovky
+supabase/
+  migrations/          schéma, pravidla přístupu, triggery a funkce
+  tests/               testy pravidel proti skutečnému PostgreSQL
 ```
 
-V produkci běží jedna služba: server servíruje `/api`, `/socket.io` i sestavenou PWA
-(stejná doména = jednodušší a bezpečnější cookies).
+Klient mluví přímo se Supabase veřejným klíčem. **O každém přístupu rozhoduje databáze**, takže
+pravidla platí i pro požadavek poslaný mimo aplikaci.
 
-## Bezpečnost
+## Oprávnění
 
-- **Hesla:** bcrypt (12 kol), min. 10 znaků. Stejná chyba a podobná doba odezvy pro neexistující účet.
-- **Relace:** náhodný 256bit token v `httpOnly`, `SameSite=Lax`, v produkci `Secure` cookie.
-  V DB je jen SHA-256 otisk; relace mají TTL a po změně hesla se ostatní relace zruší.
-- **CSRF:** požadavky měnící data musí nést hlavičku `X-Requested-With: nas-domov`.
-- **Rate limit** přihlášení (10 pokusů / 15 min / IP), `helmet` s CSP, vynucené HTTPS za proxy.
-- **Validace vstupů:** zod u každého endpointu, neznámá pole se odmítají.
-- **Viditelnost:** každý záznam s osobním obsahem má `ownerId`, `visibility` a `allowedUserIds`.
-  Seznamy se filtrují v DB dotazu (`visibleTo`), detail cizího soukromého záznamu vrací 404.
-- **Audit:** `audit_logs` jsou na úrovni modelu jen pro přidávání (update/delete hooky vyhodí chybu).
-  Soukromé změny mají `scope: private` a vidí je jen jejich autor.
-- **Socket.IO:** připojení jen s platnou relací; události se posílají do místnosti domácnosti,
-  nebo jen konkrétním uživatelům.
+- Každá tabulka má zapnuté RLS a `authenticated` dostává jen ta práva a sloupce, která potřebuje.
+  Nepřihlášený nemá přístup k ničemu.
+- Pomocné funkce jsou ve schématu `private`, které API nevystavuje.
+- Viditelnost záznamu: `private` (vlastník), `selected` (vyjmenovaní členové), `shared` (domácnost).
+  Pravidlo je na jednom místě, ve funkci `private.can_view`.
+- **Správce domácnosti nemá výjimku pro soukromá data ostatních.** Spravuje jen členství, pozvánky a název.
+- Operace, které mění víc záznamů najednou, jsou databázové funkce (`create_household`,
+  `accept_invitation` a další), aby proběhly celé, nebo vůbec.
+- Kód pozvánky se ukáže jednou; v databázi je jen jeho otisk, platí 7 dní a jen pro ověřený e-mail.
+
+## Historie změn
+
+Záznamy do `audit_log` píšou triggery, klient je nemůže obejít, upravit ani smazat.
+Soukromé změny (`scope = private`) vidí jen jejich autor.
+
+## Živá synchronizace
+
+Dva soukromé kanály: `household:<id>` a `user:<id>`. Nesou jen signál, že se něco změnilo.
+Data si klient načte znovu, a tím projde pravidly přístupu.
+
+## Soubory
+
+Profilové fotky jsou v soukromém úložišti `avatars`, zmenšené na 512 px. Zobrazují se dočasnými odkazy.
 
 ## Přidání nového modulu
 
-1. Model s `schema.plugin(visibilityPlugin)` (pokud má vlastníka/viditelnost).
-2. Routy v `src/modules/<modul>/routes.ts`, čtení přes `visibleTo`, zápis přes `canEdit`/`canManage`.
-3. Každá změna `audit({...})` se `scope` podle viditelnosti záznamu.
-4. Živé změny přes `publish()` se správným publikem.
-5. Obrazovky skládat z komponent `client/src/components`, položku přidat do `layout/navigation.ts`.
-6. Testy oprávnění: vlastník / vybraný člen / ostatní / přímý dotaz na ID.
+1. Migrace: tabulky, omezení, RLS, práva a trigger pro audit.
+2. Testy v `supabase/tests`: vlastník, vybraný člen, ostatní členové, správce, cizí domácnost, nepřihlášený.
+3. Dotazy v `client/src/api`, obrazovky z komponent `client/src/components`.
+4. Položka v `client/src/layout/navigation.ts`, až je modul hotový.
