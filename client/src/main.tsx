@@ -7,6 +7,7 @@ import { App } from './App';
 import { ErrorBoundary } from './components';
 import { AuthProvider } from './auth/AuthContext';
 import { ToastProvider } from './hooks/useToast';
+import { watchInstall } from './lib/install';
 import { applyTheme, storedTheme } from './lib/theme';
 import './styles/global.css';
 import './styles/components.css';
@@ -20,6 +21,7 @@ import './styles/guru.css';
 import './styles/chat.css';
 
 applyTheme(storedTheme());
+watchInstall();
 
 // Po vydání nové verze už staré části stránek na serveru nejsou. Aplikace se jednou načte znovu a pokračuje v nové.
 window.addEventListener('vite:preloadError', (event) => {

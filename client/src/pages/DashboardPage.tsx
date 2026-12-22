@@ -5,6 +5,7 @@ import { QUICK_ACTIONS, useQuickAction } from '../finance/actions';
 import { todayISO } from '../lib/dates';
 import { SharesCard } from './finance/SharedPage';
 import { HomeCover } from './home/HomeCover';
+import { InstallHint } from './home/InstallHint';
 import { RepairsCard } from './home/RepairsCard';
 import { SafeCard } from './home/SafeCard';
 import { ShoppingCard } from './home/ShoppingCard';
@@ -20,6 +21,7 @@ export function DashboardPage() {
   return (
     <div className="nd-page">
       <HomeCover />
+      <InstallHint />
       {/* Jen na počítači; na telefonu je stejná nabídka pod tlačítkem +. */}
       <div className="nd-quick" role="group" aria-label="Rychlé akce">
         {QUICK_ACTIONS.filter((a) => a.desktop).map((a) => (

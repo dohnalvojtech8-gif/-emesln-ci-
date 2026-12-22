@@ -1,9 +1,10 @@
-import { Bell, Download, House, ShoppingCart, KeyRound, Palette, ShieldCheck, Sparkles, UserRound, Wallet } from 'lucide-react';
+import { Bell, Download, House, ShoppingCart, Smartphone, KeyRound, Palette, ShieldCheck, Sparkles, UserRound, Wallet } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { Card, Segmented } from '../components';
 import { FinanceSettings } from './settings/FinanceSettings';
 import { GuruSettingsForm } from './settings/GuruSettingsForm';
 import { HouseholdSettings } from './settings/HouseholdSettings';
+import { InstallGuide } from './settings/InstallGuide';
 import { MyDataForm } from './settings/MyDataForm';
 import { NotificationSettings } from './settings/NotificationSettings';
 import { PasswordForm } from './settings/PasswordForm';
@@ -23,6 +24,7 @@ const TABS = [
   { value: 'sdileni', label: 'Sdílení' },
   { value: 'zabezpeceni', label: 'Heslo' },
   { value: 'data', label: 'Moje data' },
+  { value: 'aplikace', label: 'Instalace' },
 ] as const;
 type Tab = (typeof TABS)[number]['value'];
 
@@ -42,6 +44,7 @@ export function SettingsPage() {
     sdileni: { title: 'Viditelnost údajů', icon: <ShieldCheck size={18} />, body: <SharingForm /> },
     zabezpeceni: { title: 'Heslo a zabezpečení', icon: <KeyRound size={18} />, body: <PasswordForm /> },
     data: { title: 'Moje data', icon: <Download size={18} />, body: <MyDataForm /> },
+    aplikace: { title: 'Aplikace na ploše', icon: <Smartphone size={18} />, body: <InstallGuide /> },
   }[tab];
 
   return (
