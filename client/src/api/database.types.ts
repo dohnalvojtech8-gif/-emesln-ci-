@@ -140,6 +140,78 @@ export type Database = {
           },
         ];
       };
+      conversation_members: {
+        Row: {
+          conversation_id: string;
+          joined_at: string;
+          last_read_at: string;
+          muted: boolean;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          conversation_id: string;
+          joined_at?: string;
+          last_read_at?: string;
+          muted?: boolean;
+          user_id: string;
+        };
+        Update: {
+          conversation_id?: string;
+          joined_at?: string;
+          last_read_at?: string;
+          muted?: boolean;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'conversation_members_conversation_id_fkey';
+            columns: ['conversation_id'];
+            isOneToOne: false;
+            referencedRelation: 'conversations';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      conversations: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          household_id: string;
+          id: string;
+          kind: string;
+          pair: string[] | null;
+          title: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          household_id: string;
+          id?: string;
+          kind: string;
+          pair?: string[] | null;
+          title?: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          household_id?: string;
+          id?: string;
+          kind?: string;
+          pair?: string[] | null;
+          title?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'conversations_household_id_fkey';
+            columns: ['household_id'];
+            isOneToOne: false;
+            referencedRelation: 'households';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       events: {
         Row: {
           allowed_user_ids: string[];
@@ -752,6 +824,100 @@ export type Database = {
             columns: ['household_id'];
             isOneToOne: false;
             referencedRelation: 'households';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      message_reactions: {
+        Row: {
+          emoji: string;
+          message_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          emoji: string;
+          message_id: string;
+          user_id?: string;
+        };
+        Update: {
+          emoji?: string;
+          message_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'message_reactions_message_id_fkey';
+            columns: ['message_id'];
+            isOneToOne: false;
+            referencedRelation: 'messages';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      messages: {
+        Row: {
+          author_id: string | null;
+          body: string;
+          conversation_id: string;
+          created_at: string;
+          deleted_at: string | null;
+          edited_at: string | null;
+          files: number;
+          id: string;
+          link: string | null;
+          link_title: string | null;
+          pinned_at: string | null;
+          pinned_by: string | null;
+          reply_to: string | null;
+          search: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          author_id?: string | null;
+          body?: string;
+          conversation_id: string;
+          created_at?: string;
+          deleted_at?: string | null;
+          edited_at?: string | null;
+          files?: number;
+          id?: string;
+          link?: string | null;
+          link_title?: string | null;
+          pinned_at?: string | null;
+          pinned_by?: string | null;
+          reply_to?: string | null;
+          search?: never;
+        };
+        Update: {
+          author_id?: string | null;
+          body?: string;
+          conversation_id?: string;
+          created_at?: string;
+          deleted_at?: string | null;
+          edited_at?: string | null;
+          files?: number;
+          id?: string;
+          link?: string | null;
+          link_title?: string | null;
+          pinned_at?: string | null;
+          pinned_by?: string | null;
+          reply_to?: string | null;
+          search?: never;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'messages_conversation_id_fkey';
+            columns: ['conversation_id'];
+            isOneToOne: false;
+            referencedRelation: 'conversations';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'messages_reply_to_fkey';
+            columns: ['reply_to'];
+            isOneToOne: false;
+            referencedRelation: 'messages';
             referencedColumns: ['id'];
           },
         ];
@@ -1703,10 +1869,23 @@ export type Database = {
       cancel_purchase: { Args: { p_id: string; p_reason: string }; Returns: undefined };
       cancel_transaction: { Args: { p_id: string; p_reason?: string }; Returns: undefined };
       change_event: { Args: { p_day: string; p_event?: Json; p_id: string; p_scope: string }; Returns: string };
+      chat_overview: { Args: Record<PropertyKey, never>; Returns: Json };
+      create_group: { Args: { p_members: string[]; p_title: string }; Returns: string };
       create_household: { Args: { p_name: string }; Returns: string };
       create_invitation: { Args: { p_email: string; p_role?: Database['public']['Enums']['member_role'] }; Returns: string };
       ensure_planned: { Args: Record<PropertyKey, never>; Returns: undefined };
       ensure_reminders: { Args: Record<PropertyKey, never>; Returns: undefined };
+      find_records: {
+        Args: { p_query?: string };
+        Returns: {
+          amount: number;
+          day: string;
+          id: string;
+          link: string;
+          title: string;
+          type: string;
+        }[];
+      };
       finish_purchase: {
         Args: {
           p_account?: string;
@@ -1724,12 +1903,14 @@ export type Database = {
       guru: { Args: { p_scope: string }; Returns: Json };
       guru_compare: { Args: { p_before_from: string; p_before_to: string; p_from: string; p_to: string }; Returns: Json };
       guru_plan: { Args: Record<PropertyKey, never>; Returns: Json };
+      leave_group: { Args: { p_id: string }; Returns: undefined };
       member_report: { Args: { p_from: string; p_member: string; p_step: string; p_to: string }; Returns: Json };
       open_list: { Args: { p_shared: boolean }; Returns: string };
       pay_shared_expense: {
         Args: { p_account?: string; p_cover_own_share?: boolean; p_id: string; p_paid_on: string };
         Returns: undefined;
       };
+      pin_message: { Args: { p_id: string; p_on: boolean }; Returns: undefined };
       propose_recurring: {
         Args: {
           p_allowed?: string[];
@@ -1747,6 +1928,7 @@ export type Database = {
         };
         Returns: string;
       };
+      read_conversation: { Args: { p_id: string }; Returns: undefined };
       refund_shared_expense: {
         Args: { p_account?: string; p_amount: number; p_id: string; p_note?: string; p_on: string };
         Returns: string;
@@ -1792,6 +1974,10 @@ export type Database = {
         };
         Returns: string;
       };
+      send_message: {
+        Args: { p_body?: string; p_conversation: string; p_files?: Json; p_link?: string; p_link_title?: string; p_reply?: string };
+        Returns: string;
+      };
       set_recurring_status: { Args: { p_id: string; p_status: string }; Returns: undefined };
       settlement: {
         Args: Record<PropertyKey, never>;
@@ -1832,6 +2018,7 @@ export type Database = {
         }[];
       };
       unpay_shared_expense: { Args: { p_id: string }; Returns: undefined };
+      update_group: { Args: { p_id: string; p_members: string[]; p_title: string }; Returns: undefined };
       visible_sections: { Args: { p_member: string }; Returns: string[] };
       vote_recurring: { Args: { p_decision: string; p_id: string; p_note?: string }; Returns: undefined };
     };

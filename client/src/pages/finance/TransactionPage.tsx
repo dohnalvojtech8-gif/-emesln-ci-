@@ -1,9 +1,10 @@
-import { Ban, Check, ChevronLeft, Coins, Pencil, Repeat, Undo2 } from 'lucide-react';
+import { Ban, Check, Coins, Pencil, Repeat, Undo2 } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { TYPE_LABELS, unpayShared, useAccounts, useCategories, useTransaction, type Transaction } from '../../api/finance';
 import { useAudit, useMemberName, useMembers } from '../../api/hooks';
 import { VISIBILITY_LABELS } from '../../api/types';
 import { useCurrentUser, useHousehold } from '../../auth/AuthContext';
+import { DetailBar } from '../../chat/DetailBar';
 import { ActivityTimeline, Button, Card, ErrorState, IconButton, LoadingState, Pill } from '../../components';
 import { useOpenAction } from '../../finance/actions';
 import { ShareRow } from '../../finance/ShareRows';
@@ -63,9 +64,7 @@ export function TransactionPage() {
 
   return (
     <>
-      <Link to={t.household_id ? '/finance?pohled=domacnost' : '/finance'} className="nd-link">
-        <ChevronLeft size={16} /> Zpět na pohyby
-      </Link>
+      <DetailBar to={t.household_id ? '/finance?pohled=domacnost' : '/finance'} back="Zpět na pohyby" record={{ link: `/finance/zaznam/${t.id}`, title: t.title }} />
       <Card>
         <div className="nd-detail-head">
           <div>

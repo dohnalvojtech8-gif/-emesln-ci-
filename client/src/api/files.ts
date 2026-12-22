@@ -9,9 +9,13 @@ import { supabase } from './supabase';
 export type FileRow = Tables<'files'>;
 export type FileItem = FileRow & { url: string | null };
 export type FileKind = 'photo' | 'receipt' | 'invoice' | 'contract' | 'warranty' | 'insurance' | 'other';
-export type FileEntity = 'goal' | 'event' | 'transaction' | 'item' | 'repair' | 'purchase';
+export type FileEntity = 'goal' | 'event' | 'transaction' | 'item' | 'repair' | 'purchase' | 'message' | 'conversation';
 
 export const MAX_FILE = 15 * 1024 * 1024;
+const MAX_VIDEO = 50 * 1024 * 1024;
+const EXTENSIONS: Record<string, string> = { 'image/jpeg': 'jpg', 'application/pdf': 'pdf', 'text/plain': 'txt' };
+/** Zvuk a video jde poslat jen v chatu. */
+const MEDIA: Record<string, string> = { 'audio/webm': 'webm', 'audio/mp4': 'm4a', 'audio/mpeg': 'mp3', 'audio/ogg': 'ogg', 'video/mp4': 'mp4', 'video/webm': 'webm', 'video/quicktime': 'mov' };
 export const isImage = (f: Pick<FileRow, 'mime'>) => f.mime.startsWith('image/');
 
 const withUrls = async (rows: FileRow[]): Promise<FileItem[]> => {
@@ -26,21 +30,33 @@ export async function filesOf(entity: FileEntity, ids: string[]): Promise<FileIt
 }
 export const useFiles = (entity: FileEntity, id: string) => useQuery({ queryKey: ['files', entity, id], queryFn: () => filesOf(entity, [id]) });
 
-/** Nahraje soubor a zapíše ho do databáze. Fotku předem zmenší, aby se rychle nahrála i z telefonu. */
-async function store(userId: string, file: File, row: Omit<TablesInsert<'files'>, 'path' | 'mime' | 'size'>): Promise<void> {
+export interface StoredFile {
+  path: string;
+  mime: string;
+  size: number;
+}
+/** Nahraje soubor do složky uživatele. Fotku předem zmenší, aby se rychle nahrála i z telefonu. */
+export async function putFile(userId: string, file: File, media = false): Promise<StoredFile> {
   const image = file.type.startsWith('image/') || /\.hei[cf]$/i.test(file.name);
   const body: Blob = image ? await toJpeg(file, { max: 2000 }) : file;
-  const mime = image ? 'image/jpeg' : file.type;
-  const extension = { 'image/jpeg': 'jpg', 'application/pdf': 'pdf', 'text/plain': 'txt' }[mime];
-  if (!extension) throw new ApiError(400, 'TYPE', 'Nahrát jde fotku, PDF nebo textový soubor.');
-  if (body.size > MAX_FILE) throw new ApiError(400, 'SIZE', 'Soubor je větší než 15 MB.');
+  const mime = image ? 'image/jpeg' : file.type.split(';')[0]!;
+  const extension = EXTENSIONS[mime] ?? (media ? MEDIA[mime] : undefined);
+  if (!extension) throw new ApiError(400, 'TYPE', media ? 'Poslat jde fotku, video, zvuk, PDF nebo textový soubor.' : 'Nahrát jde fotku, PDF nebo textový soubor.');
+  const max = mime.startsWith('video/') ? MAX_VIDEO : MAX_FILE;
+  if (body.size > max) throw new ApiError(400, 'SIZE', `Soubor je větší než ${max / 1024 / 1024} MB.`);
   const path = `${userId}/${crypto.randomUUID()}.${extension}`;
-  const storage = supabase.storage.from('files');
-  await unwrap(storage.upload(path, body, { contentType: mime, cacheControl: '31536000' }));
+  await unwrap(supabase.storage.from('files').upload(path, body, { contentType: mime, cacheControl: '31536000' }));
+  return { path, mime, size: body.size };
+}
+export const dropFiles = (paths: string[]) => supabase.storage.from('files').remove(paths);
+
+/** Nahraje soubor a zapíše ho do databáze. */
+async function store(userId: string, file: File, row: Omit<TablesInsert<'files'>, 'path' | 'mime' | 'size'>): Promise<void> {
+  const stored = await putFile(userId, file);
   try {
-    await unwrap(supabase.from('files').insert({ ...row, path, mime, size: body.size }).select('id'));
+    await unwrap(supabase.from('files').insert({ ...row, ...stored }).select('id'));
   } catch (err) {
-    await storage.remove([path]);
+    await dropFiles([stored.path]);
     throw err;
   }
 }
@@ -65,11 +81,11 @@ export const DOCUMENT_KINDS: Record<Exclude<FileKind, 'photo'>, string> = {
   other: 'Ostatní',
 };
 
-/** Dokumenty: samostatné i přiložené k záznamům. Obyčejné fotky sem nepatří. */
+/** Dokumenty: samostatné i přiložené k záznamům. Obyčejné fotky a přílohy zpráv sem nepatří. */
 export const useDocuments = () =>
   useQuery({
     queryKey: ['files', 'documents'],
-    queryFn: async () => withUrls(await unwrap(supabase.from('files').select('*').neq('kind', 'photo').is('deleted_at', null).order('created_at', { ascending: false }).limit(500))),
+    queryFn: async () => withUrls(await unwrap(supabase.from('files').select('*').neq('kind', 'photo').or('entity_type.is.null,entity_type.neq.message').is('deleted_at', null).order('created_at', { ascending: false }).limit(500))),
   });
 
 export interface DocumentInput {

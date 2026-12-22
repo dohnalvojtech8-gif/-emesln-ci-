@@ -1,5 +1,6 @@
-import { CalendarDays, History, Lock, Target } from 'lucide-react';
+import { CalendarDays, History, Lock, MessageCircle, Target } from 'lucide-react';
 import { useParams } from 'react-router-dom';
+import { useConversations } from '../api/chat';
 import { useCalendar } from '../api/calendar';
 import { useGoals } from '../api/goals';
 import { useMemberProfile } from '../api/hooks';
@@ -25,6 +26,7 @@ export function MemberProfilePage() {
 function ProfileView({ id }: { id: string }) {
   const profile = useMemberProfile(id, useCurrentUser().id);
   const { online } = useRealtime();
+  const chat = useConversations().data?.find((c) => c.kind === 'direct' && c.members.some((m) => m.user_id === id));
 
   if (profile.isPending) return <LoadingState />;
   if (profile.isError) return <ErrorState error={profile.error} onRetry={() => void profile.refetch()} title="Profil se nepodařilo načíst" />;
@@ -47,6 +49,11 @@ function ProfileView({ id }: { id: string }) {
           </div>
           {p.isSelf && (
             <LinkButton to="/nastaveni">Upravit profil</LinkButton>
+          )}
+          {!p.isSelf && chat && (
+            <LinkButton to={`/chat/${chat.id}`} variant="primary">
+              <MessageCircle size={16} aria-hidden /> Napsat zprávu
+            </LinkButton>
           )}
         </div>
       </Card>

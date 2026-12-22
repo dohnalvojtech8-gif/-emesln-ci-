@@ -16,6 +16,7 @@ import './styles/planning.css';
 import './styles/evidence.css';
 import './styles/charts.css';
 import './styles/guru.css';
+import './styles/chat.css';
 
 applyTheme(storedTheme());
 

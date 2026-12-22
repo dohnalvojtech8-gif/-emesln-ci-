@@ -1,15 +1,17 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { useConversations } from '../api/chat';
 import { useMembers } from '../api/hooks';
+import { ConversationRow } from '../chat/ConversationRow';
 import { ErrorState, LoadingState, ProfileAvatar } from '../components';
 import { useRealtime } from '../hooks/useRealtime';
 import { displayName, fullName } from '../lib/format';
 
-/**
- * Pravý panel (místo budoucího panelu chatů, DESIGN_SPEC ~300 px).
- * Zatím ukazuje živou přítomnost členů; chaty přibudou v etapě 4.
- */
+/** Pravý panel: kdo je právě online a poslední konverzace. */
 export function HouseholdPanel({ onNavigate }: { onNavigate?: () => void }) {
   const members = useMembers();
+  const conversations = useConversations().data ?? [];
+  // Na stránce chatu jsou konverzace hned vedle, dvakrát být nemusí.
+  const inChat = useLocation().pathname.startsWith('/chat');
   const { online } = useRealtime();
   return (
     <div className="nd-side">
@@ -30,6 +32,14 @@ export function HouseholdPanel({ onNavigate }: { onNavigate?: () => void }) {
           </Link>
         );
       })}
+      {!inChat && conversations.length > 0 && (
+        <>
+          <h2 className="nd-side__title">Zprávy</h2>
+          {conversations.slice(0, 6).map((c) => (
+            <ConversationRow key={c.id} conversation={c} onOpen={onNavigate} />
+          ))}
+        </>
+      )}
     </div>
   );
 }

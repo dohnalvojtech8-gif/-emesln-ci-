@@ -2,7 +2,8 @@ import type { PurchaseItem } from '../api/shopping';
 import { formatAmount, parseMoney, splitByWeight, toInput } from './money';
 import type { SplitState } from './split';
 
-const strip = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
+/** Text bez háčků a velkých písmen, stejně jako ho pro hledání připravuje databáze. */
+export const strip = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
 export const sameName = (a: string, b: string) => strip(a) === strip(b);
 
 const UNITS = 'ks|kus|kusy|kusu|kg|g|dkg|dag|l|ml|dl|bal|baleni|balik|balicek|balicky|lahev|lahve|lahvi|krabice|krabici|sacek|sacky|rolí|roli|role';

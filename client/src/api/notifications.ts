@@ -9,6 +9,7 @@ export type NotificationSettings = Tables<'notification_settings'>;
 
 /** Druhy upozornění, které si uživatel může vypnout. */
 export const NOTIFICATION_TYPES = [
+  { id: 'chat', label: 'Zprávy', text: 'Nová zpráva v chatu, jednu konverzaci ztlumíš přímo v ní' },
   { id: 'due', label: 'Blížící se platby', text: 'Splatnosti, výplaty a konce záruk' },
   { id: 'share', label: 'Podíly a příspěvky', text: 'Nový podíl, příspěvek ostatních, platba po splatnosti' },
   { id: 'event', label: 'Události', text: 'Připomínky a změny událostí, kterých se účastníš' },

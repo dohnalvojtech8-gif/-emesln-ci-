@@ -1,9 +1,10 @@
-import { Archive, ChevronLeft, Pencil, Plus, RotateCcw, Wrench } from 'lucide-react';
+import { Archive, Pencil, Plus, RotateCcw, Wrench } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { CONDITIONS, ITEM_CATEGORIES, REPAIR_STATES, retireItem, useItems, useRepairs, type Condition, type ItemCategory, type RepairState } from '../../api/evidence';
 import { useAudit, useMemberName, useMembers } from '../../api/hooks';
 import { VISIBILITY_LABELS } from '../../api/types';
 import { useCurrentUser, useHousehold } from '../../auth/AuthContext';
+import { DetailBar } from '../../chat/DetailBar';
 import { ActivityTimeline, Button, Card, EmptyState, ErrorState, LoadingState, Pill } from '../../components';
 import { Facts } from '../../evidence/PhotoCard';
 import { Attachments } from '../../files/Attachments';
@@ -31,9 +32,7 @@ export function ItemPage() {
   const spent = repairs.reduce((a, r) => a + (r.cost ?? 0), 0);
   return (
     <>
-      <Link to="/evidence/majetek" className="nd-link">
-        <ChevronLeft size={16} /> Zpět na majetek
-      </Link>
+      <DetailBar to="/evidence/majetek" back="Zpět na majetek" record={{ link: `/evidence/majetek/${i.id}`, title: i.title }} />
       <Card>
         {i.photo?.url && <img className="nd-banner" src={i.photo.url} alt={i.title} />}
         <div className="nd-detail-head">

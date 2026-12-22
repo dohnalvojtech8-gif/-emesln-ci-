@@ -1,9 +1,10 @@
-import { Ban, ChevronLeft, ListPlus, Receipt } from 'lucide-react';
+import { Ban, ListPlus, Receipt } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useMemberName } from '../../api/hooks';
 import { cancelPurchase, useListActions, usePurchase } from '../../api/shopping';
 import { useCurrentUser, useHousehold } from '../../auth/AuthContext';
+import { DetailBar } from '../../chat/DetailBar';
 import { Button, Card, ErrorState, FormField, LoadingState, Pill } from '../../components';
 import { Facts } from '../../evidence/PhotoCard';
 import { Attachments } from '../../files/Attachments';
@@ -32,9 +33,7 @@ export function PurchasePage() {
   const canCancel = p.status === 'done' && (!shared || p.bought_by === user.id || household.role === 'admin');
   return (
     <>
-      <Link to="/evidence" className="nd-link">
-        <ChevronLeft size={16} /> Zpět na nákupy
-      </Link>
+      <DetailBar to="/evidence" back="Zpět na nákupy" record={{ link: `/evidence/nakup/${p.id}`, title: p.title }} />
       <Card>
         <div className="nd-detail-head">
           <div>

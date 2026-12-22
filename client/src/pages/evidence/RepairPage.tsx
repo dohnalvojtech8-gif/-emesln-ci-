@@ -1,9 +1,10 @@
-import { Check, ChevronLeft, Pencil, Play, Receipt } from 'lucide-react';
+import { Check, Pencil, Play, Receipt } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { patchRepair, REPAIR_STATES, useItems, useRepairs, type RepairState } from '../../api/evidence';
 import { useAudit, useMemberName, useMembers } from '../../api/hooks';
 import { VISIBILITY_LABELS } from '../../api/types';
 import { useCurrentUser, useHousehold } from '../../auth/AuthContext';
+import { DetailBar } from '../../chat/DetailBar';
 import { ActivityTimeline, Button, Card, EmptyState, ErrorState, LoadingState, Pill } from '../../components';
 import { REPAIR_TONES } from '../../evidence/icons';
 import { Facts } from '../../evidence/PhotoCard';
@@ -33,9 +34,7 @@ export function RepairPage() {
   const active = r.status === 'planned' || r.status === 'working';
   return (
     <>
-      <Link to="/evidence/opravy" className="nd-link">
-        <ChevronLeft size={16} /> Zpět na opravy
-      </Link>
+      <DetailBar to="/evidence/opravy" back="Zpět na opravy" record={{ link: `/evidence/opravy/${r.id}`, title: r.title }} />
       <Card>
         {r.photo?.url && <img className="nd-banner" src={r.photo.url} alt={r.title} />}
         <div className="nd-detail-head">

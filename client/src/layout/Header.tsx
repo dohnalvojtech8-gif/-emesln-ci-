@@ -1,5 +1,6 @@
-import { Bell, LogOut, PanelRight } from 'lucide-react';
+import { Bell, LogOut, MessageCircle, PanelRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useUnreadMessages } from '../api/chat';
 import { useUnreadCount } from '../api/notifications';
 import { useAuth, useCurrentUser } from '../auth/AuthContext';
 import { IconButton, NotificationBadge, ProfileAvatar } from '../components';
@@ -11,6 +12,7 @@ export function Header({ title, onToggleSide }: { title: string; onToggleSide: (
   const user = useCurrentUser();
   const { logout } = useAuth();
   const toast = useToast();
+  const messages = useUnreadMessages();
   const unread = useUnreadCount().data ?? 0;
   return (
     <header className="nd-header">
@@ -19,6 +21,10 @@ export function Header({ title, onToggleSide }: { title: string; onToggleSide: (
       </span>
       <h1 className="nd-header__title">{title}</h1>
       <span className="nd-header__spacer" />
+      <Link to="/chat" className="nd-header__bell" aria-label={messages ? `Chat, nepřečtených zpráv: ${messages}` : 'Chat'}>
+        <MessageCircle size={20} aria-hidden />
+        <NotificationBadge count={messages} tone="danger" />
+      </Link>
       <Link to="/upozorneni" className="nd-header__bell" aria-label={unread ? `Upozornění, nových: ${unread}` : 'Upozornění'}>
         <Bell size={20} aria-hidden />
         <NotificationBadge count={unread} tone="danger" />

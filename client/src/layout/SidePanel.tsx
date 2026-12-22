@@ -1,9 +1,10 @@
 import { LogOut, X } from 'lucide-react';
 import { Fragment, useEffect, useRef, type TouchEvent } from 'react';
 import { Link, NavLink } from 'react-router-dom';
+import { useUnreadMessages } from '../api/chat';
 import { useMembers } from '../api/hooks';
 import { useAuth, useCurrentUser, useHousehold } from '../auth/AuthContext';
-import { IconButton, ProfileAvatar } from '../components';
+import { IconButton, NotificationBadge, ProfileAvatar } from '../components';
 import { useRealtime } from '../hooks/useRealtime';
 import { useToast } from '../hooks/useToast';
 import { displayName, fullName } from '../lib/format';
@@ -18,6 +19,7 @@ export function SidePanel({ open, onClose }: { open: boolean; onClose: () => voi
   const { logout } = useAuth();
   const toast = useToast();
   const members = useMembers();
+  const unread = useUnreadMessages();
   const { online } = useRealtime();
   const panel = useRef<HTMLElement>(null);
   const touch = useRef<{ x: number; y: number; dx: number } | null>(null);
@@ -93,6 +95,7 @@ export function SidePanel({ open, onClose }: { open: boolean; onClose: () => voi
               <NavLink key={item.to} to={item.to} end={item.end} className="nd-panel__link" onClick={onClose}>
                 <item.icon size={20} />
                 {item.label}
+                {item.to === '/chat' && <NotificationBadge count={unread} />}
               </NavLink>
             ))}
             {group.id === 'household' && (

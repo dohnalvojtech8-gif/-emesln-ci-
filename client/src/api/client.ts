@@ -57,7 +57,7 @@ export function toApiError(err: RawError, status = err.status ?? 0): ApiError {
 export async function unwrap<T>(query: PromiseLike<{ data: T; error: RawError | null; status?: number }>): Promise<NonNullable<T>> {
   const { data, error, status } = await query;
   if (error) throw toApiError(error, status);
-  if (data === null || data === undefined) throw new ApiError(404, 'NOT_FOUND', 'Záznam nebyl nalezen.');
+  if (data === null || data === undefined) throw new ApiError(404, 'NOT_FOUND', 'Záznam tu není, nebo k němu nemáš přístup.');
   return data as NonNullable<T>;
 }
 

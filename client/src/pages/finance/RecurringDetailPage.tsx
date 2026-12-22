@@ -1,9 +1,10 @@
-import { ChevronLeft, Pause, Pencil, Play, Square } from 'lucide-react';
+import { Pause, Pencil, Play, Square } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { setRecurringStatus, sharesOf, useAccounts, useCategories, useRecurring } from '../../api/finance';
 import { useAudit, useMemberName, useMembers } from '../../api/hooks';
 import { useCurrentUser, useHousehold } from '../../auth/AuthContext';
+import { DetailBar } from '../../chat/DetailBar';
 import { ActivityTimeline, Button, Card, EmptyState, ErrorState, LoadingState, Modal } from '../../components';
 import { useOpenAction } from '../../finance/actions';
 import { repeatLabel } from '../../finance/RepeatField';
@@ -51,9 +52,7 @@ export function RecurringDetailPage() {
 
   return (
     <>
-      <Link to="/finance/pravidelne" className="nd-link">
-        <ChevronLeft size={16} /> Zpět na pravidelné platby
-      </Link>
+      <DetailBar to="/finance/pravidelne" back="Zpět na pravidelné platby" record={{ link: `/finance/pravidelne/${p.id}`, title: p.title }} />
       <ProposalCard payment={p} />
       <Card>
         <div className="nd-detail-head">

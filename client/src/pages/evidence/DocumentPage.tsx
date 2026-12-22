@@ -1,10 +1,11 @@
-import { ChevronLeft, Download, FileText, Pencil, Trash2 } from 'lucide-react';
+import { Download, FileText, Pencil, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { DOCUMENT_KINDS, isImage, removeFile, useDocuments, type FileItem } from '../../api/files';
 import { useAudit, useMemberName, useMembers } from '../../api/hooks';
 import { VISIBILITY_LABELS } from '../../api/types';
 import { useCurrentUser } from '../../auth/AuthContext';
+import { DetailBar } from '../../chat/DetailBar';
 import { ActivityTimeline, Button, Card, EmptyState, ErrorState, LoadingState, Modal, Pill } from '../../components';
 import { Facts } from '../../evidence/PhotoCard';
 import { useOpenAction } from '../../finance/actions';
@@ -36,17 +37,12 @@ export function DocumentPage() {
   if (docs.isPending) return <LoadingState rows={6} />;
   if (docs.isError) return <ErrorState error={docs.error} onRetry={() => void docs.refetch()} />;
   const d: FileItem | undefined = docs.data.find((x) => x.id === id);
-  const back = (
-    <Link to="/evidence/dokumenty" className="nd-link">
-      <ChevronLeft size={16} /> Zpět na dokumenty
-    </Link>
-  );
-  if (!d) return <EmptyState title="Dokument nebyl nalezen" action={back} />;
+  if (!d) return <EmptyState title="Dokument nebyl nalezen" action={<Link className="nd-link" to="/evidence/dokumenty">Zpět na dokumenty</Link>} />;
   const record = d.entity_type && d.entity_id ? RECORD[d.entity_type] : null;
   const own = d.owner_id === user.id;
   return (
     <>
-      {back}
+      <DetailBar to="/evidence/dokumenty" back="Zpět na dokumenty" record={{ link: `/evidence/dokumenty/${d.id}`, title: d.title }} />
       <Card>
         <div className="nd-detail-head">
           <div>

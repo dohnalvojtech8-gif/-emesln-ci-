@@ -1,4 +1,4 @@
-import { Ban, Check, ChevronLeft, Pencil, PiggyBank, RotateCcw, Target } from 'lucide-react';
+import { Ban, Check, Pencil, PiggyBank, RotateCcw, Target } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { cancelGoalEntry, setGoalStatus, useGoalEntries, useGoals } from '../../api/goals';
@@ -6,6 +6,7 @@ import { removeFile } from '../../api/files';
 import { useMemberName } from '../../api/hooks';
 import { VISIBILITY_LABELS } from '../../api/types';
 import { useCurrentUser, useHousehold } from '../../auth/AuthContext';
+import { DetailBar } from '../../chat/DetailBar';
 import { Button, Card, EmptyState, ErrorState, IconButton, LoadingState, Modal } from '../../components';
 import { PhotoViewer, UploadButton } from '../../files/Attachments';
 import { useOpenAction } from '../../finance/actions';
@@ -50,9 +51,7 @@ export function GoalPage() {
 
   return (
     <div className="nd-page">
-      <Link to="/cile" className="nd-link">
-        <ChevronLeft size={16} /> Zpět na cíle
-      </Link>
+      <DetailBar to="/cile" back="Zpět na cíle" record={{ link: `/cile/${g.id}`, title: g.title }} />
       <Card className="nd-goal-detail">
         <div className="nd-goal-detail__photo">
           {g.photo?.url ? (

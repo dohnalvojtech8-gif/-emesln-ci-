@@ -1,4 +1,4 @@
-import { Bell, CalendarDays, CheckCheck, CircleAlert, HandCoins, Pencil, Settings, Sparkles, Target, Users, Vote, Wrench, type LucideIcon } from 'lucide-react';
+import { Bell, CalendarDays, CheckCheck, CircleAlert, HandCoins, MessageCircle, Pencil, Settings, Sparkles, Target, Users, Vote, Wrench, type LucideIcon } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { markRead, useNotifications, type Notification } from '../api/notifications';
@@ -7,6 +7,7 @@ import { useAction } from '../hooks/useAction';
 import { formatDateTime, formatRelative } from '../lib/format';
 
 const LOOK: Record<string, { icon: LucideIcon; tone: string }> = {
+  chat: { icon: MessageCircle, tone: 'blue' },
   due: { icon: CircleAlert, tone: 'orange' },
   share: { icon: HandCoins, tone: 'orange' },
   event: { icon: CalendarDays, tone: 'violet' },

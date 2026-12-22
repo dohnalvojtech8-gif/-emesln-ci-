@@ -17,6 +17,7 @@ import { RecurringDetailPage } from './pages/finance/RecurringDetailPage';
 import { RecurringPage } from './pages/finance/RecurringPage';
 import { SharedPage } from './pages/finance/SharedPage';
 import { TransactionPage } from './pages/finance/TransactionPage';
+import { ChatPage } from './pages/chat/ChatPage';
 import { DocumentPage } from './pages/evidence/DocumentPage';
 import { DocumentsPage } from './pages/evidence/DocumentsPage';
 import { EvidenceLayout } from './pages/evidence/EvidenceLayout';
@@ -108,6 +109,8 @@ export function App() {
             <Route path="mesic" element={<MonthPage />} />
             <Route path="lekce" element={<LessonsPage />} />
           </Route>
+          <Route path="chat" element={<ChatPage />} />
+          <Route path="chat/:id" element={<ChatPage />} />
           <Route path="nakup" element={<ShoppingPage />} />
           <Route path="evidence" element={<EvidenceLayout />}>
             <Route index element={<PurchasesPage />} />

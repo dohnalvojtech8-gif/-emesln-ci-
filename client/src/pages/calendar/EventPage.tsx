@@ -1,10 +1,11 @@
-import { ChevronLeft, Pencil, Trash2 } from 'lucide-react';
+import { Pencil, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { cancelEvent, changeSeries, useEvent, type EventKind } from '../../api/calendar';
 import { useAudit, useMemberName, useMembers } from '../../api/hooks';
 import { VISIBILITY_LABELS } from '../../api/types';
 import { useCurrentUser, useHousehold } from '../../auth/AuthContext';
+import { DetailBar } from '../../chat/DetailBar';
 import { reminderLabel } from '../../calendar/EventForm';
 import { KINDS } from '../../calendar/kinds';
 import { SeriesChoice } from '../../calendar/SeriesChoice';
@@ -58,9 +59,7 @@ export function EventPage() {
 
   return (
     <div className="nd-page">
-      <Link to={back} className="nd-link">
-        <ChevronLeft size={16} /> Zpět do kalendáře
-      </Link>
+      <DetailBar to={back} back="Zpět do kalendáře" record={{ link: `/kalendar/${e.id}`, title: e.title }} />
       <Card>
         <div className="nd-detail-head">
           <div>

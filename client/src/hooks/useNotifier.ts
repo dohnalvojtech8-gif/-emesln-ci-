@@ -42,7 +42,9 @@ export function useNotifier() {
     seen.current = new Set([...(known ?? []), ...data.items.map((n) => n.id)]);
     // Při otevření aplikace se nic neoznamuje, na to je zvonek s počtem.
     if (!known) return;
-    const fresh = data.items.filter((n) => !known.has(n.id) && !n.read_at);
+    // Na zprávu, kterou má uživatel právě před sebou, se neupozorňuje.
+    const watching = document.visibilityState === 'visible' ? window.location.pathname : null;
+    const fresh = data.items.filter((n) => !known.has(n.id) && !n.read_at && n.link !== watching);
     if (!fresh.length || isQuiet(settings)) return;
     if (document.visibilityState === 'visible') {
       toast(fresh.length === 1 ? fresh[0]!.title : `Nová upozornění: ${fresh.length}`);

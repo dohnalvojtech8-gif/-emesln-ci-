@@ -4,11 +4,12 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useMemberName } from '../../api/hooks';
 import { useListActions, useShoppingList, useSuggestions, type PurchaseItem, type Suggestion } from '../../api/shopping';
 import { useCurrentUser } from '../../auth/AuthContext';
+import { ShareToChat } from '../../chat/ShareToChat';
 import { Button, Card, EmptyState, ErrorState, IconButton, LoadingState, Segmented } from '../../components';
 import { useToast } from '../../hooks/useToast';
 import { countLabel, diffDays, todayISO } from '../../lib/dates';
 import { formatMoney } from '../../lib/money';
-import { listSum, parseProducts, type ParsedProduct } from '../../lib/shopping';
+import { listSum, parseProducts, productText, type ParsedProduct } from '../../lib/shopping';
 import { FinishForm } from '../../shopping/FinishForm';
 import { ItemSheet } from '../../shopping/ItemSheet';
 import { PriceInput, ShoppingRow } from '../../shopping/ItemRow';
@@ -145,6 +146,7 @@ export function ShoppingPage() {
       {waiting.length > 0 && (
         <Card title="Koupit" actions={<span className="nd-muted nd-small">{countLabel(waiting.length, 'položka', 'položky', 'položek')}</span>}>
           <ul className="nd-buys">{waiting.map(row)}</ul>
+          <ShareToChat body={`Koupit:\n${waiting.map((i) => `• ${productText({ ...i, price: null })}`).join('\n')}`} record={shared ? { link: '/nakup', title: 'Nákupní seznam' } : undefined} />
         </Card>
       )}
       {inCart.length > 0 && (

@@ -41,7 +41,7 @@ Data si klient načte znovu, a tím projde pravidly přístupu.
 
 Profilové fotky jsou v soukromém úložišti `avatars`, zmenšené na 512 px. Zobrazují se dočasnými odkazy.
 
-Fotky, účtenky a dokumenty popisuje tabulka `files`, samotné soubory jsou v úložišti `files`. Příloha záznamu (`entity_type`, `entity_id`) se řídí viditelností záznamu (`private.can_view_entity`), samostatný dokument má vlastní.
+Fotky, účtenky a dokumenty popisuje tabulka `files`, samotné soubory jsou v úložišti `files`. Příloha záznamu (`entity_type`, `entity_id`) se řídí viditelností záznamu (`private.can_view_entity`), samostatný dokument má vlastní. Fotky se před nahráním zmenší, soubor smí mít 15 MB, video v chatu 50 MB.
 
 ## Finance
 
@@ -86,6 +86,16 @@ Fotky, účtenky a dokumenty popisuje tabulka `files`, samotné soubory jsou v �
 - Skutečná úspora (`guru_compare`) je jen rozdíl běžných výdajů za stejně dlouhou dobu.
 - Úkoly vyhodnocuje server po skončení (`private.evaluate_tasks`), splnění s částkou si uživatel nemůže zapsat sám.
 - Společný rozbor domácnosti používá jen společné záznamy, osobní rozbor vidí jen jeho vlastník.
+
+## Chat
+
+- Tři druhy konverzací (`20261222200000_chat.sql`): společná, soukromá dvojice a skupina. První dvě vznikají samy s členstvím v domácnosti a po odchodu člena mu zmizí, ostatním historie zůstane.
+- O přístupu rozhoduje jen účast v konverzaci (`private.in_conversation`). Správce domácnosti nemá výjimku a soukromé zprávy nevidí ani přes přílohy, hledání, upozornění nebo historii změn.
+- Zpráva s přílohami vzniká jedním voláním `send_message`; soubory klient nahraje předem do své složky a při neúspěchu je smaže.
+- Odkaz na záznam nese jen jeho název a adresu. Kdo k záznamu nemá přístup, po otevření ho neuvidí.
+- Na každou konverzaci je nejvýš jedno upozornění, vždy s poslední zprávou. Přečtením konverzace zmizí.
+- „Píše…“ jde soukromým kanálem `chat:<id>` přímo mezi zařízeními a neukládá se.
+- Ztlumení je osobní. Smazání zprávy odstraní její text i přílohy všem.
 
 ## Přidání nového modulu
 
