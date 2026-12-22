@@ -5,7 +5,7 @@ export function NotFoundPage() {
     <Card>
       <EmptyState
         title="Stránka nenalezena"
-        text="Tahle stránka v Mém domově neexistuje."
+        text="Tahle stránka v Našem domově neexistuje."
         action={
           <LinkButton to="/" variant="primary">
             Zpět na přehled

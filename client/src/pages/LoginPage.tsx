@@ -29,7 +29,7 @@ export function LoginPage() {
       <Card className="nd-auth__card">
         <div className="nd-auth__brand">
           <BrandMark />
-          <span className="nd-brand__name">Můj domov</span>
+          <span className="nd-brand__name">Náš domov</span>
           <p className="nd-muted" style={{ fontSize: 'var(--nd-fs-sm)' }}>
             Soukromý systém naší domácnosti
           </p>

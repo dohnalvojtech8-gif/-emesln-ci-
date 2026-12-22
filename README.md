@@ -1,4 +1,4 @@
-# Můj domov
+# Náš domov
 
 Soukromý domácí informační a organizační systém pro tři bratry: společné a osobní finance, chat,
 majetek, půjčky, nákupy, úkoly, kalendář, dokumenty, statistiky a auditní historie na jednom místě.

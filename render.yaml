@@ -1,7 +1,7 @@
 # Render Blueprint – jedna webová služba (API + PWA). Nasazení proběhne v etapě 12.
 services:
   - type: web
-    name: muj-domov
+    name: nas-domov
     runtime: node
     plan: starter
     region: frankfurt

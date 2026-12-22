@@ -3,7 +3,7 @@ import { z } from 'zod';
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   PORT: z.coerce.number().int().positive().default(4000),
-  MONGODB_URI: z.string().min(1).default('mongodb://localhost:27017/muj-domov'),
+  MONGODB_URI: z.string().min(1).default('mongodb://localhost:27017/nas-domov'),
   CLIENT_ORIGIN: z.string().default('http://localhost:5173'),
   SESSION_TTL_DAYS: z.coerce.number().int().positive().default(30),
   /** Maximální počet členů domácnosti. */

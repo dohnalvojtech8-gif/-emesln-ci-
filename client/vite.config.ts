@@ -12,8 +12,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Můj domov',
-        short_name: 'Můj domov',
+        name: 'Náš domov',
+        short_name: 'Náš domov',
         description: 'Společná správa domácnosti, financí a komunikace',
         lang: 'cs',
         start_url: '/',

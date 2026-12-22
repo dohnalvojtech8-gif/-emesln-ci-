@@ -16,7 +16,7 @@ export function App() {
   if (loading) {
     return (
       <div className="nd-auth">
-        <LoadingState label="Načítám Můj domov…" />
+        <LoadingState label="Načítám Náš domov…" />
       </div>
     );
   }

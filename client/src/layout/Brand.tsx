@@ -21,7 +21,7 @@ export function Brand() {
   return (
     <div className="nd-brand">
       <BrandMark />
-      <span className="nd-brand__name">Můj domov</span>
+      <span className="nd-brand__name">Náš domov</span>
     </div>
   );
 }

@@ -19,7 +19,7 @@ const TITLES: [RegExp, string][] = [
 export function AppShell() {
   const { pathname } = useLocation();
   const [sideOpen, setSideOpen] = useState(false);
-  const title = TITLES.find(([re]) => re.test(pathname))?.[1] ?? 'Můj domov';
+  const title = TITLES.find(([re]) => re.test(pathname))?.[1] ?? 'Náš domov';
   return (
     <div className="nd-shell">
       <Sidebar />
