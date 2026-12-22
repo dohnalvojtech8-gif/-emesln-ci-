@@ -1,13 +1,13 @@
 import { Plus } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { QUICK_ACTIONS, useOpenAction, type QuickAction } from '../finance/actions';
+import { QUICK_ACTIONS, useQuickAction, type QuickAction } from '../finance/actions';
 
 const GROUPS = ['Peníze', 'Domácnost'] as const;
 
 /** Kulaté + uprostřed spodní lišty (jen mobil): rozbalí nabídku, klepnutím jinam se zase složí. */
 export function PlusMenu() {
   const [open, setOpen] = useState(false);
-  const launch = useOpenAction();
+  const launch = useQuickAction();
   const button = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
 
@@ -25,7 +25,7 @@ export function PlusMenu() {
 
   const choose = (item: QuickAction) => {
     setOpen(false);
-    launch(item.action);
+    launch(item);
   };
 
   return (

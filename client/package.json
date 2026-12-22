@@ -23,6 +23,7 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
+    "@mediapipe/tasks-vision": "^1.5.0",
     "@supabase/supabase-js": "^2.121.0",
     "@tanstack/react-query": "^5.108.7",
     "lucide-react": "^1.94.0",

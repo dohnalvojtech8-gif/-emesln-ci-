@@ -263,7 +263,8 @@ export interface PersonalInput {
   sharing: Sharing;
 }
 
-export async function savePersonal(input: PersonalInput, id?: string): Promise<void> {
+/** Uloží osobní záznam a vrátí jeho id. */
+export async function savePersonal(input: PersonalInput, id?: string): Promise<string> {
   const row = {
     status: input.done ? ('done' as const) : ('planned' as const),
     title: input.title.trim(),
@@ -277,8 +278,11 @@ export async function savePersonal(input: PersonalInput, id?: string): Promise<v
     counterparty: input.counterparty.trim(),
     ...sharingColumns(input.sharing),
   };
-  if (id) return mustChange(supabase.from('transactions').update(row).eq('id', id).select('id'));
-  await run(supabase.from('transactions').insert({ ...row, type: input.type, parent_id: input.parentId ?? null, direction: input.direction ?? 0 }));
+  if (id) {
+    await mustChange(supabase.from('transactions').update(row).eq('id', id).select('id'));
+    return id;
+  }
+  return (await unwrap(supabase.from('transactions').insert({ ...row, type: input.type, parent_id: input.parentId ?? null, direction: input.direction ?? 0 }).select('id').single())).id;
 }
 
 /** Zaplacení osobní plánované platby. */

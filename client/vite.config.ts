@@ -30,7 +30,11 @@ export default defineConfig({
       },
       workbox: {
         // Data z databáze se nikdy neukládají do mezipaměti, musí být vždy aktuální a soukromá.
-        runtimeCaching: [],
+        // Ukládá se jen model na rozpoznávání produktů, aby se nestahoval pokaždé znovu.
+        runtimeCaching: [
+          { urlPattern: ({ url, sameOrigin }) => sameOrigin && /\/models\/|vision_wasm/.test(url.pathname), handler: 'CacheFirst', options: { cacheName: 'rozpoznavani', expiration: { maxEntries: 8 } } },
+        ],
+        globIgnores: ['**/vision_wasm*', '**/models/**'],
         importScripts: ['push-sw.js'],
       },
     }),

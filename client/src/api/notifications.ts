@@ -16,6 +16,7 @@ export const NOTIFICATION_TYPES = [
   { id: 'proposal', label: 'Návrhy ke schválení', text: 'Nová společná pravidelná platba' },
   { id: 'decision', label: 'Rozhodnutí', text: 'Schválení a zamítnutí tvých návrhů' },
   { id: 'member', label: 'Členové', text: 'Nový člen domácnosti' },
+  { id: 'repair', label: 'Opravy', text: 'Opravy, které máš na starosti, a jejich dokončení' },
   { id: 'goal', label: 'Finanční cíle', text: 'Splněný cíl a blížící se termín' },
 ] as const;
 

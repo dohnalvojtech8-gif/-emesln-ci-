@@ -1,7 +1,8 @@
-import { CalendarDays, CalendarPlus, CheckCircle2, CircleAlert, HandCoins, Receipt, Vote } from 'lucide-react';
+import { CalendarDays, CalendarPlus, CheckCircle2, CircleAlert, HandCoins, Receipt, Vote, Wrench } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useCalendar } from '../../api/calendar';
+import { useRepairs } from '../../api/evidence';
 import { awaitsVote, pendingTerms, useMyShares, useRecurring, useUpcoming } from '../../api/finance';
 import { useMemberName } from '../../api/hooks';
 import { useCurrentUser } from '../../auth/AuthContext';
@@ -38,6 +39,8 @@ export function TodoCard() {
   const shares = useMyShares(user.id);
   const recurring = useRecurring();
   const upcoming = useUpcoming();
+  const repairs = useRepairs();
+  const [all, setAll] = useState(false);
   const today = todayISO();
   const soon = addDays(today, SOON);
 
@@ -88,13 +91,28 @@ export function TodoCard() {
       run: () => navigate(`/finance/pravidelne/${p.id}`),
     });
   }
+  for (const r of repairs.data ?? []) {
+    const active = r.status === 'planned' || r.status === 'working';
+    if (!active || r.responsible_id !== user.id || (r.planned_on && r.planned_on > soon)) continue;
+    todos.push({
+      id: r.id,
+      icon: <Wrench size={17} />,
+      tone: 'blue',
+      title: `Zařídit opravu: ${r.title}`,
+      detail: r.planned_on ? formatDay(r.planned_on) : 'Bez termínu',
+      late: r.planned_on !== null && r.planned_on < today,
+      order: r.planned_on ?? soon,
+      button: 'Otevřít',
+      run: () => navigate(`/evidence/opravy/${r.id}`),
+    });
+  }
   todos.sort((a, b) => a.order.localeCompare(b.order));
-  const queries = [shares, recurring, upcoming];
+  const queries = [shares, recurring, upcoming, repairs];
   const failed = queries.find((q) => q.isError);
   const loading = queries.some((q) => q.isPending);
 
   return (
-    <Card title="Co je potřeba udělat" icon={<CircleAlert size={18} />} detailTo={todos.length > MAX ? '/finance/spolecne' : undefined} detailLabel={`Všech ${todos.length}`}>
+    <Card title="Co je potřeba udělat" icon={<CircleAlert size={18} />}>
       {failed ? (
         <ErrorState error={failed.error} onRetry={() => void failed.refetch()} />
       ) : loading ? (
@@ -103,7 +121,7 @@ export function TodoCard() {
         <EmptyState icon={<CheckCircle2 size={20} />} title="Všechno je hotové" text="V nejbližších dnech na tebe nic nečeká." />
       ) : (
         <ul className="nd-rows">
-          {todos.slice(0, MAX).map((t) => (
+          {todos.slice(0, all ? undefined : MAX).map((t) => (
             <li key={t.id} className="nd-row">
               <span className={`nd-row__icon nd-row__icon--${t.late ? 'red' : t.tone}`} aria-hidden>
                 {t.icon}
@@ -117,6 +135,7 @@ export function TodoCard() {
           ))}
         </ul>
       )}
+      {todos.length > MAX && !all && <Button onClick={() => setAll(true)}>Ukázat všech {todos.length}</Button>}
     </Card>
   );
 }

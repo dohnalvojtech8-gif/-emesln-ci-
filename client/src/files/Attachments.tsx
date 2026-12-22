@@ -51,21 +51,22 @@ export function PhotoViewer({ file, onClose }: { file: FileItem; onClose: () => 
 }
 
 /** Fotky a dokumenty u záznamu. Vidí je každý, kdo vidí záznam; smazat je smí ten, kdo je nahrál. */
-export function Attachments({ entity, id, kind = 'other', canAdd, title = 'Fotky a dokumenty' }: { entity: FileEntity; id: string; kind?: FileKind; canAdd: boolean; title?: string }) {
+export function Attachments({ entity, id, kind = 'other', show = 'all', canAdd, title = 'Fotky a dokumenty' }: { entity: FileEntity; id: string; kind?: FileKind; show?: 'all' | 'photos' | 'documents'; canAdd: boolean; title?: string }) {
   const user = useCurrentUser();
   const files = useFiles(entity, id);
+  const list = (files.data ?? []).filter((f) => show === 'all' || (f.kind === 'photo') === (show === 'photos'));
   const { busy, run } = useAction();
   const [shown, setShown] = useState<FileItem | null>(null);
   const [removing, setRemoving] = useState<FileItem | null>(null);
-  if (!canAdd && !files.data?.length) return null;
+  if (!canAdd && !list.length) return null;
   return (
-    <Card title={title} actions={canAdd && <UploadButton entity={entity} id={id} kind={kind} label="Přidat" />}>
+    <Card title={title} actions={canAdd && <UploadButton entity={entity} id={id} kind={kind} label="Přidat" only={show === 'photos' ? 'photo' : 'all'} />}>
       {files.isPending && <LoadingState rows={2} />}
       {files.isError && <ErrorState error={files.error} onRetry={() => void files.refetch()} />}
-      {files.data?.length === 0 && <p className="nd-muted nd-small">Zatím tu nic není. Přidat jde fotku nebo PDF.</p>}
-      {!!files.data?.length && (
+      {files.data && !list.length && <p className="nd-muted nd-small">Zatím tu nic není. Přidat jde {show === 'photos' ? 'fotku' : 'fotku nebo PDF'}.</p>}
+      {list.length > 0 && (
         <ul className="nd-files">
-          {files.data.map((f) => (
+          {list.map((f) => (
             <li key={f.id}>
               {isImage(f) ? (
                 <button type="button" className="nd-files__open" aria-label={`Zvětšit: ${f.title}`} onClick={() => setShown(f)}>

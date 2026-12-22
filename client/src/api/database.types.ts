@@ -559,6 +559,78 @@ export type Database = {
           },
         ];
       };
+      items: {
+        Row: {
+          allowed_user_ids: string[];
+          bought_on: string | null;
+          category: string;
+          condition: string;
+          created_at: string;
+          estimated_value: number | null;
+          gone_on: string | null;
+          household_id: string | null;
+          id: string;
+          note: string;
+          owner_id: string | null;
+          place: string;
+          price: number | null;
+          sold_price: number | null;
+          status: string;
+          title: string;
+          updated_at: string;
+          visibility: Database['public']['Enums']['visibility'];
+        };
+        ComputedFields: never;
+        Insert: {
+          allowed_user_ids?: string[];
+          bought_on?: string | null;
+          category?: string;
+          condition?: string;
+          created_at?: string;
+          estimated_value?: number | null;
+          gone_on?: string | null;
+          household_id?: string | null;
+          id?: string;
+          note?: string;
+          owner_id?: string | null;
+          place?: string;
+          price?: number | null;
+          sold_price?: number | null;
+          status?: string;
+          title: string;
+          updated_at?: string;
+          visibility?: Database['public']['Enums']['visibility'];
+        };
+        Update: {
+          allowed_user_ids?: string[];
+          bought_on?: string | null;
+          category?: string;
+          condition?: string;
+          created_at?: string;
+          estimated_value?: number | null;
+          gone_on?: string | null;
+          household_id?: string | null;
+          id?: string;
+          note?: string;
+          owner_id?: string | null;
+          place?: string;
+          price?: number | null;
+          sold_price?: number | null;
+          status?: string;
+          title?: string;
+          updated_at?: string;
+          visibility?: Database['public']['Enums']['visibility'];
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'items_household_id_fkey';
+            columns: ['household_id'];
+            isOneToOne: false;
+            referencedRelation: 'households';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       notification_settings: {
         Row: {
           disabled: string[];
@@ -629,6 +701,42 @@ export type Database = {
           user_id?: string;
         };
         Relationships: [];
+      };
+      product_prints: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          household_id: string;
+          id: string;
+          name: string;
+          print: number[];
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          household_id?: string;
+          id?: string;
+          name: string;
+          print: number[];
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          household_id?: string;
+          id?: string;
+          name?: string;
+          print?: number[];
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'product_prints_household_id_fkey';
+            columns: ['household_id'];
+            isOneToOne: false;
+            referencedRelation: 'households';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       profile_details: {
         Row: {
@@ -707,6 +815,131 @@ export type Database = {
           updated_at?: string;
         };
         Relationships: [];
+      };
+      purchase_items: {
+        Row: {
+          added_by: string | null;
+          bought: boolean;
+          created_at: string;
+          for_user_id: string | null;
+          id: string;
+          name: string;
+          name_key: string | null;
+          price: number | null;
+          purchase_id: string;
+          quantity: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          added_by?: string | null;
+          bought?: boolean;
+          created_at?: string;
+          for_user_id?: string | null;
+          id?: string;
+          name: string;
+          name_key?: never;
+          price?: number | null;
+          purchase_id: string;
+          quantity?: string;
+        };
+        Update: {
+          added_by?: string | null;
+          bought?: boolean;
+          created_at?: string;
+          for_user_id?: string | null;
+          id?: string;
+          name?: string;
+          name_key?: never;
+          price?: number | null;
+          purchase_id?: string;
+          quantity?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'purchase_items_purchase_id_fkey';
+            columns: ['purchase_id'];
+            isOneToOne: false;
+            referencedRelation: 'purchases';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      purchases: {
+        Row: {
+          allowed_user_ids: string[];
+          bought_by: string | null;
+          bought_on: string | null;
+          created_at: string;
+          household_id: string | null;
+          id: string;
+          note: string;
+          owner_id: string | null;
+          shop: string;
+          status: string;
+          title: string;
+          total: number | null;
+          transaction_id: string | null;
+          updated_at: string;
+          visibility: Database['public']['Enums']['visibility'];
+        };
+        ComputedFields: never;
+        Insert: {
+          allowed_user_ids?: string[];
+          bought_by?: string | null;
+          bought_on?: string | null;
+          created_at?: string;
+          household_id?: string | null;
+          id?: string;
+          note?: string;
+          owner_id?: string | null;
+          shop?: string;
+          status?: string;
+          title?: string;
+          total?: number | null;
+          transaction_id?: string | null;
+          updated_at?: string;
+          visibility?: Database['public']['Enums']['visibility'];
+        };
+        Update: {
+          allowed_user_ids?: string[];
+          bought_by?: string | null;
+          bought_on?: string | null;
+          created_at?: string;
+          household_id?: string | null;
+          id?: string;
+          note?: string;
+          owner_id?: string | null;
+          shop?: string;
+          status?: string;
+          title?: string;
+          total?: number | null;
+          transaction_id?: string | null;
+          updated_at?: string;
+          visibility?: Database['public']['Enums']['visibility'];
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'purchases_household_id_fkey';
+            columns: ['household_id'];
+            isOneToOne: false;
+            referencedRelation: 'households';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'purchases_transaction_id_fkey';
+            columns: ['transaction_id'];
+            isOneToOne: false;
+            referencedRelation: 'debt_status';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'purchases_transaction_id_fkey';
+            columns: ['transaction_id'];
+            isOneToOne: false;
+            referencedRelation: 'transactions';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       recurring_payments: {
         Row: {
@@ -841,6 +1074,99 @@ export type Database = {
             columns: ['payment_id'];
             isOneToOne: false;
             referencedRelation: 'recurring_payments';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      repairs: {
+        Row: {
+          allowed_user_ids: string[];
+          cost: number | null;
+          created_at: string;
+          done_on: string | null;
+          household_id: string | null;
+          id: string;
+          item_id: string | null;
+          material: string;
+          note: string;
+          owner_id: string | null;
+          place: string;
+          planned_on: string | null;
+          responsible_id: string | null;
+          status: string;
+          title: string;
+          transaction_id: string | null;
+          updated_at: string;
+          visibility: Database['public']['Enums']['visibility'];
+        };
+        ComputedFields: never;
+        Insert: {
+          allowed_user_ids?: string[];
+          cost?: number | null;
+          created_at?: string;
+          done_on?: string | null;
+          household_id?: string | null;
+          id?: string;
+          item_id?: string | null;
+          material?: string;
+          note?: string;
+          owner_id?: string | null;
+          place?: string;
+          planned_on?: string | null;
+          responsible_id?: string | null;
+          status?: string;
+          title: string;
+          transaction_id?: string | null;
+          updated_at?: string;
+          visibility?: Database['public']['Enums']['visibility'];
+        };
+        Update: {
+          allowed_user_ids?: string[];
+          cost?: number | null;
+          created_at?: string;
+          done_on?: string | null;
+          household_id?: string | null;
+          id?: string;
+          item_id?: string | null;
+          material?: string;
+          note?: string;
+          owner_id?: string | null;
+          place?: string;
+          planned_on?: string | null;
+          responsible_id?: string | null;
+          status?: string;
+          title?: string;
+          transaction_id?: string | null;
+          updated_at?: string;
+          visibility?: Database['public']['Enums']['visibility'];
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'repairs_household_id_fkey';
+            columns: ['household_id'];
+            isOneToOne: false;
+            referencedRelation: 'households';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'repairs_item_id_fkey';
+            columns: ['item_id'];
+            isOneToOne: false;
+            referencedRelation: 'items';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'repairs_transaction_id_fkey';
+            columns: ['transaction_id'];
+            isOneToOne: false;
+            referencedRelation: 'debt_status';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'repairs_transaction_id_fkey';
+            columns: ['transaction_id'];
+            isOneToOne: false;
+            referencedRelation: 'transactions';
             referencedColumns: ['id'];
           },
         ];
@@ -1030,6 +1356,8 @@ export type Database = {
         Row: {
           calendar_hidden: string[];
           language: string;
+          shopping_photo: boolean;
+          shopping_voice: boolean;
           theme: string;
           timezone: string;
           updated_at: string;
@@ -1039,6 +1367,8 @@ export type Database = {
         Insert: {
           calendar_hidden?: string[];
           language?: string;
+          shopping_photo?: boolean;
+          shopping_voice?: boolean;
           theme?: string;
           timezone?: string;
           updated_at?: string;
@@ -1047,6 +1377,8 @@ export type Database = {
         Update: {
           calendar_hidden?: string[];
           language?: string;
+          shopping_photo?: boolean;
+          shopping_voice?: boolean;
           theme?: string;
           timezone?: string;
           updated_at?: string;
@@ -1236,12 +1568,28 @@ export type Database = {
           visibility: Database['public']['Enums']['visibility'];
         }[];
       };
+      cancel_purchase: { Args: { p_id: string; p_reason: string }; Returns: undefined };
       cancel_transaction: { Args: { p_id: string; p_reason?: string }; Returns: undefined };
       change_event: { Args: { p_day: string; p_event?: Json; p_id: string; p_scope: string }; Returns: string };
       create_household: { Args: { p_name: string }; Returns: string };
       create_invitation: { Args: { p_email: string; p_role?: Database['public']['Enums']['member_role'] }; Returns: string };
       ensure_planned: { Args: Record<PropertyKey, never>; Returns: undefined };
       ensure_reminders: { Args: Record<PropertyKey, never>; Returns: undefined };
+      finish_purchase: {
+        Args: {
+          p_account?: string;
+          p_category?: string;
+          p_id: string;
+          p_note?: string;
+          p_on: string;
+          p_paid?: Json;
+          p_shares?: Json;
+          p_shop?: string;
+          p_total: number;
+        };
+        Returns: string;
+      };
+      open_list: { Args: { p_shared: boolean }; Returns: string };
       pay_shared_expense: {
         Args: { p_account?: string; p_cover_own_share?: boolean; p_id: string; p_paid_on: string };
         Returns: undefined;
@@ -1302,6 +1650,17 @@ export type Database = {
           paid: number;
           share: number;
           user_id: string;
+        }[];
+      };
+      shopping_suggestions: {
+        Args: { p_shared: boolean };
+        Returns: {
+          due: boolean;
+          every_days: number;
+          last_on: string;
+          name: string;
+          price: number;
+          times: number;
         }[];
       };
       tile_summary: {

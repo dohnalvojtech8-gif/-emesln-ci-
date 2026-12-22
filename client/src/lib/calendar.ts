@@ -9,11 +9,12 @@ export const LAYERS = [
   { id: 'payday', label: 'Výplaty a příjmy' },
   { id: 'installment', label: 'Splátky a půjčky' },
   { id: 'goal', label: 'Termíny cílů' },
+  { id: 'repair', label: 'Opravy' },
   { id: 'file', label: 'Konce záruk a smluv' },
 ] as const;
 
 /** Vrstva, do které položka patří. Vlastní události se skrýt nedají. */
-export const layerOf = (i: Pick<CalendarItem, 'source' | 'kind'>): string => (i.source === 'event' ? 'event' : i.source === 'goal' || i.source === 'file' ? i.source : i.kind);
+export const layerOf = (i: Pick<CalendarItem, 'source' | 'kind'>): string => (i.source === 'event' ? 'event' : i.source === 'goal' || i.source === 'file' || i.source === 'repair' ? i.source : i.kind);
 
 /** Týdny, které je potřeba ukázat pro celý měsíc (pondělí až neděle). */
 export function monthWeeks(day: string): string[][] {

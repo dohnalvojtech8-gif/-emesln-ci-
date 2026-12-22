@@ -6,10 +6,10 @@ import { formatMoney } from './money';
 const FIELDS: Record<string, string> = {
   name: 'Název', title: 'Název', amount: 'Částka', note: 'Poznámka', counterparty: 'Protistrana', status: 'Stav', type: 'Druh', occurred_on: 'Datum', due_on: 'Splatnost',
   visibility: 'Viditelnost', cancel_reason: 'Důvod', start_on: 'Začátek', end_on: 'Konec', opening_balance: 'Počáteční zůstatek', monthly_plan: 'Měsíční plán', role: 'Role',
-  nickname: 'Přezdívka', first_name: 'Jméno', place: 'Místo', starts_on: 'Začátek', ends_on: 'Konec', start_time: 'Čas od', end_time: 'Čas do', until: 'Opakovat do', target: 'Cílová částka', deadline: 'Termín', valid_until: 'Platí do', cancelled: 'Zrušeno', last_name: 'Příjmení', bio: 'O mně', theme: 'Vzhled', archived: 'Skryté',
+  nickname: 'Přezdívka', first_name: 'Jméno', place: 'Místo', starts_on: 'Začátek', ends_on: 'Konec', start_time: 'Čas od', end_time: 'Čas do', until: 'Opakovat do', target: 'Cílová částka', deadline: 'Termín', valid_until: 'Platí do', cancelled: 'Zrušeno', price: 'Pořizovací cena', cost: 'Cena', estimated_value: 'Odhadovaná hodnota', sold_price: 'Prodejní cena', bought_on: 'Pořízeno', planned_on: 'Termín', done_on: 'Hotovo', material: 'Materiál', last_name: 'Příjmení', bio: 'O mně', theme: 'Vzhled', archived: 'Skryté',
 };
-const MONEY = new Set(['amount', 'target', 'opening_balance', 'monthly_plan']);
-const STATUS: Record<string, string> = { planned: 'Plánováno', done: 'Provedeno', cancelled: 'Stornováno', proposed: 'Čeká na schválení', active: 'Platí', paused: 'Pozastaveno', rejected: 'Odmítnuto', ended: 'Ukončeno' };
+const MONEY = new Set(['amount', 'target', 'price', 'cost', 'estimated_value', 'sold_price', 'opening_balance', 'monthly_plan']);
+const STATUS: Record<string, string> = { planned: 'Plánováno', done: 'Provedeno', cancelled: 'Stornováno', proposed: 'Čeká na schválení', active: 'Platí', paused: 'Pozastaveno', rejected: 'Odmítnuto', ended: 'Ukončeno', working: 'Opravuje se', owned: 'V evidenci', sold: 'Prodáno', discarded: 'Vyřazeno', open: 'Rozepsané' };
 
 function valueText(field: string, v: unknown): string {
   if (v === null || v === undefined || v === '') return 'nic';

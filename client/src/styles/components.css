@@ -558,6 +558,12 @@ textarea.nd-field__control {
 .nd-toast--error { border-color: var(--nd-danger); }
 @media (max-width: 767px) {
   .nd-toasts {
-    bottom: calc(var(--nd-bottomnav-h) + var(--nd-space-4) + env(safe-area-inset-bottom));
+    /* Nahoře, aby hláška nezakryla tlačítka u palce. */
+    top: calc(env(safe-area-inset-top) + var(--nd-space-3));
+    bottom: auto;
+    left: var(--nd-space-4);
+    max-width: none;
+    align-items: center;
+    pointer-events: none;
   }
 }

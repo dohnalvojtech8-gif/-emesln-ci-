@@ -60,6 +60,14 @@ Fotky, účtenky a dokumenty popisuje tabulka `files`, samotné soubory jsou v �
 - Systémové oznámení ukáže aplikace, dokud běží aspoň na pozadí. Oznámení do zavřené aplikace potřebuje odesílač na serveru; service worker (`public/push-sw.js`) je na něj připravený.
 - Vklady na cíl (`goal_entries`) nejsou výdaje a do výdajů se nepočítají.
 
+## Nákupy a evidence
+
+- Domácnost má jeden otevřený společný seznam a každý člen jeden soukromý (`open_list`). `finish_purchase` z něj udělá nákup: založí výdaj, podíly a už přijaté příspěvky v jedné transakci a nekoupené položky nechá na novém seznamu. `cancel_purchase` stornuje obojí.
+- Návrhy (`shopping_suggestions`) počítá databáze jen z dřívějších nákupů: jak často se produkt kupuje, kdy naposledy a za kolik.
+- Produkt z fotky rozpoznává zařízení uživatele (`shopping/recognize.ts`, MediaPipe, modely v `client/public/models`). Fotka se neodesílá. Domácnost si do `product_prints` ukládá jen číselný otisk potvrzeného produktu, aby ho příště poznala. Řeč na text převádí služba prohlížeče nebo telefonu.
+- Účtenka je příloha výdaje, aby byla vidět ve financích i v dokumentech.
+- Oprava může mít věc z majetku a výdaj; do kalendáře se promítá termínem. Prodej nebo vyřazení věci ji z evidence nemaže.
+
 ## Přidání nového modulu
 
 1. Migrace: tabulky, omezení, RLS, práva a trigger pro audit.

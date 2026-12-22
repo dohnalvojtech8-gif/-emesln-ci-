@@ -534,9 +534,10 @@ begin
         perform realtime.send(jsonb_build_object('entity', tg_table_name), 'changed', 'user:' || v_member, true);
       end if;
     end loop;
-    if tg_op = 'UPDATE' and old.visibility = 'shared' and v_household is not null then
-      perform realtime.send(jsonb_build_object('entity', tg_table_name), 'changed', 'household:' || v_household, true);
-    end if;
+  end if;
+  -- Zveřejnění i skrytí záznamu se ostatním projeví hned.
+  if tg_op = 'UPDATE' and v_household is not null and (old.visibility = 'shared') <> (new.visibility = 'shared') then
+    perform realtime.send(jsonb_build_object('entity', tg_table_name), 'changed', 'household:' || v_household, true);
   end if;
   return null;
 end $$;

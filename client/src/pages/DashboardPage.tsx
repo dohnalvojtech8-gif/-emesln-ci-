@@ -1,16 +1,18 @@
 import { Activity } from 'lucide-react';
 import { useAudit, useMembers } from '../api/hooks';
 import { ActivityTimeline, Card, EmptyState, ErrorState, LoadingState } from '../components';
-import { QUICK_ACTIONS, useOpenAction } from '../finance/actions';
+import { QUICK_ACTIONS, useQuickAction } from '../finance/actions';
 import { todayISO } from '../lib/dates';
 import { SharesCard } from './finance/SharedPage';
 import { HomeCover } from './home/HomeCover';
+import { RepairsCard } from './home/RepairsCard';
+import { ShoppingCard } from './home/ShoppingCard';
 import { HomeTiles } from './home/Tiles';
 import { GoalsCard } from './home/GoalsCard';
 import { TodoCard, WeekCard } from './home/TodayCards';
 
 export function DashboardPage() {
-  const open = useOpenAction();
+  const launch = useQuickAction();
   const members = useMembers();
   const activity = useAudit({ scope: 'shared', limit: 6, page: 1 });
   const month = todayISO();
@@ -19,8 +21,8 @@ export function DashboardPage() {
       <HomeCover />
       {/* Jen na počítači; na telefonu je stejná nabídka pod tlačítkem +. */}
       <div className="nd-quick" role="group" aria-label="Rychlé akce">
-        {QUICK_ACTIONS.map((a) => (
-          <button key={a.label} type="button" onClick={() => open(a.action)}>
+        {QUICK_ACTIONS.filter((a) => a.desktop).map((a) => (
+          <button key={a.label} type="button" onClick={() => launch(a)}>
             <span>
               <a.icon size={20} aria-hidden />
             </span>
@@ -52,6 +54,10 @@ export function DashboardPage() {
         <h2 id="domacnost" className="nd-section__title">
           Domácnost
         </h2>
+        <div className="nd-dashboard">
+          <ShoppingCard />
+          <RepairsCard />
+        </div>
         <Card title="Co se změnilo" icon={<Activity size={18} />} detailTo="/historie" detailLabel="Celá historie">
           {activity.isPending && <LoadingState rows={5} />}
           {activity.isError && <ErrorState error={activity.error} onRetry={() => void activity.refetch()} />}

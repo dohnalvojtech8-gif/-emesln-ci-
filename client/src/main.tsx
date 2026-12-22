@@ -13,6 +13,7 @@ import './styles/layout.css';
 import './styles/pages.css';
 import './styles/finance.css';
 import './styles/planning.css';
+import './styles/evidence.css';
 
 applyTheme(storedTheme());
 

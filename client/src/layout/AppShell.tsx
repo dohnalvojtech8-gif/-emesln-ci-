@@ -17,6 +17,8 @@ const TITLES: [RegExp, string][] = [
   [/^\/finance/, 'Finance'],
   [/^\/kalendar/, 'Kalendář'],
   [/^\/cile/, 'Cíle'],
+  [/^\/nakup/, 'Nákup'],
+  [/^\/evidence/, 'Evidence'],
   [/^\/upozorneni/, 'Upozornění'],
   [/^\/profil/, 'Můj profil'],
   [/^\/historie/, 'Historie změn'],

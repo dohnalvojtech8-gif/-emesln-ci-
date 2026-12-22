@@ -9,7 +9,7 @@ export async function loadOwnProfile(id: string, email: string): Promise<OwnProf
   const [profile, details, settings, sharing, membership] = await Promise.all([
     unwrap(supabase.from('profiles').select('*').eq('id', id).single()),
     unwrap(supabase.from('profile_details').select('bio').eq('user_id', id).single()),
-    unwrap(supabase.from('user_settings').select('language, timezone, theme, calendar_hidden').eq('user_id', id).single()),
+    unwrap(supabase.from('user_settings').select('language, timezone, theme, calendar_hidden, shopping_photo, shopping_voice').eq('user_id', id).single()),
     unwrap(supabase.from('profile_sharing').select('section, visibility, allowed_user_ids').eq('user_id', id)),
     supabase.from('household_members').select('role, joined_at, households(id, name)').eq('user_id', id).maybeSingle(),
   ]);
@@ -32,6 +32,8 @@ export async function loadOwnProfile(id: string, email: string): Promise<OwnProf
       timezone: settings.timezone,
       theme: isTheme(settings.theme) ? settings.theme : DEFAULT_THEME,
       calendarHidden: settings.calendar_hidden,
+      shoppingPhoto: settings.shopping_photo,
+      shoppingVoice: settings.shopping_voice,
     },
     sharing: Object.fromEntries(
       PROFILE_SECTIONS.map((s) => {
@@ -107,3 +109,5 @@ export async function removeAvatar(id: string, path: string): Promise<void> {
 
 export const saveCalendarHidden = (id: string, hidden: string[]) =>
   mustChange(supabase.from('user_settings').update({ calendar_hidden: hidden }).eq('user_id', id).select('user_id'));
+export const saveShoppingInput = (id: string, patch: { shopping_photo?: boolean; shopping_voice?: boolean }) =>
+  mustChange(supabase.from('user_settings').update(patch).eq('user_id', id).select('user_id'));

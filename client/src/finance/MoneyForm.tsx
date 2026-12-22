@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { savePersonal, saveShared, useCategories, type ShareStatus, type Sharing, type Transaction, type TransactionType, TYPE_LABELS } from '../api/finance';
+import { uploadFile } from '../api/files';
 import { useMembers } from '../api/hooks';
 import { useCurrentUser } from '../auth/AuthContext';
 import { FormField, Segmented } from '../components';
+import { PhotoField } from '../files/PhotoField';
 import { useAction } from '../hooks/useAction';
 import { todayISO } from '../lib/dates';
 import { guessCategoryKey } from '../lib/icons';
@@ -18,21 +20,28 @@ export interface MoneyFormProps {
   kind: 'expense' | 'income';
   /** Úprava existujícího záznamu, u společného i s podíly. */
   edit?: { transaction: Transaction; shares: ShareStatus[] };
+  /** Předvyplnění, třeba z opravy. */
+  preset?: { title?: string; amount?: number | null; shared?: boolean };
+  /** Výdaj z účtenky: nabídne rovnou focení a uloží se jako nákup. */
+  receipt?: boolean;
+  /** Doplní vazbu na uložený záznam ještě před zavřením formuláře. */
+  onSaved?: (id: string, amount: number) => Promise<unknown>;
   onClose: () => void;
 }
 
-export function MoneyForm({ kind, edit, onClose }: MoneyFormProps) {
+export function MoneyForm({ kind, edit, preset, receipt, onSaved, onClose }: MoneyFormProps) {
   const user = useCurrentUser();
   const members = useMembers().data ?? [];
   const categories = useCategories().data ?? [];
   const { busy, run } = useAction();
   const old = edit?.transaction;
 
-  const [amountText, setAmount] = useState(toInput(old?.amount));
-  const [title, setTitle] = useState(old?.title ?? '');
+  const [amountText, setAmount] = useState(toInput(old?.amount ?? preset?.amount));
+  const [title, setTitle] = useState(old?.title ?? preset?.title ?? '');
   const [category, setCategory] = useState<string | null | undefined>(old ? old.category_id : undefined);
-  const [shared, setShared] = useState(old ? old.household_id !== null : kind === 'expense' && localStorage.getItem(SCOPE_KEY) === '1');
-  const [type, setType] = useState<TransactionType>(old?.type ?? kind);
+  const [shared, setShared] = useState(old ? old.household_id !== null : preset?.shared !== undefined ? preset.shared : kind === 'expense' && localStorage.getItem(SCOPE_KEY) === '1');
+  const [type, setType] = useState<TransactionType>(old?.type ?? (receipt ? 'purchase' : kind));
+  const [photo, setPhoto] = useState<File | null>(null);
   const [done, setDone] = useState(old ? old.status === 'done' : true);
   const [day, setDay] = useState((old && (old.status === 'done' ? old.occurred_on : old.due_on)) || todayISO());
   const [split, setSplit] = useState<SplitState | null>(edit?.shares.length ? splitFromShares(edit.shares, edit.transaction.amount) : null);
@@ -76,10 +85,13 @@ export function MoneyForm({ kind, edit, onClose }: MoneyFormProps) {
       sharing,
     };
     const ok = await run(
-      () =>
-        shared
+      async () => {
+        const id = await (shared
           ? saveShared({ ...common, type: type as 'expense', shares, dueOn: done ? (old?.due_on ?? null) : day, paidOn: done ? day : null }, old?.id)
-          : savePersonal({ ...common, type, day, done, dueOn: old?.due_on, direction: kind === 'expense' ? -1 : 1 }, old?.id),
+          : savePersonal({ ...common, type, day, done, dueOn: old?.due_on, direction: kind === 'expense' ? -1 : 1 }, old?.id));
+        if (photo) await uploadFile(user.id, photo, { entity: 'transaction', id, kind: 'receipt' });
+        await onSaved?.(id, amount);
+      },
       old ? 'Změny jsou uložené.' : kind === 'expense' ? 'Výdaj je zapsaný.' : 'Příjem je zapsaný.',
     );
     if (ok) onClose();
@@ -87,9 +99,10 @@ export function MoneyForm({ kind, edit, onClose }: MoneyFormProps) {
 
   const expense = kind === 'expense';
   return (
-    <FormModal title={old ? 'Upravit záznam' : expense ? 'Nový výdaj' : 'Nový příjem'} submit={old ? 'Uložit změny' : expense ? 'Uložit výdaj' : 'Uložit příjem'} error={error} busy={busy} onSubmit={() => void submit()} onClose={onClose}>
+    <FormModal title={old ? 'Upravit záznam' : receipt ? 'Nová účtenka' : expense ? 'Nový výdaj' : 'Nový příjem'} submit={old ? 'Uložit změny' : expense ? 'Uložit výdaj' : 'Uložit příjem'} error={error} busy={busy} onSubmit={() => void submit()} onClose={onClose}>
+      {receipt && <PhotoField label="Účtenka" value={photo} onChange={setPhoto} />}
       <MoneyField label="Částka" value={amountText} onChange={setAmount} />
-      <FormField label={expense ? 'Za co' : 'Od koho nebo za co'} value={title} maxLength={120} autoComplete="off" placeholder={expense ? 'Třeba Albert nebo nájem' : 'Třeba výplata'} onChange={(e) => setTitle(e.target.value)} />
+      <FormField label={expense ? 'Za co' : 'Od koho nebo za co'} value={title} maxLength={120} autoComplete="off" placeholder={receipt ? 'Třeba Albert' : expense ? 'Třeba Albert nebo nájem' : 'Třeba výplata'} onChange={(e) => setTitle(e.target.value)} />
       <CategoryPicker kind={kind} shared={shared} value={categoryId} onChange={setCategory} />
       {expense && !old && <ScopeField shared={shared} onChange={changeScope} />}
       {shared && <SplitField total={amount ?? 0} value={currentSplit} onChange={setSplit} />}

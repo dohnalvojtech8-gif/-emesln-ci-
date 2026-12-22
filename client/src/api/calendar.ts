@@ -13,7 +13,7 @@ export type SeriesScope = 'one' | 'following' | 'future';
 
 /** Jedna položka kalendáře: událost, platba, cíl nebo konec platnosti dokumentu. */
 export interface CalendarItem {
-  source: 'event' | 'transaction' | 'recurring' | 'goal' | 'file';
+  source: 'event' | 'transaction' | 'recurring' | 'goal' | 'file' | 'repair';
   id: string;
   day: string;
   end_day: string;
@@ -29,7 +29,7 @@ export interface CalendarItem {
 }
 
 export const itemLink = (i: CalendarItem) =>
-  ({ event: `/kalendar/${i.id}?den=${i.day}`, transaction: `/finance/zaznam/${i.id}`, recurring: `/finance/pravidelne/${i.id}`, goal: `/cile/${i.id}`, file: `/evidence/dokumenty/${i.id}` })[i.source];
+  ({ event: `/kalendar/${i.id}?den=${i.day}`, transaction: `/finance/zaznam/${i.id}`, recurring: `/finance/pravidelne/${i.id}`, goal: `/cile/${i.id}`, file: `/evidence/dokumenty/${i.id}`, repair: `/evidence/opravy/${i.id}` })[i.source];
 
 /** Položky v daném období bez zdrojů, které si uživatel v kalendáři vypnul. */
 export function useCalendar(from: string, to: string) {

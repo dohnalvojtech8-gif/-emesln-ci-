@@ -17,6 +17,16 @@ import { RecurringDetailPage } from './pages/finance/RecurringDetailPage';
 import { RecurringPage } from './pages/finance/RecurringPage';
 import { SharedPage } from './pages/finance/SharedPage';
 import { TransactionPage } from './pages/finance/TransactionPage';
+import { DocumentPage } from './pages/evidence/DocumentPage';
+import { DocumentsPage } from './pages/evidence/DocumentsPage';
+import { EvidenceLayout } from './pages/evidence/EvidenceLayout';
+import { ItemPage } from './pages/evidence/ItemPage';
+import { ItemsPage } from './pages/evidence/ItemsPage';
+import { PurchasePage } from './pages/evidence/PurchasePage';
+import { PurchasesPage } from './pages/evidence/PurchasesPage';
+import { RepairPage } from './pages/evidence/RepairPage';
+import { RepairsPage } from './pages/evidence/RepairsPage';
+import { ShoppingPage } from './pages/shopping/ShoppingPage';
 import { GoalPage } from './pages/goals/GoalPage';
 import { GoalsPage } from './pages/goals/GoalsPage';
 import { DashboardPage } from './pages/DashboardPage';
@@ -81,6 +91,17 @@ export function App() {
           <Route path="kalendar/:id" element={<EventPage />} />
           <Route path="cile" element={<GoalsPage />} />
           <Route path="cile/:id" element={<GoalPage />} />
+          <Route path="nakup" element={<ShoppingPage />} />
+          <Route path="evidence" element={<EvidenceLayout />}>
+            <Route index element={<PurchasesPage />} />
+            <Route path="nakup/:id" element={<PurchasePage />} />
+            <Route path="majetek" element={<ItemsPage />} />
+            <Route path="majetek/:id" element={<ItemPage />} />
+            <Route path="opravy" element={<RepairsPage />} />
+            <Route path="opravy/:id" element={<RepairPage />} />
+            <Route path="dokumenty" element={<DocumentsPage />} />
+            <Route path="dokumenty/:id" element={<DocumentPage />} />
+          </Route>
           <Route path="upozorneni" element={<NotificationsPage />} />
           <Route path="historie" element={<HistoryPage />} />
           <Route path="nastaveni" element={<SettingsPage />} />
