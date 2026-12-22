@@ -1,0 +1,41 @@
+import { useState } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
+import { Drawer } from '../components';
+import { BottomNav } from './BottomNav';
+import { Header } from './Header';
+import { HouseholdPanel } from './HouseholdPanel';
+import { Sidebar } from './Sidebar';
+import { StatusBar } from './StatusBar';
+
+const TITLES: [RegExp, string][] = [
+  [/^\/$/, 'Přehled'],
+  [/^\/historie/, 'Historie změn'],
+  [/^\/nastaveni/, 'Nastavení'],
+  [/^\/clenove\/.+/, 'Profil člena'],
+  [/^\/clenove/, 'Členové'],
+];
+
+export function AppShell() {
+  const { pathname } = useLocation();
+  const [sideOpen, setSideOpen] = useState(false);
+  const title = TITLES.find(([re]) => re.test(pathname))?.[1] ?? 'Náš domov';
+  return (
+    <div className="nd-shell">
+      <Sidebar />
+      <div className="nd-shell__main">
+        <Header title={title} onToggleSide={() => setSideOpen(true)} />
+        <main className="nd-shell__content" id="obsah">
+          <Outlet />
+        </main>
+      </div>
+      <aside className="nd-shell__side" aria-label="Panel domácnosti">
+        <HouseholdPanel />
+      </aside>
+      <StatusBar />
+      <BottomNav />
+      <Drawer open={sideOpen} title="Domácnost" onClose={() => setSideOpen(false)}>
+        <HouseholdPanel onNavigate={() => setSideOpen(false)} />
+      </Drawer>
+    </div>
+  );
+}

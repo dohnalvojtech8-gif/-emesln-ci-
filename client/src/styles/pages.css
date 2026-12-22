@@ -1,0 +1,145 @@
+/* ===== Uvítací banner ===== */
+.nd-welcome {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--nd-radius-lg);
+  border: 1px solid var(--nd-gold-border);
+  padding: var(--nd-space-6);
+  background: radial-gradient(600px 220px at 85% 0%, rgba(232, 184, 74, 0.2), transparent 70%),
+    linear-gradient(135deg, #17140c 0%, var(--nd-surface) 55%, var(--nd-bg-elevated) 100%);
+  box-shadow: 0 0 40px rgba(232, 184, 74, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nd-space-5);
+  flex-wrap: wrap;
+}
+.nd-welcome__eyebrow {
+  font-size: var(--nd-fs-sm);
+  color: var(--nd-gold);
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.nd-welcome__title {
+  font-size: var(--nd-fs-2xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.nd-welcome__text {
+  color: var(--nd-text-2);
+  font-size: var(--nd-fs-sm);
+  margin-top: 4px;
+}
+.nd-members {
+  display: flex;
+  gap: var(--nd-space-5);
+  flex-wrap: wrap;
+}
+.nd-member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 64px;
+  font-size: var(--nd-fs-xs);
+  color: var(--nd-text-2);
+  border-radius: var(--nd-radius);
+  padding: 4px;
+}
+.nd-member:hover {
+  color: var(--nd-text);
+}
+.nd-member__name {
+  font-weight: 600;
+  color: var(--nd-text);
+  font-size: var(--nd-fs-sm);
+}
+.nd-dashboard {
+  display: grid;
+  gap: var(--nd-space-4);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+@media (max-width: 1023px) {
+  .nd-dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ===== Profil ===== */
+.nd-profile-head {
+  display: flex;
+  align-items: center;
+  gap: var(--nd-space-5);
+  flex-wrap: wrap;
+}
+.nd-profile-head__name {
+  font-size: var(--nd-fs-xl);
+  font-weight: 650;
+}
+.nd-section-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nd-space-2);
+}
+
+/* ===== Nastavení ===== */
+.nd-sharing-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) auto;
+  align-items: center;
+  gap: var(--nd-space-3);
+  padding: var(--nd-space-3) 0;
+  border-bottom: 1px solid var(--nd-border);
+}
+.nd-sharing-row:last-child {
+  border-bottom: 0;
+}
+.nd-sharing-row__members {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: var(--nd-space-4);
+  flex-wrap: wrap;
+  padding-left: var(--nd-space-1);
+}
+@media (max-width: 640px) {
+  .nd-sharing-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Panel domácnosti (pravý sloupec) ===== */
+.nd-side {
+  padding: var(--nd-space-5) var(--nd-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--nd-space-4);
+}
+.nd-side__title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nd-text-3);
+}
+.nd-side__member {
+  display: flex;
+  align-items: center;
+  gap: var(--nd-space-3);
+  padding: var(--nd-space-2);
+  border-radius: var(--nd-radius);
+}
+.nd-side__member:hover {
+  background: var(--nd-surface);
+}
+.nd-side__member-name {
+  font-size: var(--nd-fs-sm);
+  font-weight: 600;
+}
+.nd-side__member-status {
+  font-size: var(--nd-fs-xs);
+  color: var(--nd-text-3);
+}
+.nd-side__member-status--online {
+  color: var(--nd-success);
+}

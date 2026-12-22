@@ -1,0 +1,80 @@
+/*
+ * Náš domov – design tokeny (docs/DESIGN_SPEC.md).
+ * Jediný zdroj barev, rozměrů a efektů. Komponenty používají výhradně tyto proměnné.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Pozadí – černá a antracit */
+  --nd-bg: #0a0a0c;
+  --nd-bg-elevated: #0f0f12;
+  --nd-surface: #141418;
+  --nd-surface-2: #1a1a1f;
+  --nd-surface-hover: #202027;
+  --nd-border: rgba(255, 255, 255, 0.06);
+  --nd-border-strong: rgba(255, 255, 255, 0.11);
+
+  /* Zlaté a žluté zvýraznění */
+  --nd-gold: #e8b84a;
+  --nd-gold-light: #f6d27a;
+  --nd-gold-deep: #b8860b;
+  --nd-gold-soft: rgba(232, 184, 74, 0.12);
+  --nd-gold-border: rgba(232, 184, 74, 0.35);
+  --nd-gold-gradient: linear-gradient(135deg, #f6d27a 0%, #e8b84a 45%, #b8860b 100%);
+
+  /* Texty */
+  --nd-text: #f5f5f6;
+  --nd-text-2: #a3a3ad;
+  --nd-text-3: #6e6e78;
+  --nd-text-on-gold: #1a1406;
+
+  /* Stavové a doplňkové barvy */
+  --nd-success: #3ddc97;
+  --nd-success-soft: rgba(61, 220, 151, 0.12);
+  --nd-danger: #ff6b6b;
+  --nd-danger-soft: rgba(255, 107, 107, 0.12);
+  --nd-blue: #5b9dff;
+  --nd-blue-soft: rgba(91, 157, 255, 0.14);
+  --nd-violet: #a78bfa;
+  --nd-violet-soft: rgba(167, 139, 250, 0.14);
+
+  /* Světelné efekty */
+  --nd-glow-gold: 0 0 0 1px var(--nd-gold-border), 0 0 24px rgba(232, 184, 74, 0.18);
+  --nd-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 30px rgba(0, 0, 0, 0.35);
+  --nd-shadow-pop: 0 20px 60px rgba(0, 0, 0, 0.6);
+  --nd-ambient: radial-gradient(900px 420px at 12% -10%, rgba(232, 184, 74, 0.09), transparent 60%),
+    radial-gradient(700px 380px at 100% 0%, rgba(167, 139, 250, 0.05), transparent 60%);
+
+  /* Typografie */
+  --nd-font: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --nd-fs-xs: 0.75rem;
+  --nd-fs-sm: 0.8125rem;
+  --nd-fs-md: 0.9375rem;
+  --nd-fs-lg: 1.125rem;
+  --nd-fs-xl: 1.5rem;
+  --nd-fs-2xl: 1.875rem;
+
+  /* Rozměry */
+  --nd-space-1: 4px;
+  --nd-space-2: 8px;
+  --nd-space-3: 12px;
+  --nd-space-4: 16px;
+  --nd-space-5: 20px;
+  --nd-space-6: 24px;
+  --nd-space-8: 32px;
+  --nd-radius-sm: 8px;
+  --nd-radius: 12px;
+  --nd-radius-lg: 16px;
+  --nd-radius-pill: 999px;
+  --nd-control-h: 40px;
+
+  /* Rozložení (DESIGN_SPEC: sidebar ~195 px, chat ~300 px) */
+  --nd-sidebar-w: 195px;
+  --nd-chat-w: 300px;
+  --nd-header-h: 64px;
+  --nd-statusbar-h: 32px;
+  --nd-bottomnav-h: 64px;
+
+  --nd-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --nd-dur: 160ms;
+}
