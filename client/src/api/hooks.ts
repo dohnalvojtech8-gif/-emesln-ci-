@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { ApiError, unwrap } from './client';
-import { avatarUrls } from './profile';
+import { displayName } from '../lib/format';
+import { signedUrls } from './storage';
 import { supabase } from './supabase';
 import type { Accent, AuditItem, Invitation, Member, MemberProfile, Paged, ProfileSection } from './types';
 
@@ -20,7 +21,7 @@ async function loadMembers(): Promise<Member[]> {
       rows.map((r) => r.user_id),
     ),
   );
-  const urls = await avatarUrls(profiles.map((p) => p.avatar_path));
+  const urls = await signedUrls('avatars', profiles.map((p) => p.avatar_path));
   const byId = new Map(profiles.map((p) => [p.id, p]));
   return rows.flatMap((r) => {
     const p = byId.get(r.user_id);
@@ -40,6 +41,13 @@ async function loadMembers(): Promise<Member[]> {
 
 export function useMembers() {
   return useQuery({ queryKey: qk.members, queryFn: loadMembers, staleTime: 60_000 });
+}
+
+/** Jméno člena podle id; kdo už v domácnosti není, je „Bývalý člen“. */
+export function useMemberName() {
+  const { data } = useMembers();
+  const byId = new Map(data?.map((m) => [m.id, displayName(m)]));
+  return (id: string | null | undefined) => (id && byId.get(id)) || (data ? 'Bývalý člen' : '…');
 }
 
 export function useMemberProfile(id: string, ownId: string) {
@@ -62,6 +70,18 @@ export function useMemberProfile(id: string, ownId: string) {
   });
 }
 
+/** Titulní fotka domácnosti na hlavní stránce. */
+export const useCover = () =>
+  useQuery({
+    queryKey: ['cover'],
+    staleTime: 60_000,
+    queryFn: async () => {
+      const [row] = await unwrap(supabase.from('households').select('cover_path'));
+      const path = row?.cover_path ?? null;
+      return { path, url: (path && (await signedUrls('household', [path])).get(path)) || null };
+    },
+  });
+
 /** Otevřené pozvánky; databáze je vydá jen správci. */
 export function useInvitations(enabled: boolean) {
   return useQuery({
@@ -82,9 +102,9 @@ export function useInvitations(enabled: boolean) {
   });
 }
 
-export function useAudit({ page = 1, limit = 25, scope = 'all' }: { page?: number; limit?: number; scope?: 'all' | 'shared' | 'private' }) {
+export function useAudit({ page = 1, limit = 25, scope = 'all', entityId }: { page?: number; limit?: number; scope?: 'all' | 'shared' | 'private'; entityId?: string }) {
   return useQuery({
-    queryKey: qk.audit({ page, limit, scope }),
+    queryKey: qk.audit({ page, limit, scope, entityId }),
     placeholderData: (prev: Paged<AuditItem> | undefined) => prev,
     queryFn: async (): Promise<Paged<AuditItem>> => {
       let query = supabase
@@ -93,6 +113,7 @@ export function useAudit({ page = 1, limit = 25, scope = 'all' }: { page?: numbe
         .order('id', { ascending: false })
         .range((page - 1) * limit, page * limit - 1);
       if (scope !== 'all') query = query.eq('scope', scope);
+      if (entityId) query = query.eq('entity_id', entityId);
       const res = await query;
       const rows = await unwrap(Promise.resolve(res));
       return {

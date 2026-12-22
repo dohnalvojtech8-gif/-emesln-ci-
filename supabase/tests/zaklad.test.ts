@@ -10,7 +10,7 @@ const invite = async (admin: string, email: string) =>
   (await as(db, admin, 'select create_invitation($1) token', [email]))[0]!.token as string;
 
 beforeAll(async () => {
-  db = await freshDb();
+  db = await freshDb('zaklad');
   petr = await signUp(db, 'petr@test.cz', 'Petr');
   jan = await signUp(db, 'jan@test.cz', 'Jan');
   tomas = await signUp(db, 'Tomas@test.cz', 'Tomáš');

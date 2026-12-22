@@ -4,7 +4,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { ApiError, toApiError } from '../api/client';
 import { qk } from '../api/hooks';
 import { pendingInvite } from '../api/household';
-import { forgetAvatarUrls, loadOwnProfile } from '../api/profile';
+import { loadOwnProfile } from '../api/profile';
+import { forgetSignedUrls } from '../api/storage';
 import { openedFromRecovery, supabase } from '../api/supabase';
 import type { OwnProfile } from '../api/types';
 import { applyTheme, isTheme } from '../lib/theme';
@@ -55,7 +56,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // Po odhlášení nebo přepnutí účtu nesmí v paměti zůstat data předchozího uživatele.
   useEffect(() => {
     return () => {
-      forgetAvatarUrls();
+      forgetSignedUrls();
       qc.removeQueries({ predicate: (q) => !(q.queryKey[0] === 'me' && q.queryKey[1] !== userId) });
     };
   }, [qc, userId]);

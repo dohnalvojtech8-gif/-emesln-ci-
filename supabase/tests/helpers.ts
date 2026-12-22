@@ -5,10 +5,10 @@ import pg from 'pg';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const url = process.env.TEST_DATABASE_URL ?? 'postgres://postgres:postgres@localhost:54329/postgres';
-const DB = 'nas_domov_test';
 
 /** Založí čistou databázi a spustí v ní všechny migrace, stejně jako v Supabase. */
-export async function freshDb(): Promise<pg.Client> {
+export async function freshDb(name: string): Promise<pg.Client> {
+  const DB = `nas_domov_test_${name}`;
   const root = new pg.Client(url);
   await root.connect();
   await root.query(`drop database if exists ${DB} with (force)`);

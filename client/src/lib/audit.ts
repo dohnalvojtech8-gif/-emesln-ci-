@@ -1,0 +1,34 @@
+import { TYPE_LABELS, type TransactionType } from '../api/finance';
+import { ROLE_LABELS, VISIBILITY_LABELS, type MemberRole, type Visibility } from '../api/types';
+import { formatDate } from './dates';
+import { formatMoney } from './money';
+
+const FIELDS: Record<string, string> = {
+  name: 'Název', title: 'Název', amount: 'Částka', note: 'Poznámka', counterparty: 'Protistrana', status: 'Stav', type: 'Druh', occurred_on: 'Datum', due_on: 'Splatnost',
+  visibility: 'Viditelnost', cancel_reason: 'Důvod', start_on: 'Začátek', end_on: 'Konec', opening_balance: 'Počáteční zůstatek', monthly_plan: 'Měsíční plán', role: 'Role',
+  nickname: 'Přezdívka', first_name: 'Jméno', last_name: 'Příjmení', bio: 'O mně', theme: 'Vzhled', archived: 'Skryté',
+};
+const MONEY = new Set(['amount', 'opening_balance', 'monthly_plan']);
+const STATUS: Record<string, string> = { planned: 'Plánováno', done: 'Provedeno', cancelled: 'Stornováno', proposed: 'Čeká na schválení', active: 'Platí', paused: 'Pozastaveno', rejected: 'Odmítnuto', ended: 'Ukončeno' };
+
+function valueText(field: string, v: unknown): string {
+  if (v === null || v === undefined || v === '') return 'nic';
+  if (typeof v === 'boolean') return v ? 'ano' : 'ne';
+  if (MONEY.has(field)) return formatMoney(Number(v));
+  const s = String(v);
+  if (field === 'status') return STATUS[s] ?? s;
+  if (field === 'visibility') return VISIBILITY_LABELS[s as Visibility] ?? s;
+  if (field === 'type') return TYPE_LABELS[s as TransactionType] ?? s;
+  if (field === 'role') return ROLE_LABELS[s as MemberRole] ?? s;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return formatDate(s);
+  return s;
+}
+
+/** Změněné hodnoty srozumitelně česky. Technická pole (odkazy a kódy) se vynechají. */
+export function describeChanges(before: unknown, after: unknown): { label: string; from: string; to: string }[] {
+  const b = (before ?? {}) as Record<string, unknown>;
+  const a = (after ?? {}) as Record<string, unknown>;
+  return Object.keys({ ...b, ...a })
+    .filter((k) => FIELDS[k])
+    .map((k) => ({ label: FIELDS[k]!, from: valueText(k, b[k]), to: valueText(k, a[k]) }));
+}

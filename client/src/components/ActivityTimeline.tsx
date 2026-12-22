@@ -1,5 +1,6 @@
-import { Eye, Pencil, Plus, Trash2, type LucideIcon } from 'lucide-react';
+import { Ban, CalendarClock, Eye, Pencil, Plus, Trash2, Vote, type LucideIcon } from 'lucide-react';
 import type { AuditItem, Member } from '../api/types';
+import { describeChanges } from '../lib/audit';
 import { displayName, formatDateTime, formatRelative } from '../lib/format';
 
 const OPERATION: Record<string, { icon: LucideIcon; tone: string; label: string }> = {
@@ -7,13 +8,17 @@ const OPERATION: Record<string, { icon: LucideIcon; tone: string; label: string 
   insert: { icon: Plus, tone: 'green', label: 'Vytvoření' },
   update: { icon: Pencil, tone: 'blue', label: 'Úprava' },
   delete: { icon: Trash2, tone: 'red', label: 'Smazání' },
+  cancel: { icon: Ban, tone: 'red', label: 'Storno' },
+  vote: { icon: Vote, tone: 'violet', label: 'Hlasování' },
+  plan: { icon: CalendarClock, tone: 'blue', label: 'Naplánováno automaticky' },
   visibility_change: { icon: Eye, tone: 'violet', label: 'Změna viditelnosti' },
   permission_change: { icon: Eye, tone: 'violet', label: 'Změna oprávnění' },
 };
 
 export const operationLabel = (op: string) => OPERATION[op]?.label ?? op;
 
-export function ActivityTimeline({ items, members }: { items: AuditItem[]; members: Member[] }) {
+/** S `details` ukáže u úprav i původní a novou hodnotu. */
+export function ActivityTimeline({ items, members, details }: { items: AuditItem[]; members: Member[]; details?: boolean }) {
   const byId = new Map(members.map((m) => [m.id, m]));
   return (
     <ol className="nd-timeline">
@@ -29,8 +34,18 @@ export function ActivityTimeline({ items, members }: { items: AuditItem[]; membe
             <div className="nd-timeline__text">
               <div>{item.summary || meta.label}</div>
               <div className="nd-timeline__meta">
-                {who ? displayName(who) : 'Bývalý člen'} · {meta.label}
+                {item.operation === 'plan' ? meta.label : `${who ? displayName(who) : 'Bývalý člen'} · ${meta.label}`}
               </div>
+              {details && item.before !== null && (
+                <div className="nd-changes">
+                  {describeChanges(item.before, item.after).map((c) => (
+                    <span key={c.label}>
+                      <span className="nd-muted">{c.label}: </span>
+                      {c.from} <span className="nd-muted">změněno na</span> {c.to}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
             <time className="nd-timeline__time" dateTime={item.at} title={formatDateTime(item.at)}>
               {formatRelative(item.at)}

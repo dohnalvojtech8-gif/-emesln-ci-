@@ -254,6 +254,13 @@
     grid-auto-flow: column;
     grid-auto-columns: 1fr;
     padding-bottom: env(safe-area-inset-bottom);
+    position: relative;
+  }
+  /* Rozostření je na podkladu, ne na liště: jinak by se vůči ní umisťovala i nabídka tlačítka +. */
+  .nd-bottomnav::before {
+    content: '';
+    position: absolute;
+    inset: 0;
     border-top: 1px solid var(--nd-border);
     background: var(--nd-panel-bg);
     backdrop-filter: blur(10px);
@@ -457,6 +464,7 @@
 .nd-link {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   min-height: 40px;
   border: 0;
   background: none;

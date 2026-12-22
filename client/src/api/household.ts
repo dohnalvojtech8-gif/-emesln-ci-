@@ -1,3 +1,4 @@
+import { toJpeg } from '../lib/image';
 import { mustChange, unwrap } from './client';
 import { supabase } from './supabase';
 import type { MemberRole } from './types';
@@ -35,4 +36,21 @@ export const setRole = (userId: string, role: MemberRole) =>
 export async function removeMember(userId: string): Promise<void> {
   const { error, status, count } = await supabase.from('household_members').delete({ count: 'exact' }).eq('user_id', userId);
   await mustChange(Promise.resolve({ data: count ? [count] : [], error, status }));
+}
+
+/** Nahraje titulní fotku domu, nebo ji s `null` odebere. */
+export async function setCover(id: string, file: File | null, previous: string | null): Promise<void> {
+  const photos = supabase.storage.from('household');
+  let path: string | null = null;
+  if (file) {
+    path = `${id}/titulni-${crypto.randomUUID()}.jpg`;
+    await unwrap(photos.upload(path, await toJpeg(file, { max: 1600 }), { contentType: 'image/jpeg', cacheControl: '31536000' }));
+  }
+  try {
+    await mustChange(supabase.from('households').update({ cover_path: path }).eq('id', id).select('id'));
+  } catch (err) {
+    if (path) await photos.remove([path]);
+    throw err;
+  }
+  if (previous) await photos.remove([previous]);
 }

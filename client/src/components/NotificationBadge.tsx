@@ -7,6 +7,6 @@ export function NotificationBadge({ count, tone = 'gold', max = 99 }: { count: n
   );
 }
 
-export function Pill({ tone, children }: { tone?: 'gold' | 'success' | 'danger' | 'blue' | 'violet'; children: React.ReactNode }) {
+export function Pill({ tone, children }: { tone?: 'gold' | 'success' | 'danger' | 'blue' | 'violet' | 'orange'; children: React.ReactNode }) {
   return <span className={`nd-pill${tone ? ` nd-pill--${tone}` : ''}`}>{children}</span>;
 }

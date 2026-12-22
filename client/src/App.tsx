@@ -8,6 +8,13 @@ import { LoginPage } from './pages/auth/LoginPage';
 import { OnboardingPage } from './pages/auth/OnboardingPage';
 import { ForgotPasswordPage, NewPasswordPage } from './pages/auth/PasswordPages';
 import { RegisterPage } from './pages/auth/RegisterPage';
+import { AccountsPage } from './pages/finance/AccountsPage';
+import { FinanceLayout } from './pages/finance/FinanceLayout';
+import { MovementsPage } from './pages/finance/MovementsPage';
+import { RecurringDetailPage } from './pages/finance/RecurringDetailPage';
+import { RecurringPage } from './pages/finance/RecurringPage';
+import { SharedPage } from './pages/finance/SharedPage';
+import { TransactionPage } from './pages/finance/TransactionPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { HistoryPage } from './pages/HistoryPage';
 import { MemberProfilePage, MyProfilePage } from './pages/MemberProfilePage';
@@ -57,6 +64,14 @@ export function App() {
         <Route path="registrace" element={<Navigate to="/" replace />} />
         <Route element={<AppShell />}>
           <Route index element={<DashboardPage />} />
+          <Route path="finance" element={<FinanceLayout />}>
+            <Route index element={<MovementsPage />} />
+            <Route path="spolecne" element={<SharedPage />} />
+            <Route path="pravidelne" element={<RecurringPage />} />
+            <Route path="pravidelne/:id" element={<RecurringDetailPage />} />
+            <Route path="ucty" element={<AccountsPage />} />
+            <Route path="zaznam/:id" element={<TransactionPage />} />
+          </Route>
           <Route path="historie" element={<HistoryPage />} />
           <Route path="nastaveni" element={<SettingsPage />} />
           <Route path="clenove" element={<MembersPage />} />

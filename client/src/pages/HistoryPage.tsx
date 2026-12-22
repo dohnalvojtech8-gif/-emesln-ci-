@@ -3,22 +3,21 @@ import { useState } from 'react';
 import { useAudit, useMembers } from '../api/hooks';
 import { Card, DataTable, EmptyState, ErrorState, LoadingState, operationLabel, Pill, Segmented, type Column } from '../components';
 import type { AuditItem } from '../api/types';
+import { describeChanges } from '../lib/audit';
 import { displayName, formatDateTime } from '../lib/format';
 
 type Scope = 'all' | 'shared' | 'private';
 
 function ValueChange({ item }: { item: AuditItem }) {
-  if (!item.before && !item.after) return <span className="nd-muted">–</span>;
-  const fmt = (v: unknown) => (v === null || v === undefined ? '–' : typeof v === 'object' ? JSON.stringify(v) : String(v));
-  const keys = Object.keys({ ...(item.before as object), ...(item.after as object) });
+  // U nového záznamu není co porovnávat, vše podstatné je v popisu.
+  const changes = item.before ? describeChanges(item.before, item.after) : [];
+  if (!changes.length) return <span className="nd-muted">–</span>;
   return (
-    <span style={{ fontSize: 'var(--nd-fs-xs)', display: 'flex', flexDirection: 'column', gap: 2 }}>
-      {keys.slice(0, 4).map((k) => (
-        <span key={k}>
-          <span className="nd-muted">{k}: </span>
-          <span style={{ color: 'var(--nd-danger)' }}>{fmt((item.before as Record<string, unknown> | null)?.[k])}</span>
-          {' → '}
-          <span style={{ color: 'var(--nd-success)' }}>{fmt((item.after as Record<string, unknown> | null)?.[k])}</span>
+    <span className="nd-changes">
+      {changes.map((c) => (
+        <span key={c.label}>
+          <span className="nd-muted">{c.label}: </span>
+          {c.from} <span className="nd-muted">změněno na</span> {c.to}
         </span>
       ))}
     </span>
@@ -37,7 +36,7 @@ export function HistoryPage() {
     { key: 'user', header: 'Uživatel', render: (r) => { const who = r.userId ? byId.get(r.userId) : undefined; return who ? displayName(who) : '–'; } },
     { key: 'op', header: 'Operace', render: (r) => operationLabel(r.operation) },
     { key: 'summary', header: 'Popis', render: (r) => r.summary || '–' },
-    { key: 'change', header: 'Původní → nová hodnota', render: (r) => <ValueChange item={r} /> },
+    { key: 'change', header: 'Co se změnilo', render: (r) => <ValueChange item={r} /> },
     {
       key: 'scope',
       header: 'Viditelnost',

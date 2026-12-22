@@ -41,6 +41,15 @@ Data si klient načte znovu, a tím projde pravidly přístupu.
 
 Profilové fotky jsou v soukromém úložišti `avatars`, zmenšené na 512 px. Zobrazují se dočasnými odkazy.
 
+## Finance
+
+- Částky jsou celá čísla v haléřích (`bigint`), v klientovi je čte a zobrazuje `lib/money.ts`.
+- Osobní záznam nemá `household_id` a zapisuje se přímo pod RLS. Společný ho má, nikdy není soukromý a mění ho jen funkce v databázi (`save_shared_expense`, `add_contribution`, `pay_shared_expense`, `propose_recurring`…), které hlídají součet podílů a schválení.
+- Společný výdaj a příspěvek člena jsou dva záznamy. Domácnost počítá výdaje (`bucket = 'expense'`), člen své příspěvky (`bucket = 'contribution'`). Převody, půjčky a splátky mají `bucket = 'none'`.
+- Měsíc, do kterého výdaj patří, určuje `period` (splatnost, jinak datum pohybu). Skutečná čísla berou jen `status = 'done'`.
+- Nic se nemaže: `cancel_transaction` záznam stornuje a historie ho drží dál.
+- Pravidelné platby připravuje `ensure_planned()` na 45 dní dopředu při otevření aplikace; unikátní dvojice platba a termín brání zdvojení.
+
 ## Přidání nového modulu
 
 1. Migrace: tabulky, omezení, RLS, práva a trigger pro audit.

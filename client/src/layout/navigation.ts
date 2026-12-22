@@ -1,4 +1,4 @@
-import { House, Settings, UserRound, Users, type LucideIcon } from 'lucide-react';
+import { House, Settings, UserRound, Users, Wallet, type LucideIcon } from 'lucide-react';
 
 export type NavGroup = 'overview' | 'household' | 'account';
 export const NAV_GROUPS: { id: NavGroup; label: string }[] = [
@@ -20,7 +20,8 @@ export interface NavItem {
 /** Hlavní navigace (specifikace kap. 3). Zobrazují se jen hotové moduly, aby v aplikaci nebyly nefunkční odkazy. */
 export const NAV_ITEMS: NavItem[] = [
   { to: '/', label: 'Domů', icon: House, group: 'overview', end: true, bottom: true },
+  { to: '/finance', label: 'Finance', icon: Wallet, group: 'overview', bottom: true },
   { to: '/clenove', label: 'Členové', icon: Users, group: 'household', bottom: true },
-  { to: '/profil', label: 'Můj profil', icon: UserRound, group: 'account', bottom: true },
+  { to: '/profil', label: 'Můj profil', icon: UserRound, group: 'account' },
   { to: '/nastaveni', label: 'Nastavení', icon: Settings, group: 'account' },
 ];

@@ -425,7 +425,7 @@ textarea.nd-field__control {
 .nd-modal {
   width: min(520px, 100%);
   max-height: calc(100dvh - 32px);
-  overflow: auto;
+  overflow: hidden;
   background: var(--nd-surface);
   border: 1px solid var(--nd-border-strong);
   border-radius: var(--nd-radius-lg);
@@ -448,6 +448,8 @@ textarea.nd-field__control {
 }
 .nd-modal__body {
   padding: var(--nd-space-5);
+  overflow: auto;
+  overscroll-behavior: contain;
 }
 .nd-modal__foot {
   padding: var(--nd-space-4) var(--nd-space-5);

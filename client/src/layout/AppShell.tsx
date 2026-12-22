@@ -1,6 +1,9 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { ensurePlanned } from '../api/finance';
 import { Drawer } from '../components';
+import { ActionsProvider } from '../finance/actions';
+import { todayISO } from '../lib/dates';
 import { BottomNav } from './BottomNav';
 import { Header } from './Header';
 import { HouseholdPanel } from './HouseholdPanel';
@@ -10,6 +13,7 @@ import { StatusBar } from './StatusBar';
 
 const TITLES: [RegExp, string][] = [
   [/^\/$/, 'Domů'],
+  [/^\/finance/, 'Finance'],
   [/^\/profil/, 'Můj profil'],
   [/^\/historie/, 'Historie změn'],
   [/^\/nastaveni/, 'Nastavení'],
@@ -23,8 +27,14 @@ export function AppShell() {
   const [panelOpen, setPanelOpen] = useState(false);
   const closePanel = useCallback(() => setPanelOpen(false), []);
   const closeSide = useCallback(() => setSideOpen(false), []);
+  const today = todayISO();
+  // Jednou denně připraví plánované platby; o nových řádcích dá vědět živé spojení.
+  useEffect(() => {
+    ensurePlanned().catch(() => {});
+  }, [today]);
   const title = TITLES.find(([re]) => re.test(pathname))?.[1] ?? 'Náš domov';
   return (
+    <ActionsProvider>
     <div className="nd-shell">
       <Sidebar />
       <div className="nd-shell__main">
@@ -43,5 +53,6 @@ export function AppShell() {
         <HouseholdPanel onNavigate={closeSide} />
       </Drawer>
     </div>
+    </ActionsProvider>
   );
 }
