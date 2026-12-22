@@ -234,6 +234,10 @@
   .nd-header__brand {
     display: inline-flex;
   }
+  /* Na mobilu jsou členové ve spodní navigaci. */
+  .nd-header__side-toggle {
+    display: none;
+  }
   .nd-header__user-name {
     display: none;
   }

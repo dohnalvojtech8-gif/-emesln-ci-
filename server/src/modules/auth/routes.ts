@@ -1,5 +1,5 @@
 import { Router, type CookieOptions } from 'express';
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 import { z } from 'zod';
 import type { Config } from '../../config.js';
 import { badRequest, unauthorized } from '../../lib/errors.js';

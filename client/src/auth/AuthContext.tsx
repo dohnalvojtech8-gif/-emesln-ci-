@@ -34,7 +34,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = useCallback(
     async (email: string, password: string) => {
       const { user } = await api.post<{ user: OwnProfile }>('/auth/login', { email, password });
-      qc.clear();
+      // Data předchozího uživatele zahodíme; dotaz „me“ ponecháme, aby se UI hned přepnulo.
+      qc.removeQueries({ predicate: (q) => q.queryKey[0] !== 'me' });
       qc.setQueryData(qk.me, user);
     },
     [qc],
@@ -42,8 +43,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(async () => {
     await api.post('/auth/logout');
-    qc.clear();
     qc.setQueryData(qk.me, null);
+    qc.removeQueries({ predicate: (q) => q.queryKey[0] !== 'me' });
   }, [qc]);
 
   const setUser = useCallback((user: OwnProfile) => qc.setQueryData(qk.me, user), [qc]);

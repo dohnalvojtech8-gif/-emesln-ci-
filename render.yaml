@@ -1,0 +1,17 @@
+# Render Blueprint – jedna webová služba (API + PWA). Nasazení proběhne v etapě 12.
+services:
+  - type: web
+    name: nas-domov
+    runtime: node
+    plan: starter
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI
+        sync: false # připojovací řetězec MongoDB Atlas – zadává se ručně v Renderu

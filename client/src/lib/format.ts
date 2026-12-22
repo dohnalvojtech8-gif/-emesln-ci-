@@ -5,7 +5,10 @@ const dateLong = new Intl.DateTimeFormat('cs-CZ', { weekday: 'long', day: 'numer
 const rtf = new Intl.RelativeTimeFormat('cs', { numeric: 'auto' });
 
 export const formatDateTime = (iso: string | Date) => dateTime.format(new Date(iso));
-export const formatDateLong = (d: Date) => dateLong.format(d);
+export const formatDateLong = (d: Date) => {
+  const s = dateLong.format(d);
+  return s.charAt(0).toUpperCase() + s.slice(1);
+};
 
 export function formatRelative(iso: string, now = Date.now()): string {
   const diff = (new Date(iso).getTime() - now) / 1000;
