@@ -103,7 +103,7 @@ export function RecurringForm({ edit, onClose }: { edit?: Recurring; onClose: ()
         <FormField label="Konec (nepovinné)" type="date" value={endOn} min={startOn} onChange={(e) => setEnd(e.target.value)} />
       </div>
       {!shared && <AccountField label={type === 'expense' ? 'Z účtu' : 'Na účet'} value={account} onChange={setAccount} />}
-      <SharingField shared={shared} value={sharing} onChange={setSharing} />
+      <SharingField shared={shared} value={sharing} onChange={setSharing} owner={edit?.owner_id} />
       <FormField label="Poznámka" value={note} maxLength={1000} onChange={(e) => setNote(e.target.value)} />
       {needsApproval && <p className="nd-muted nd-small">Platit začne, až ji schválí všichni, kteří se na ní podílejí.{edit?.status === 'active' && ' Do té doby platí původní podmínky.'}</p>}
     </FormModal>

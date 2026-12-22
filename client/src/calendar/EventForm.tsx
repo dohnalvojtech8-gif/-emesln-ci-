@@ -149,7 +149,7 @@ export function EventForm({ edit, day, onClose }: { edit?: CalendarEvent; day?: 
         </div>
       )}
       {allDay && <FormField label="Místo" value={place} maxLength={120} autoComplete="off" onChange={(e) => setPlace(e.target.value)} />}
-      <SharingField value={sharing} onChange={setSharing} />
+      <SharingField value={sharing} onChange={setSharing} owner={edit?.owner_id} />
       {!isPrivate && members.length > 1 && (
         <fieldset className="nd-fieldset">
           <legend className="nd-field__label">Kdo se účastní</legend>

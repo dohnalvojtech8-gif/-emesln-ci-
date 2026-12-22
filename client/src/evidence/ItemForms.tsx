@@ -74,7 +74,7 @@ export function ItemForm({ edit, onClose }: { edit?: Item; onClose: () => void }
           }}
         />
       )}
-      <SharingField shared={shared} value={sharing} onChange={setSharing} />
+      <SharingField shared={shared} value={sharing} onChange={setSharing} owner={edit?.owner_id} />
       <FormField label="Umístění" value={place} maxLength={120} autoComplete="off" placeholder="Třeba sklep" onChange={(e) => setPlace(e.target.value)} />
       <div className="nd-form__row">
         <FormField label="Pořizovací cena v Kč" inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} />

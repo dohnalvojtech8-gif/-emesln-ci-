@@ -125,7 +125,7 @@ export function MoneyForm({ kind, edit, preset, receipt, onSaved, onClose }: Mon
         <FormField label={done ? 'Datum' : expense ? 'Splatnost' : 'Očekávané datum'} type="date" value={day} max={done ? todayISO() : undefined} onChange={(e) => setDay(e.target.value)} />
       </div>
       {done && !(old && shared && old.paid_by !== user.id) && !(old && shared) && <AccountField label={expense ? 'Zaplaceno z účtu' : 'Na účet'} value={account} onChange={setAccount} />}
-      <SharingField shared={shared} value={sharing} onChange={setSharing} />
+      <SharingField shared={shared} value={sharing} onChange={setSharing} owner={old?.owner_id} />
       <details className="nd-more">
         <summary>Další údaje</summary>
         <div className="nd-form">

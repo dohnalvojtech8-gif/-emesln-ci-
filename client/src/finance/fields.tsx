@@ -120,10 +120,21 @@ export function CategoryPicker({ kind, shared, value, onChange }: { kind: 'expen
   );
 }
 
-export function SharingField({ value, onChange, shared = false }: { value: Sharing; onChange: (v: Sharing) => void; shared?: boolean }) {
+/** Kdo záznam uvidí, určuje jen jeho vlastník (owner). Ostatním, kdo ho smí upravit, se volba jen vypíše. */
+export function SharingField({ value, onChange, shared = false, owner }: { value: Sharing; onChange: (v: Sharing) => void; shared?: boolean; owner?: string | null }) {
   const user = useCurrentUser();
-  const others = (useMembers().data ?? []).filter((m) => m.id !== user.id);
+  const members = useMembers().data ?? [];
+  const others = members.filter((m) => m.id !== user.id);
   if (!others.length) return null;
+  if (owner && owner !== user.id) {
+    const author = members.find((m) => m.id === owner);
+    const names = members.filter((m) => m === author || value.allowed.includes(m.id)).map(displayName);
+    return (
+      <p className="nd-muted nd-small">
+        Záznam vidí {value.visibility === 'shared' ? 'celá domácnost' : names.join(', ')}. Změnit to může jen {author ? displayName(author) : 'jeho vlastník'}.
+      </p>
+    );
+  }
   const options: { value: Visibility; label: string }[] = shared
     ? [
         { value: 'shared', label: 'Celá domácnost' },

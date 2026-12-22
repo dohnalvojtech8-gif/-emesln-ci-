@@ -88,7 +88,7 @@ export function RepairForm({ edit, itemId, onClose }: { edit?: Repair; itemId?: 
           }}
         />
       )}
-      <SharingField shared={shared} value={sharing} onChange={setSharing} />
+      <SharingField shared={shared} value={sharing} onChange={setSharing} owner={edit?.owner_id} />
       {!isPrivate && members.length > 1 && (
         <fieldset className="nd-fieldset">
           <legend className="nd-field__label">Kdo to má na starosti</legend>

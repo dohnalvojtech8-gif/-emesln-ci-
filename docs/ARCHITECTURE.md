@@ -26,6 +26,8 @@ pravidla platí i pro požadavek poslaný mimo aplikaci.
 - Operace, které mění víc záznamů najednou, jsou databázové funkce (`create_household`,
   `accept_invitation` a další), aby proběhly celé, nebo vůbec.
 - Kód pozvánky se ukáže jednou; v databázi je jen jeho otisk, platí 7 dní a jen pro ověřený e-mail.
+- Kdo záznam uvidí, určuje jen jeho vlastník (`private.assert_audience`). Správce, plátce ani odpovědný člen ho nemůže ukázat dalším, smí jen přizvat účastníka nebo toho, kdo se podílí.
+- `supabase/tests/prava.test.ts` naplní všechny tabulky a každým účtem přečte a zkusí změnit úplně všechno. Nová tabulka se zkouší sama, novou funkci je potřeba do testu doplnit.
 
 ## Historie změn
 

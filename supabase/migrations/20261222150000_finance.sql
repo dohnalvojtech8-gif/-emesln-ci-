@@ -714,6 +714,17 @@ begin
   end if;
 end $$;
 
+-- Kdo záznam uvidí, určuje jeho vlastník. Správce, plátce nebo odpovědný člen může záznam upravit, ale ne ho ukázat dalším.
+-- Kdo se na záznamu podílí nebo účastní (p_invited), ho vidí vždy.
+create function private.assert_audience(p_owner uuid, p_old public.visibility, p_old_allowed uuid[], p_new public.visibility, p_new_allowed uuid[], p_invited uuid[] default '{}')
+returns void language plpgsql stable security definer set search_path = '' as $$
+begin
+  if p_owner is null or (select auth.uid()) is null or p_owner = (select auth.uid()) or p_old = 'shared' or p_new = 'private' then return; end if;
+  if p_new = 'shared' or exists (select 1 from unnest(p_new_allowed) x where x <> p_owner and x <> all (array_remove(p_old_allowed || p_invited, null))) then
+    raise exception 'Kdo záznam uvidí, určuje jen jeho vlastník.' using errcode = 'P0001';
+  end if;
+end $$;
+
 -- Založí nebo upraví společný výdaj i s rozdělením. S p_paid_on je rovnou uhrazený přihlášeným členem.
 create function public.save_shared_expense(
   p_title text, p_amount bigint, p_shares jsonb, p_due_on date default null, p_paid_on date default null,
@@ -734,6 +745,7 @@ begin
     v := private.editable_shared(p_id);
     if v.bucket <> 'expense' then raise exception 'Záznam nebyl nalezen.' using errcode = 'P0001'; end if;
     v_owner := v.owner_id;
+    perform private.assert_audience(v_owner, v.visibility, v.allowed_user_ids, p_visibility, p_allowed, array(select (x ->> 'user_id')::uuid from jsonb_array_elements(p_shares) x));
     select coalesce(array_agg(s.user_id), '{}') into v_keep from public.transaction_shares s where s.transaction_id = p_id;
   end if;
   if jsonb_array_length(p_shares) = 0 then raise exception 'Vyberte, kdo se na výdaji podílí.' using errcode = 'P0001'; end if;
@@ -981,6 +993,7 @@ begin
     if not found then raise exception 'Platba nebyla nalezena.' using errcode = 'P0001'; end if;
     if v.status = 'ended' then raise exception 'Platba už je ukončená.' using errcode = 'P0001'; end if;
     v_owner := v.owner_id;
+    perform private.assert_audience(v_owner, v.visibility, v.allowed_user_ids, p_visibility, p_allowed, array(select (x ->> 'user_id')::uuid from jsonb_array_elements(p_shares) x));
   end if;
   if jsonb_array_length(p_shares) = 0 then raise exception 'Vyberte, kdo se na platbě podílí.' using errcode = 'P0001'; end if;
   select jsonb_agg(jsonb_build_object('user_id', s.user_id, 'amount', s.amount)) into v_shares from private.clean_shares(v_household, p_shares, p_amount) s;
@@ -1192,7 +1205,7 @@ grant execute on function
   public.propose_recurring(text, bigint, jsonb, date, text, integer, date, uuid, text, public.visibility, uuid[], uuid),
   public.vote_recurring(uuid, text, text), public.set_recurring_status(uuid, text),
   public.tile_summary(date), public.share_summary(date), public.settlement() to authenticated;
-grant execute on function private.today(), private.can_view_record(uuid, uuid, public.visibility, uuid[]) to authenticated;
+grant execute on function private.today(), private.can_view_record(uuid, uuid, public.visibility, uuid[]), private.assert_audience to authenticated;
 
 alter table public.categories enable row level security;
 alter table public.home_tiles enable row level security;

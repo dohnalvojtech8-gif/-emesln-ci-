@@ -91,6 +91,13 @@ begin
   end if;
   return new;
 end $$;
+create function private.keep_audience() returns trigger language plpgsql security definer set search_path = '' as $$
+declare v jsonb := to_jsonb(new);
+begin
+  perform private.assert_audience(old.owner_id, old.visibility, old.allowed_user_ids, new.visibility, new.allowed_user_ids,
+    array(select x::uuid from jsonb_array_elements_text(coalesce(v -> 'participant_ids', '[]')) x) || (v ->> 'responsible_id')::uuid);
+  return new;
+end $$;
 create trigger check_event before insert or update on public.events for each row execute function private.check_event();
 
 create function private.can_edit_record(p_owner uuid, p_household uuid, p_visibility public.visibility, p_allowed uuid[], p_responsible uuid default null) returns boolean
@@ -116,6 +123,7 @@ begin
   end if;
   if p_event is not null then
     n := jsonb_populate_record(v, p_event - array['id', 'owner_id', 'household_id', 'skipped', 'cancelled', 'created_at', 'updated_at']);
+    perform private.assert_audience(v.owner_id, v.visibility, v.allowed_user_ids, n.visibility, n.allowed_user_ids, n.participant_ids || n.responsible_id);
     v_shift := n.starts_on - p_day;
     v_length := n.ends_on - n.starts_on;
   end if;
@@ -286,7 +294,9 @@ end $$;
 create trigger check_file before insert or update on public.files for each row execute function private.check_file();
 
 create trigger touch before update on public.files for each row execute function private.touch_updated_at();
+create trigger keep_audience before update on public.events for each row execute function private.keep_audience();
 create trigger touch before update on public.events for each row execute function private.touch_updated_at();
+create trigger keep_audience before update on public.goals for each row execute function private.keep_audience();
 create trigger touch before update on public.goals for each row execute function private.touch_updated_at();
 create trigger audit after insert or update on public.events for each row execute function private.audit_record();
 create trigger audit after insert or update on public.goals for each row execute function private.audit_record();

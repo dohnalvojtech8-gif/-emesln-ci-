@@ -64,7 +64,7 @@ export function GoalForm({ edit, onClose }: { edit?: Goal; onClose: () => void }
           }}
         />
       )}
-      <SharingField shared={shared} value={sharing} onChange={setSharing} />
+      <SharingField shared={shared} value={sharing} onChange={setSharing} owner={edit?.owner_id} />
       <FormField as="textarea" label="Poznámka" value={note} maxLength={1000} onChange={(e) => setNote(e.target.value)} />
     </FormModal>
   );

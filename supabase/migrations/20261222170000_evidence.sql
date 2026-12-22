@@ -296,7 +296,9 @@ create trigger check_thing before insert or update on public.items for each row 
 create trigger check_thing before insert or update on public.repairs for each row execute function private.check_thing();
 
 create trigger touch before update on public.purchases for each row execute function private.touch_updated_at();
+create trigger keep_audience before update on public.items for each row execute function private.keep_audience();
 create trigger touch before update on public.items for each row execute function private.touch_updated_at();
+create trigger keep_audience before update on public.repairs for each row execute function private.keep_audience();
 create trigger touch before update on public.repairs for each row execute function private.touch_updated_at();
 -- Nákup s cenou zapíše do historie jeho výdaj, tady stačí nákup bez ceny a zrušení.
 create trigger audit after update on public.purchases for each row
