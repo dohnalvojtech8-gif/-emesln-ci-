@@ -39,5 +39,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     css: false,
+    // Testy komponent nikam nevolají, jen potřebují platně vypadající nastavení.
+    env: { VITE_SUPABASE_URL: 'http://127.0.0.1:54321', VITE_SUPABASE_PUBLISHABLE_KEY: 'jen-pro-testy' },
   },
 });
