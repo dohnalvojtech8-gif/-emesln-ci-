@@ -34,7 +34,7 @@ export default defineConfig({
         runtimeCaching: [
           { urlPattern: ({ url, sameOrigin }) => sameOrigin && /\/models\/|vision_wasm/.test(url.pathname), handler: 'CacheFirst', options: { cacheName: 'rozpoznavani', expiration: { maxEntries: 8 } } },
         ],
-        globIgnores: ['**/vision_wasm*', '**/models/**'],
+        globIgnores: ['**/vision_wasm*', '**/models/**', '**/pdfmake*', '**/Roboto*'],
         importScripts: ['push-sw.js'],
       },
     }),

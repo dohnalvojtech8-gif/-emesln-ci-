@@ -68,6 +68,14 @@ Fotky, účtenky a dokumenty popisuje tabulka `files`, samotné soubory jsou v �
 - Účtenka je příloha výdaje, aby byla vidět ve financích i v dokumentech.
 - Oprava může mít věc z majetku a výdaj; do kalendáře se promítá termínem. Prodej nebo vyřazení věci ji z evidence nemaže.
 
+## Přehledy
+
+- Všechny součty počítá databáze nad jednou funkcí `private.flows`, která rozhoduje, co do osobního a co do společného přehledu patří. `report` vrací celý přehled období, `report_records` tytéž pohyby po stránkách, takže číslo a seznam za ním vždy sedí.
+- Funkce běží s právy uživatele. Výjimka je `member_report`: cizí osobní statistiky vydá jen se souhlasem (část Finance ve Viditelnosti údajů) a jen součty bez názvů.
+- Rozběhnuté období se porovnává se stejně dlouhým začátkem minulého (`beforeOf`), ne s celým.
+- Grafy jsou vlastní komponenty v `client/src/charts`. Každý sloupec, bod i pruh vede na záznamy (`recordsLink`) a má tabulku.
+- Export vzniká v zařízení (`client/src/export`): CSV, XLSX a PDF z dat, která uživatel smí vidět.
+
 ## Přidání nového modulu
 
 1. Migrace: tabulky, omezení, RLS, práva a trigger pro audit.

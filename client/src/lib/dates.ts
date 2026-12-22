@@ -33,6 +33,9 @@ const weekday = fmt({ weekday: 'short' });
 
 const upper = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 export const formatMonthOf = (day: string) => upper(month.format(utc(day)));
+/** Zkratky, které od sebe odliší i červen a červenec. */
+const MONTHS = ['Led', 'Úno', 'Bře', 'Dub', 'Kvě', 'Čvn', 'Čvc', 'Srp', 'Zář', 'Říj', 'Lis', 'Pro'];
+export const shortMonth = (day: string) => MONTHS[Number(day.slice(5, 7)) - 1]!;
 export const formatWeekday = (day: string) => upper(weekday.format(utc(day)));
 export const formatDate = (day: string) => withYear.format(utc(day));
 

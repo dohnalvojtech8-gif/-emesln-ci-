@@ -1,5 +1,6 @@
 import { Package, Plus, Search } from 'lucide-react';
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { ITEM_CATEGORIES, useItems, type ItemCategory } from '../../api/evidence';
 import { Button, Card, EmptyState, ErrorState, LoadingState, Pill } from '../../components';
 import { ITEM_ICONS } from '../../evidence/icons';
@@ -14,7 +15,8 @@ export function ItemsPage() {
   const open = useOpenAction();
   const items = useItems();
   const [text, setText] = useState('');
-  const [category, setCategory] = useState<ItemCategory | null>(null);
+  const [params, setParams] = useSearchParams();
+  const category = (Object.keys(ITEM_CATEGORIES) as ItemCategory[]).find((c) => c === params.get('druh')) ?? null;
   const [gone, setGone] = useState(false);
   const all = items.data ?? [];
   const used = (Object.keys(ITEM_CATEGORIES) as ItemCategory[]).filter((c) => all.some((i) => i.category === c));
@@ -43,9 +45,9 @@ export function ItemsPage() {
         {add}
       </div>
       <div className="nd-chips">
-        {used.length > 1 &&
+        {(used.length > 1 || category) &&
           used.map((c) => (
-            <button key={c} type="button" className="nd-chip" aria-pressed={c === category} onClick={() => setCategory(c === category ? null : c)}>
+            <button key={c} type="button" className="nd-chip" aria-pressed={c === category} onClick={() => setParams(c === category ? {} : { druh: c }, { replace: true })}>
               {ITEM_CATEGORIES[c]}
             </button>
           ))}

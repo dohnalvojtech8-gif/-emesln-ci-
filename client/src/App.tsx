@@ -26,6 +26,8 @@ import { PurchasePage } from './pages/evidence/PurchasePage';
 import { PurchasesPage } from './pages/evidence/PurchasesPage';
 import { RepairPage } from './pages/evidence/RepairPage';
 import { RepairsPage } from './pages/evidence/RepairsPage';
+import { RecordsPage } from './pages/reports/RecordsPage';
+import { ReportsPage } from './pages/reports/ReportsPage';
 import { ShoppingPage } from './pages/shopping/ShoppingPage';
 import { GoalPage } from './pages/goals/GoalPage';
 import { GoalsPage } from './pages/goals/GoalsPage';
@@ -91,6 +93,8 @@ export function App() {
           <Route path="kalendar/:id" element={<EventPage />} />
           <Route path="cile" element={<GoalsPage />} />
           <Route path="cile/:id" element={<GoalPage />} />
+          <Route path="prehledy" element={<ReportsPage />} />
+          <Route path="prehledy/zaznamy" element={<RecordsPage />} />
           <Route path="nakup" element={<ShoppingPage />} />
           <Route path="evidence" element={<EvidenceLayout />}>
             <Route index element={<PurchasesPage />} />

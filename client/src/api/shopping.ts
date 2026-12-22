@@ -28,12 +28,23 @@ export const usePurchase = (id: string) =>
   useQuery({ queryKey: ['shopping', 'purchase', id], queryFn: async () => sorted((await unwrap(supabase.from('purchases').select(SELECT).eq('id', id).maybeSingle())) as PurchaseWithItems) });
 
 const PAGE = 20;
-export const usePurchases = (pages: number) =>
+export interface PurchaseFilter {
+  shop: string;
+  from: string;
+  to: string;
+  shared: boolean;
+}
+export const usePurchases = (pages: number, filter: PurchaseFilter | null = null) =>
   useQuery({
-    queryKey: ['shopping', 'history', pages],
+    queryKey: ['shopping', 'history', pages, filter],
     placeholderData: (prev: { items: PurchaseWithItems[]; total: number } | undefined) => prev,
     queryFn: async () => {
-      const res = await supabase.from('purchases').select(SELECT, { count: 'exact' }).neq('status', 'open').order('bought_on', { ascending: false, nullsFirst: false }).order('created_at', { ascending: false }).range(0, pages * PAGE - 1);
+      let query = supabase.from('purchases').select(SELECT, { count: 'exact' }).neq('status', 'open');
+      if (filter) {
+        query = query.eq('status', 'done').eq('shop', filter.shop).gte('bought_on', filter.from).lte('bought_on', filter.to);
+        query = filter.shared ? query.not('household_id', 'is', null) : query.is('household_id', null);
+      }
+      const res = await query.order('bought_on', { ascending: false, nullsFirst: false }).order('created_at', { ascending: false }).range(0, pages * PAGE - 1);
       return { items: (await unwrap(Promise.resolve(res))) as PurchaseWithItems[], total: res.count ?? 0 };
     },
   });

@@ -14,6 +14,7 @@ import './styles/pages.css';
 import './styles/finance.css';
 import './styles/planning.css';
 import './styles/evidence.css';
+import './styles/charts.css';
 
 applyTheme(storedTheme());
 

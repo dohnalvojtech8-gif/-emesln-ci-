@@ -1,15 +1,22 @@
 import { ShoppingCart } from 'lucide-react';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useMemberName } from '../../api/hooks';
 import { usePurchases } from '../../api/shopping';
 import { Button, Card, EmptyState, ErrorState, LoadingState } from '../../components';
 import { countLabel, formatDay } from '../../lib/dates';
 import { formatMoney } from '../../lib/money';
+import { rangeLabel } from '../../lib/period';
+
+const isDay = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s);
 
 export function PurchasesPage() {
   const [pages, setPages] = useState(1);
-  const list = usePurchases(pages);
+  const [params, setParams] = useSearchParams();
+  // Z přehledu přichází výběr jednoho obchodu v daném období.
+  const range = { from: params.get('od') ?? '', to: params.get('do') ?? '' };
+  const filter = params.has('obchod') && isDay(range.from) && isDay(range.to) ? { ...range, shop: params.get('obchod')!, shared: params.get('kdo') === 'domacnost' } : null;
+  const list = usePurchases(pages, filter);
   const nameOf = useMemberName();
   const items = list.data?.items ?? [];
   const open = (
@@ -19,6 +26,13 @@ export function PurchasesPage() {
   );
   return (
     <Card title="Minulé nákupy" actions={items.length > 0 && open}>
+      {filter && (
+        <div className="nd-chips">
+          <button type="button" className="nd-chip" aria-pressed onClick={() => setParams({})}>
+            {filter.shop || 'Obchod neuvedený'}, {rangeLabel('vlastni', range)} ×
+          </button>
+        </div>
+      )}
       {list.isPending && <LoadingState rows={5} />}
       {list.isError && <ErrorState error={list.error} onRetry={() => void list.refetch()} />}
       {list.data && !items.length && <EmptyState icon={<ShoppingCart size={20} />} title="Zatím žádný nákup" text="Dokončené nákupy se tu ukládají i s účtenkami." action={open} />}

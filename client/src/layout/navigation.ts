@@ -1,4 +1,4 @@
-import { Archive, CalendarDays, House, Settings, ShoppingCart, Target, UserRound, Users, Wallet, type LucideIcon } from 'lucide-react';
+import { Archive, CalendarDays, ChartColumn, House, Settings, ShoppingCart, Target, UserRound, Users, Wallet, type LucideIcon } from 'lucide-react';
 
 export type NavGroup = 'overview' | 'household' | 'account';
 export const NAV_GROUPS: { id: NavGroup; label: string }[] = [
@@ -22,6 +22,7 @@ export const NAV_ITEMS: NavItem[] = [
   { to: '/', label: 'Domů', icon: House, group: 'overview', end: true, bottom: true },
   { to: '/finance', label: 'Finance', icon: Wallet, group: 'overview', bottom: true },
   { to: '/kalendar', label: 'Kalendář', icon: CalendarDays, group: 'overview', bottom: true },
+  { to: '/prehledy', label: 'Přehledy', icon: ChartColumn, group: 'overview' },
   { to: '/cile', label: 'Cíle', icon: Target, group: 'overview' },
   { to: '/nakup', label: 'Nákup', icon: ShoppingCart, group: 'household' },
   { to: '/evidence', label: 'Evidence', icon: Archive, group: 'household' },

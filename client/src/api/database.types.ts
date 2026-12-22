@@ -1550,6 +1550,13 @@ export type Database = {
         }[];
       };
       add_contribution: { Args: { p_account?: string; p_amount: number; p_id: string; p_on: string; p_user?: string }; Returns: string };
+      balance_series: {
+        Args: { p_from: string; p_step: string; p_to: string };
+        Returns: {
+          balance: number;
+          day: string;
+        }[];
+      };
       calendar_items: {
         Args: { p_from: string; p_to: string };
         Returns: {
@@ -1589,6 +1596,7 @@ export type Database = {
         };
         Returns: string;
       };
+      member_report: { Args: { p_from: string; p_member: string; p_step: string; p_to: string }; Returns: Json };
       open_list: { Args: { p_shared: boolean }; Returns: string };
       pay_shared_expense: {
         Args: { p_account?: string; p_cover_own_share?: boolean; p_id: string; p_paid_on: string };
@@ -1615,6 +1623,28 @@ export type Database = {
         Args: { p_account?: string; p_amount: number; p_id: string; p_note?: string; p_on: string };
         Returns: string;
       };
+      report: {
+        Args: { p_before_from: string; p_before_to: string; p_from: string; p_scope: string; p_step: string; p_to: string };
+        Returns: Json;
+      };
+      report_records: {
+        Args: {
+          p_category?: string;
+          p_from: string;
+          p_limit?: number;
+          p_member?: string;
+          p_offset?: number;
+          p_recurring?: string;
+          p_refund?: boolean;
+          p_regular?: boolean;
+          p_scope: string;
+          p_side?: string;
+          p_status?: Database['public']['Enums']['transaction_status'];
+          p_to: string;
+        };
+        Returns: Json;
+      };
+      report_series: { Args: { p_from: string; p_scope: string; p_step: string; p_to: string }; Returns: Json };
       revoke_invitation: { Args: { p_id: string }; Returns: undefined };
       save_shared_expense: {
         Args: {
